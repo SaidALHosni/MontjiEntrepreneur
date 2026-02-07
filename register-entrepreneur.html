@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سجل كرائد أعمال | منتجي</title>
+    <!-- Bootstrap RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #28a745;
+            --secondary: #20c997;
+            --entrepreneur: #6a11cb;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+        }
+        
+        .registration-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .registration-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 0;
+            background: linear-gradient(135deg, var(--entrepreneur) 0%, #8a2be2 100%);
+            border-radius: 20px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .registration-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.2;
+        }
+        
+        .registration-steps {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: white;
+            color: var(--entrepreneur);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 0 auto 10px;
+            border: 3px solid white;
+            transition: all 0.3s;
+        }
+        
+        .step.active .step-number {
+            background: var(--entrepreneur);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .step.completed .step-number {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .step-line {
+            position: absolute;
+            top: 25px;
+            right: 0;
+            left: 0;
+            height: 3px;
+            background: white;
+            z-index: 1;
+        }
+        
+        .registration-form-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            margin-top: -20px;
+            position: relative;
+        }
+        
+        .form-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .form-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-right: 5px solid var(--entrepreneur);
+        }
+        
+        .form-group-custom {
+            margin-bottom: 25px;
+        }
+        
+        .form-label-custom {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .form-control-custom {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-control-custom:focus {
+            border-color: var(--entrepreneur);
+            box-shadow: 0 0 0 0.25rem rgba(106, 17, 203, 0.25);
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+        
+        .business-type-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .business-type-card {
+            flex: 1;
+            min-width: 200px;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .business-type-card:hover {
+            border-color: var(--entrepreneur);
+            transform: translateY(-5px);
+        }
+        
+        .business-type-card.selected {
+            border-color: var(--entrepreneur);
+            background: rgba(106, 17, 203, 0.1);
+        }
+        
+        .business-type-icon {
+            font-size: 2rem;
+            color: var(--entrepreneur);
+            margin-bottom: 15px;
+        }
+        
+        .form-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .benefits-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .benefits-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .benefits-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .benefits-list li i {
+            color: var(--primary);
+            margin-left: 10px;
+        }
+        
+        .terms-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        
+        .verification-code {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        .verification-input {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            font-size: 1.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+        }
+        
+        .verification-input:focus {
+            border-color: var(--entrepreneur);
+            outline: none;
+        }
+        
+        .success-message {
+            text-align: center;
+            padding: 50px 0;
+            display: none;
+        }
+        
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .registration-steps {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            
+            .step-line {
+                display: none;
+            }
+            
+            .registration-form-container {
+                padding: 20px;
+            }
+            
+            .business-type-cards {
+                flex-direction: column;
+            }
+            
+            .form-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="registration-container">
+        <!-- الهيدر -->
+        <div class="registration-header">
+            <div class="container position-relative">
+                <h1 class="display-5 fw-bold mb-3">
+                    <i class="fas fa-user-tie me-2"></i>سجل كرائد أعمال
+                </h1>
+                <p class="lead mb-4" style="max-width: 600px; margin: 0 auto;">
+                    انضم إلى مجتمع رواد الأعمال في عمان وابدأ رحلتك الريادية مع منصة "منتجي" المتكاملة
+                </p>
+                <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+                    <span class="badge bg-light text-dark p-2">
+                        <i class="fas fa-clock me-1"></i>تسجيل مجاني
+                    </span>
+                    <span class="badge bg-light text-dark p-2">
+                        <i class="fas fa-rocket me-1"></i>بدء سريع
+                    </span>
+                    <span class="badge bg-light text-dark p-2">
+                        <i class="fas fa-headset me-1"></i>دعم فني 24/7
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- خطوات التسجيل -->
+        <div class="registration-steps">
+            <div class="step-line"></div>
+            <div class="step active" data-step="1">
+                <div class="step-number">1</div>
+                <div class="step-title">المعلومات الشخصية</div>
+            </div>
+            <div class="step" data-step="2">
+                <div class="step-number">2</div>
+                <div class="step-title">معلومات المشروع</div>
+            </div>
+            <div class="step" data-step="3">
+                <div class="step-number">3</div>
+                <div class="step-title">المستندات</div>
+            </div>
+            <div class="step" data-step="4">
+                <div class="step-number">4</div>
+                <div class="step-title">التأكيد</div>
+            </div>
+        </div>
+
+        <!-- نموذج التسجيل -->
+        <div class="registration-form-container">
+            <!-- الخطوة 1: المعلومات الشخصية -->
+            <div class="form-section active" id="step1">
+                <h3 class="mb-4 text-primary">
+                    <i class="fas fa-user me-2"></i>المعلومات الشخصية
+                </h3>
+                
+                <div class="form-card">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group-custom">
+                                <label class="form-label-custom">الاسم الكامل</label>
+                                <div class="input-with-icon">
+                                    <input type="text" class="form-control form-control-custom" 
+                                           placeholder="أدخل اسمك الكامل" required>
+                                    <span class="input-icon">
+                                        <i class="fas fa-user"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group-custom">
+                                <label class="form-label-custom">البريد الإلكتروني</label>
+                                <div class="input-with-icon">
+                                    <input type="email" class="form-control form-control-custom" 
+                                           placeholder="example@email.com" required>
+                                    <span class="input-icon">
+                                        <i class="fas fa-envelope"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group-custom">
+                                <label class="form-label-custom">رقم الهاتف</label>
+                                <div class="input-with-icon">
+                                    <input type="tel" class="form-control form-control-custom" 
+                                           placeholder="+968 XXXXXXXX" required>
+                                    <span class="input-icon">
+                                        <i class="fas fa-phone"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group-custom">
+                                <label class="form-label-custom">الموقع</label>
+                                <select class="form-select form-control-custom" required>
+                                    <option value="">اختر المحافظة</option>
+                                    <option value="مسقط">مسقط</option>
+                                    <option value="صلالة">صلالة</option>
+                                    <option value="نزوى">نزوى</option>
+                                    <option value="صحار">صحار</option>
+                                    <option value="صور">صور</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group-custom">
+                                <label class="form-label-custom">كلمة المرور</label>
+                                <div class="input-with-icon">
+                                    <input type="password" class="form-control form-control-custom" 
+                                           placeholder="أدخل كلمة مرور قوية" required>
+                                    <span class="input-icon">
+                                        <i class="fas fa-lock"></i>
+                                    </span>
+                                </div>
+                                <small class="text-muted">يجب أن تحتوي على 8 أحرف على الأقل</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group-custom">
+                                <label class="form-label-custom">تأكيد كلمة المرور</label>
+                                <div class="input-with-icon">
+                                    <input type="password" class="form-control form-control-custom" 
+                                           placeholder="أعد إدخال كلمة المرور" required>
+                                    <span class="input-icon">
+                                        <i class="fas fa-lock"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-buttons">
+                    <div></div>
+                    <button class="btn btn-primary btn-lg px-5" onclick="nextStep(2)">
+                        التالي <i class="fas fa-arrow-left ms-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- الخطوة 2: معلومات المشروع -->
+            <div class="form-section" id="step2">
+                <h3 class="mb-4 text-primary">
+                    <i class="fas fa-lightbulb me-2"></i>معلومات المشروع
+                </h3>
+                
+                <div class="form-card">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group-custom">
+                                <label class="form-label-custom">اسم المشروع</label>
+                                <input type="text" class="form-control form-control-custom" 
+                                       placeholder="أدخل اسم مشروعك" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group-custom">
+                                <label class="form-label-custom">نوع المشروع</label>
+                                <select class="form-select form-control-custom" required>
+                                    <option value="">اختر نوع المشروع</option>
+                                    <option value="منتجات">منتجات</option>
+                                    <option value="خدمات">خدمات</option>
+                                    <option value="منتجات وخدمات">منتجات وخدمات</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-group-custom">
+                                <label class="form-label-custom mb-3">مجال المشروع</label>
+                                <div class="business-type-cards">
+                                    <div class="business-type-card" data-type="food">
+                                        <div class="business-type-icon">
+                                            <i class="fas fa-utensils"></i>
+                                        </div>
+                                        <h6>الأطعمة</h6>
+                                        <p class="text-muted small">حلويات، أطباق تقليدية</p>
+                                    </div>
+                                    <div class="business-type-card" data-type="handicraft">
+                                        <div class="business-type-icon">
+                                            <i class="fas fa-hands"></i>
+                                        </div>
+                                        <h6>المشغولات اليدوية</h6>
+                                        <p class="text-muted small">حرف تقليدية، فخار</p>
+                                    </div>
+                                    <div class="business-type-card" data-type="cosmetics">
+                                        <div class="business-type-icon">
+                                            <i class="fas fa-spa"></i>
+                                        </div>
+                                        <h6>التجميل الطبيعي</h6>
+                                        <p class="text-muted small">زيوت، صابون طبيعي</p>
+                                    </div>
+                                    <div class="business-type-card" data-type="other">
+                                        <div class="business-type-icon">
+                                            <i class="fas fa-briefcase"></i>
+                                        </div>
+                                        <h6>مجالات أخرى</h6>
+                                        <p class="text-muted small">تعليم، خدمات، تقنية</p>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="businessField" required>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-group-custom">
+                                <label class="form-label-custom">وصف المشروع</label>
+                                <textarea class="form-control form-control-custom" rows="4" 
+                                          placeholder="اشرح فكرة مشروعك ونوع المنتجات أو الخدمات التي تقدمها"></textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group-custom">
+                                <label class="form-label-custom">الميزانية الأولية (ريال عماني)</label>
+                                <input type="number" class="form-control form-control-custom" 
+                                       min="100" value="1000" step="100">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group-custom">
+                                <label class="form-label-custom">مرحلة المشروع</label>
+                                <select class="form-select form-control-custom">
+                                    <option value="idea">مجرد فكرة</option>
+                                    <option value="planning">قيد التخطيط</option>
+                                    <option value="started">بدأ التنفيذ</option>
+                                    <option value="operating">قائم ويعمل</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-buttons">
+                    <button class="btn btn-outline-secondary btn-lg px-5" onclick="prevStep(1)">
+                        <i class="fas fa-arrow-right me-2"></i> السابق
+                    </button>
+                    <button class="btn btn-primary btn-lg px-5" onclick="nextStep(3)">
+                        التالي <i class="fas fa-arrow-left ms-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- الخطوة 3: المستندات -->
+            <div class="form-section" id="step3">
+                <h3 class="mb-4 text-primary">
+                    <i class="fas fa-file-alt me-2"></i>المستندات المطلوبة
+                </h3>
+                
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="form-card">
+                            <div class="alert alert-info mb-4">
+                                <i class="fas fa-info-circle me-2"></i>
+                                المستندات المرفوعة تستخدم للتحقق من هويتك وضمان أمان المنصة.
+                            </div>
+                            
+                            <div class="form-group-custom">
+                                <label class="form-label-custom">
+                                    <i class="fas fa-id-card me-2"></i>صورة البطاقة الشخصية
+                                </label>
+                                <div class="file-upload-area">
+                                    <input type="file" class="form-control form-control-custom" 
+                                           accept="image/*" id="idCard">
+                                    <small class="text-muted">يجب أن تكون الصورة واضحة وتظهر المعلومات بوضوح</small>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group-custom">
+                                <label class="form-label-custom">
+                                    <i class="fas fa-file-contract me-2"></i>السجل التجاري (إن وجد)
+                                </label>
+                                <div class="file-upload-area">
+                                    <input type="file" class="form-control form-control-custom" 
+                                           accept=".pdf,.jpg,.png" id="commercialRegister">
+                                    <small class="text-muted">PDF أو صورة للسجل التجاري</small>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group-custom">
+                                <label class="form-label-custom">
+                                    <i class="fas fa-home me-2"></i>إثبات العنوان
+                                </label>
+                                <div class="file-upload-area">
+                                    <input type="file" class="form-control form-control-custom" 
+                                           accept=".pdf,.jpg,.png" id="addressProof">
+                                    <small class="text-muted">فاتورة كهرباء أو ماء أو عقد إيجار</small>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group-custom">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                                    <label class="form-check-label" for="agreeTerms">
+                                        أوافق على <a href="terms.html" class="text-primary">شروط الاستخدام</a> 
+                                        و <a href="privacy-policy.html" class="text-primary">سياسة الخصوصية</a>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4">
+                        <div class="form-card">
+                            <h5 class="mb-3">فوائد التسجيل</h5>
+                            <ul class="benefits-list">
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    لوحة تحكم متكاملة
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    وصول إلى السوق الموحد
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    منصة ذكاء اصطناعي مجانية
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    تدريب ودعم فني
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    إدارة مالية ومخزون
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    تقارير وتحليلات متقدمة
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    تسويق وترويج للمنتجات
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-buttons">
+                    <button class="btn btn-outline-secondary btn-lg px-5" onclick="prevStep(2)">
+                        <i class="fas fa-arrow-right me-2"></i> السابق
+                    </button>
+                    <button class="btn btn-primary btn-lg px-5" onclick="nextStep(4)">
+                        التالي <i class="fas fa-arrow-left ms-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- الخطوة 4: التأكيد -->
+            <div class="form-section" id="step4">
+                <h3 class="mb-4 text-primary">
+                    <i class="fas fa-check-circle me-2"></i>تأكيد المعلومات
+                </h3>
+                
+                <div class="form-card">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <h5 class="mb-3">المعلومات الشخصية</h5>
+                            <div class="info-review">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted">الاسم:</span>
+                                    <span class="fw-bold" id="reviewName">-</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted">البريد الإلكتروني:</span>
+                                    <span class="fw-bold" id="reviewEmail">-</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted">رقم الهاتف:</span>
+                                    <span class="fw-bold" id="reviewPhone">-</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted">الموقع:</span>
+                                    <span class="fw-bold" id="reviewLocation">-</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <h5 class="mb-3">معلومات المشروع</h5>
+                            <div class="info-review">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted">اسم المشروع:</span>
+                                    <span class="fw-bold" id="reviewProjectName">-</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted">نوع المشروع:</span>
+                                    <span class="fw-bold" id="reviewProjectType">-</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted">مجال المشروع:</span>
+                                    <span class="fw-bold" id="reviewBusinessField">-</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted">الميزانية:</span>
+                                    <span class="fw-bold" id="reviewBudget">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="verification-section mt-4">
+                        <h5 class="mb-3">رمز التحقق</h5>
+                        <p class="text-muted mb-3">أدخل رمز التحقق الذي تم إرساله إلى بريدك الإلكتروني</p>
+                        <div class="verification-code">
+                            <input type="text" class="verification-input" maxlength="1">
+                            <input type="text" class="verification-input" maxlength="1">
+                            <input type="text" class="verification-input" maxlength="1">
+                            <input type="text" class="verification-input" maxlength="1">
+                            <input type="text" class="verification-input" maxlength="1">
+                            <input type="text" class="verification-input" maxlength="1">
+                        </div>
+                        <div class="text-center mt-3">
+                            <button class="btn btn-link" id="resendCode">
+                                لم يصلك الرمز؟ إعادة الإرسال
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-buttons">
+                    <button class="btn btn-outline-secondary btn-lg px-5" onclick="prevStep(3)">
+                        <i class="fas fa-arrow-right me-2"></i> السابق
+                    </button>
+                    <button class="btn btn-success btn-lg px-5" onclick="submitRegistration()">
+                        <i class="fas fa-check me-2"></i>تأكيد التسجيل
+                    </button>
+                </div>
+            </div>
+
+            <!-- رسالة النجاح -->
+            <div class="success-message" id="successMessage">
+                <div class="success-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h3 class="mb-3">تم التسجيل بنجاح! 🎉</h3>
+                <p class="lead mb-4" style="max-width: 600px; margin: 0 auto;">
+                    تهانينا! تم تسجيلك كرائد أعمال في منصة "منتجي". 
+                    سيتم مراجعة طلبك خلال 24 ساعة وإعلامك عبر البريد الإلكتروني.
+                </p>
+                <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+                    <a href="login.html" class="btn btn-primary btn-lg px-5">
+                        <i class="fas fa-sign-in-alt me-2"></i>تسجيل الدخول
+                    </a>
+                    <a href="entrepreneur-dashboard.html" class="btn btn-outline-primary btn-lg px-5">
+                        <i class="fas fa-tachometer-alt me-2"></i>لوحة التحكم
+                    </a>
+                    <a href="ai-platform.html" class="btn btn-info btn-lg px-5">
+                        <i class="fas fa-robot me-2"></i>منصة الذكاء الاصطناعي
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        let currentStep = 1;
+        const formData = {};
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // اختيار نوع المشروع
+            document.querySelectorAll('.business-type-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    // إزالة التحديد من جميع البطاقات
+                    document.querySelectorAll('.business-type-card').forEach(c => {
+                        c.classList.remove('selected');
+                    });
+                    
+                    // إضافة التحديد للبطاقة المختارة
+                    this.classList.add('selected');
+                    
+                    // حفظ القيمة
+                    document.getElementById('businessField').value = this.getAttribute('data-type');
+                });
+            });
+            
+            // التحقق من كود التحقق
+            const verificationInputs = document.querySelectorAll('.verification-input');
+            verificationInputs.forEach((input, index) => {
+                input.addEventListener('input', function(e) {
+                    // الانتقال للحقل التالي
+                    if (this.value.length === 1 && index < verificationInputs.length - 1) {
+                        verificationInputs[index + 1].focus();
+                    }
+                    
+                    // التحقق من صحة الكود
+                    if (index === verificationInputs.length - 1) {
+                        verifyCode();
+                    }
+                });
+                
+                input.addEventListener('keydown', function(e) {
+                    // الانتقال للحقل السابق عند الضغط على Backspace
+                    if (e.key === 'Backspace' && this.value.length === 0 && index > 0) {
+                        verificationInputs[index - 1].focus();
+                    }
+                });
+            });
+            
+            // إعادة إرسال كود التحقق
+            document.getElementById('resendCode').addEventListener('click', function(e) {
+                e.preventDefault();
+                showNotification('تم إعادة إرسال رمز التحقق', 'info');
+            });
+        });
+
+        // التنقل بين الخطوات
+        function nextStep(step) {
+            // التحقق من صحة البيانات في الخطوة الحالية
+            if (!validateStep(currentStep)) {
+                showNotification('الرجاء ملء جميع الحقول المطلوبة بشكل صحيح', 'danger');
+                return;
+            }
+            
+            // حفظ بيانات الخطوة الحالية
+            saveStepData(currentStep);
+            
+            // تحديث عرض الخطوات
+            updateStepDisplay(step);
+            
+            // تحديث بيانات المراجعة في الخطوة 4
+            if (step === 4) {
+                updateReviewData();
+            }
+        }
+
+        function prevStep(step) {
+            updateStepDisplay(step);
+        }
+
+        function updateStepDisplay(step) {
+            // إخفاء جميع الخطوات
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // إظهار الخطوة المطلوبة
+            document.getElementById(`step${step}`).classList.add('active');
+            
+            // تحديث مؤشر الخطوات
+            document.querySelectorAll('.step').forEach(stepElement => {
+                const stepNumber = parseInt(stepElement.getAttribute('data-step'));
+                stepElement.classList.remove('active', 'completed');
+                
+                if (stepNumber === step) {
+                    stepElement.classList.add('active');
+                } else if (stepNumber < step) {
+                    stepElement.classList.add('completed');
+                }
+            });
+            
+            currentStep = step;
+        }
+
+        function saveStepData(step) {
+            switch(step) {
+                case 1:
+                    formData.name = document.querySelector('#step1 input[type="text"]').value;
+                    formData.email = document.querySelector('#step1 input[type="email"]').value;
+                    formData.phone = document.querySelector('#step1 input[type="tel"]').value;
+                    formData.location = document.querySelector('#step1 select').value;
+                    formData.password = document.querySelectorAll('#step1 input[type="password"]')[0].value;
+                    break;
+                case 2:
+                    formData.projectName = document.querySelector('#step2 input[type="text"]').value;
+                    formData.projectType = document.querySelector('#step2 select').value;
+                    formData.businessField = document.getElementById('businessField').value;
+                    formData.projectDescription = document.querySelector('#step2 textarea').value;
+                    formData.budget = document.querySelector('#step2 input[type="number"]').value;
+                    formData.projectStage = document.querySelectorAll('#step2 select')[1].value;
+                    break;
+                case 3:
+                    formData.agreeTerms = document.getElementById('agreeTerms').checked;
+                    break;
+            }
+        }
+
+        function updateReviewData() {
+            document.getElementById('reviewName').textContent = formData.name || '-';
+            document.getElementById('reviewEmail').textContent = formData.email || '-';
+            document.getElementById('reviewPhone').textContent = formData.phone || '-';
+            document.getElementById('reviewLocation').textContent = formData.location || '-';
+            document.getElementById('reviewProjectName').textContent = formData.projectName || '-';
+            document.getElementById('reviewProjectType').textContent = formData.projectType || '-';
+            document.getElementById('reviewBusinessField').textContent = getBusinessFieldName(formData.businessField) || '-';
+            document.getElementById('reviewBudget').textContent = formData.budget ? `${formData.budget} ر.ع` : '-';
+        }
+
+        function getBusinessFieldName(value) {
+            const fields = {
+                'food': 'الأطعمة',
+                'handicraft': 'المشغولات اليدوية',
+                'cosmetics': 'التجميل الطبيعي',
+                'other': 'مجالات أخرى'
+            };
+            return fields[value] || value;
+        }
+
+        function validateStep(step) {
+            switch(step) {
+                case 1:
+                    const inputs = document.querySelectorAll('#step1 input[required], #step1 select[required]');
+                    for (let input of inputs) {
+                        if (!input.value.trim()) {
+                            input.classList.add('is-invalid');
+                            return false;
+                        } else {
+                            input.classList.remove('is-invalid');
+                        }
+                    }
+                    
+                    // التحقق من تطابق كلمات المرور
+                    const password = document.querySelectorAll('#step1 input[type="password"]')[0].value;
+                    const confirmPassword = document.querySelectorAll('#step1 input[type="password"]')[1].value;
+                    
+                    if (password !== confirmPassword) {
+                        showNotification('كلمات المرور غير متطابقة', 'danger');
+                        return false;
+                    }
+                    
+                    if (password.length < 8) {
+                        showNotification('كلمة المرور يجب أن تكون 8 أحرف على الأقل', 'danger');
+                        return false;
+                    }
+                    
+                    return true;
+                    
+                case 2:
+                    if (!document.querySelector('#step2 input[type="text"]').value) {
+                        showNotification('الرجاء إدخال اسم المشروع', 'danger');
+                        return false;
+                    }
+                    
+                    if (!document.getElementById('businessField').value) {
+                        showNotification('الرجاء اختيار مجال المشروع', 'danger');
+                        return false;
+                    }
+                    
+                    return true;
+                    
+                case 3:
+                    if (!document.getElementById('agreeTerms').checked) {
+                        showNotification('الرجاء الموافقة على الشروط والأحكام', 'danger');
+                        return false;
+                    }
+                    
+                    return true;
+                    
+                case 4:
+                    const verificationInputs = document.querySelectorAll('.verification-input');
+                    for (let input of verificationInputs) {
+                        if (!input.value) {
+                            showNotification('الرجاء إدخال رمز التحقق كاملاً', 'danger');
+                            return false;
+                        }
+                    }
+                    
+                    return true;
+            }
+        }
+
+        function verifyCode() {
+            const verificationInputs = document.querySelectorAll('.verification-input');
+            let code = '';
+            verificationInputs.forEach(input => {
+                code += input.value;
+            });
+            
+            // محاكاة التحقق من الكود
+            return code.length === 6;
+        }
+
+        function submitRegistration() {
+            if (!validateStep(4)) {
+                return;
+            }
+            
+            // التحقق من صحة رمز التحقق
+            if (!verifyCode()) {
+                showNotification('رمز التحقق غير صحيح', 'danger');
+                return;
+            }
+            
+            // محاكاة إرسال البيانات
+            showLoading();
+            
+            setTimeout(() => {
+                hideLoading();
+                
+                // إخفاء نموذج التسجيل
+                document.querySelector('.form-section.active').style.display = 'none';
+                
+                // إظهار رسالة النجاح
+                document.getElementById('successMessage').style.display = 'block';
+                
+                // حفظ بيانات المستخدم
+                localStorage.setItem('registeredUser', JSON.stringify(formData));
+                
+                showNotification('تم تسجيلك بنجاح! سيتم مراجعة طلبك خلال 24 ساعة', 'success');
+            }, 2000);
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type} position-fixed`;
+            notification.style.cssText = `
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 9999;
+                min-width: 300px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                border-radius: 10px;
+                text-align: center;
+            `;
+            notification.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'} me-2"></i>
+                ${message}
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        function showLoading() {
+            const loadingDiv = document.createElement('div');
+            loadingDiv.className = 'loading-overlay';
+            loadingDiv.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(255,255,255,0.9);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 9999;
+            `;
+            loadingDiv.innerHTML = `
+                <div class="text-center">
+                    <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                        <span class="visually-hidden">جاري التحميل...</span>
+                    </div>
+                    <p class="mt-3 text-primary">جاري معالجة طلبك...</p>
+                </div>
+            `;
+            
+            document.body.appendChild(loadingDiv);
+        }
+
+        function hideLoading() {
+            const loadingDiv = document.querySelector('.loading-overlay');
+            if (loadingDiv) {
+                loadingDiv.remove();
+            }
+        }
+    </script>
+</body>
+</html>

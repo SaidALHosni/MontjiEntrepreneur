@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قصص النجاح | منتجي</title>
+    <!-- Bootstrap RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary: #28a745;
+            --secondary: #20c997;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --success: #198754;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+        }
+        
+        /* شريط التنقل */
+        .navbar {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* الهيرو */
+        .stories-hero {
+            background: linear-gradient(135deg, var(--success) 0%, #198754 100%);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stories-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.2;
+        }
+        
+        /* إحصائيات النجاح */
+        .success-stats {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-top: -50px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--success);
+            margin-bottom: 10px;
+        }
+        
+        /* بطاقات قصص النجاح */
+        .story-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            height: 100%;
+            margin-bottom: 30px;
+        }
+        
+        .story-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .story-image {
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .story-category {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: var(--success);
+            color: white;
+        }
+        
+        .story-content {
+            padding: 30px;
+        }
+        
+        .entrepreneur-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .entrepreneur-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 15px;
+        }
+        
+        .story-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--success);
+        }
+        
+        /* قصص الفيديو */
+        .video-story {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .video-story:hover .video-overlay {
+            opacity: 1;
+        }
+        
+        .play-btn {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--success);
+            font-size: 2rem;
+            transition: all 0.3s;
+        }
+        
+        .play-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+        
+        /* الفلاتر */
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+        
+        .filter-btn {
+            padding: 10px 25px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            background: white;
+            color: #666;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+        
+        /* قسم الشهادات */
+        .testimonials-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 100px 0;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin: 20px;
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 5rem;
+            color: var(--success);
+            opacity: 0.2;
+            font-family: serif;
+        }
+        
+        .testimonial-rating {
+            color: #ffc107;
+            margin-bottom: 20px;
+        }
+        
+        /* قسم مراحل النجاح */
+        .journey-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .journey-step {
+            text-align: center;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--success);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+        
+        .step-line {
+            position: absolute;
+            top: 30px;
+            right: -50%;
+            width: 100%;
+            height: 3px;
+            background: #e0e0e0;
+            z-index: -1;
+        }
+        
+        .journey-step:last-child .step-line {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .success-stats {
+                padding: 20px;
+                margin-top: -30px;
+            }
+            
+            .step-line {
+                display: none;
+            }
+            
+            .filter-buttons {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-store-alt me-2"></i>منتجي
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarStories">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarStories">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">عن منتجي</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="success-stories.html">قصص النجاح</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="training-courses.html">الدورات التدريبية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">اتصل بنا</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="login.html" class="btn btn-outline-primary me-2">تسجيل الدخول</a>
+                    <a href="register-entrepreneur.html" class="btn btn-primary">سجل كرائد أعمال</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- الهيرو -->
+    <section class="stories-hero">
+        <div class="container position-relative">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-3 fw-bold mb-4 animate__animated animate__fadeInDown">
+                        <i class="fas fa-trophy me-3"></i>قصص النجاح الملهمة
+                    </h1>
+                    <p class="lead mb-4 animate__animated animate__fadeInUp">
+                        قصص حقيقية لرواد أعمال عمانيين نجحوا في تحويل أحلامهم إلى مشاريع ناجحة
+                        بمساعدة منصة "منتجي". استلهم من تجاربهم وابدأ رحلتك الريادية.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 animate__animated animate__fadeIn">
+                        <a href="#stories" class="btn btn-light btn-lg px-4">
+                            <i class="fas fa-book-open me-2"></i>اقرأ القصص
+                        </a>
+                        <a href="#share-story" class="btn btn-outline-light btn-lg px-4">
+                            <i class="fas fa-share-alt me-2"></i>شارك قصتك
+                        </a>
+                        <a href="#journey" class="btn btn-outline-light btn-lg px-4">
+                            <i class="fas fa-road me-2"></i>رحلة النجاح
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center animate__animated animate__fadeIn">
+                    <div class="bg-white rounded-circle p-5 d-inline-block shadow-lg">
+                        <i class="fas fa-medal fa-6x text-success"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- إحصائيات النجاح -->
+    <div class="container">
+        <div class="success-stats">
+            <div class="row text-center">
+                <div class="col-md-3 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-number">2,500+</div>
+                        <p class="text-muted mb-0">رائد أعمال ناجح</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-number">750+</div>
+                        <p class="text-muted mb-0">مليون ريال أرباح</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-number">94%</div>
+                        <p class="text-muted mb-0">نسبة نجاح المشاريع</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-number">4.8</div>
+                        <p class="text-muted mb-0">تقييم رضا العملاء</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الفلاتر -->
+    <section class="py-5">
+        <div class="container">
+            <div class="filter-buttons" id="categoryFilters">
+                <button class="filter-btn active" data-category="all">جميع القصص</button>
+                <button class="filter-btn" data-category="food">الأطعمة</button>
+                <button class="filter-btn" data-category="handicraft">المشغولات اليدوية</button>
+                <button class="filter-btn" data-category="cosmetics">التجميل الطبيعي</button>
+                <button class="filter-btn" data-category="technology">التكنولوجيا</button>
+                <button class="filter-btn" data-category="services">الخدمات</button>
+                <button class="filter-btn" data-category="home">المشاريع المنزلية</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قصص النجاح -->
+    <section id="stories" class="py-5">
+        <div class="container">
+            <div class="row" id="storiesContainer">
+                <!-- قصة 1 -->
+                <div class="col-lg-4 col-md-6" data-category="food">
+                    <div class="story-card">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                                 class="story-image" alt="مشروع أطعمة">
+                            <span class="story-category">أطعمة</span>
+                        </div>
+                        <div class="story-content">
+                            <div class="entrepreneur-info">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" 
+                                     class="entrepreneur-avatar" alt="سالم البلوشي">
+                                <div class="flex-grow-1">
+                                    <h5 class="mb-1">سالم البلوشي</h5>
+                                    <p class="text-muted mb-0 small">"مطبخ عماني" - مسقط</p>
+                                </div>
+                                <i class="fas fa-check-circle text-success"></i>
+                            </div>
+                            <h4 class="mb-3">من مطبخ المنزل إلى 3 فروع</h4>
+                            <p class="text-muted mb-4">
+                                بدأ سالم مشروعه من مطبخ منزله، واليوم يدير 3 فروع 
+                                ويوظف 15 شخصاً. إيراداته الشهرية تتجاوز 20,000 ريال.
+                            </p>
+                            <div class="story-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">20K</div>
+                                    <small class="text-muted">إيراد شهري</small>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">3</div>
+                                    <small class="text-muted">فروع</small>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">15</div>
+                                    <small class="text-muted">موظف</small>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline-success w-100 mt-3 read-story" data-id="1">
+                                <i class="fas fa-book-open me-2"></i>اقرأ القصة الكاملة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- قصة 2 -->
+                <div class="col-lg-4 col-md-6" data-category="handicraft">
+                    <div class="story-card">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                                 class="story-image" alt="مشغولات يدوية">
+                            <span class="story-category">مشغولات يدوية</span>
+                        </div>
+                        <div class="story-content">
+                            <div class="entrepreneur-info">
+                                <img src="https://randomuser.me/api/portraits/women/45.jpg" 
+                                     class="entrepreneur-avatar" alt="فاطمة الشكيلية">
+                                <div class="flex-grow-1">
+                                    <h5 class="mb-1">فاطمة الشكيلية</h5>
+                                    <p class="text-muted mb-0 small">"حرف عمانية" - نزوى</p>
+                                </div>
+                                <i class="fas fa-check-circle text-success"></i>
+                            </div>
+                            <h4 class="mb-3">إحياء التراث وتصديره للعالم</h4>
+                            <p class="text-muted mb-4">
+                                حولت فاطمة حرفة عائلية قديمة إلى مشروع يصدّر لمنطقة الخليج 
+                                وأوروبا. حققت مليون ريال مبيعات في عامين.
+                            </p>
+                            <div class="story-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">1M</div>
+                                    <small class="text-muted">مبيعات سنوية</small>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">8</div>
+                                    <small class="text-muted">دول</small>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">25</div>
+                                    <small class="text-muted">حرفي</small>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline-success w-100 mt-3 read-story" data-id="2">
+                                <i class="fas fa-book-open me-2"></i>اقرأ القصة الكاملة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- قصة 3 -->
+                <div class="col-lg-4 col-md-6" data-category="cosmetics">
+                    <div class="story-card">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1556228578-9c360e1d8d34?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                                 class="story-image" alt="مستحضرات تجميل">
+                            <span class="story-category">تجميل طبيعي</span>
+                        </div>
+                        <div class="story-content">
+                            <div class="entrepreneur-info">
+                                <img src="https://randomuser.me/api/portraits/women/32.jpg" 
+                                     class="entrepreneur-avatar" alt="نورة الفارسية">
+                                <div class="flex-grow-1">
+                                    <h5 class="mb-1">نورة الفارسية</h5>
+                                    <p class="text-muted mb-0 small">"طبيعة" - صلالة</p>
+                                </div>
+                                <i class="fas fa-check-circle text-success"></i>
+                            </div>
+                            <h4 class="mb-3">من الأعشاب إلى منتجات عالمية</h4>
+                            <p class="text-muted mb-4">
+                                استخدمت نورة الأعشاب العمانية في صناعة مستحضرات تجميل طبيعية 
+                                حققت انتشاراً واسعاً وحصلت على شهادات جودة دولية.
+                            </p>
+                            <div class="story-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">50+</div>
+                                    <small class="text-muted">منتج</small>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">3</div>
+                                    <small class="text-muted">شهادات جودة</small>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">500K</div>
+                                    <small class="text-muted">متابع</small>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline-success w-100 mt-3 read-story" data-id="3">
+                                <i class="fas fa-book-open me-2"></i>اقرأ القصة الكاملة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- قصص فيديو -->
+                <div class="col-lg-6 mb-4">
+                    <div class="video-story">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                             class="img-fluid rounded-3" alt="قصة نجاح فيديو">
+                        <div class="video-overlay">
+                            <div class="play-btn">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="mb-2">قصة نجاح: من البطالة إلى ريادة الأعمال</h4>
+                            <p class="text-muted">شاهد كيف تحول محمد من البحث عن عمل إلى صاحب مشروع ناجح</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4">
+                    <div class="video-story">
+                        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                             class="img-fluid rounded-3" alt="قصة نجاح فيديو">
+                        <div class="video-overlay">
+                            <div class="play-btn">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="mb-2">رحلة أم عزباء: بين التربية والتجارة</h4>
+                            <p class="text-muted">كيف وازنت سعاد بين تربية أولادها وإدارة مشروعها الناجح</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ترقيم الصفحات -->
+            <nav aria-label="ترقيم الصفحات" class="mt-5">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#">
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </section>
+
+    <!-- مراحل النجاح -->
+    <section id="journey" class="journey-section">
+        <div class="container">
+            <h2 class="text-center mb-5">رحلة النجاح مع منتجي</h2>
+            <p class="lead text-center mb-5" style="max-width: 800px; margin: 0 auto;">
+                كل قصة نجاح تمر بمراحل متعددة. إليك المسار الذي سلكه رواد الأعمال الناجحون
+            </p>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="journey-step">
+                        <div class="step-number">1</div>
+                        <h4 class="mb-3">الفكرة</h4>
+                        <p class="text-muted">استخدام منصة الذكاء الاصطناعي لتحليل الفكرة ودراسة جدواها</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="journey-step">
+                        <span class="step-line"></span>
+                        <div class="step-number">2</div>
+                        <h4 class="mb-3">التخطيط</h4>
+                        <p class="text-muted">إنشاء خطة عمل متكاملة مع منصة "منتجي"</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="journey-step">
+                        <span class="step-line"></span>
+                        <div class="step-number">3</div>
+                        <h4 class="mb-3">التنفيذ</h4>
+                        <p class="text-muted">بدء المشروع مع دعم فني وتدريب متخصص</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="journey-step">
+                        <span class="step-line"></span>
+                        <div class="step-number">4</div>
+                        <h4 class="mb-3">النمو</h4>
+                        <p class="text-muted">التوسع والتطوير مع أدوات متقدمة للإدارة والتسويق</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الشهادات -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 class="text-center mb-5">ماذا يقولون عنا؟</h2>
+            
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="mb-4">
+                            "منتجي غيرت حياتي تماماً. من خلال المنصة استطعت تحويل هوايتي في صناعة الحلويات 
+                            إلى مشروع يدر علي دخلاً ثابتاً وأصبح لدي متجر إلكتروني خاص بي."
+                        </p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://randomuser.me/api/portraits/women/67.jpg" 
+                                 class="rounded-circle me-3" width="50" height="50" alt="سارة">
+                            <div>
+                                <h6 class="mb-1">سرة الحارثية</h6>
+                                <small class="text-muted">صاحبة "حلى سارة"</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="mb-4">
+                            "الدعم الفني المميز والتدريب المتخصص ساعداني في تجاوز التحديات الأولى. 
+                            اليوم لدي 5 موظفين ومبيعاتنا تتجاوز 15,000 ريال شهرياً."
+                        </p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://randomuser.me/api/portraits/men/75.jpg" 
+                                 class="rounded-circle me-3" width="50" height="50" alt="خالد">
+                            <div>
+                                <h6 class="mb-1">خالد الرواحي</h6>
+                                <small class="text-muted">مؤسس "روائع عمان"</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="mb-4">
+                            "منصة الذكاء الاصطناعي ساعدتني في دراسة السوق بدقة ووضع خطة عمل واقعية. 
+                            خلال 8 أشهر فقط حققنا ربحية واستعدنا رأس المال."
+                        </p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://randomuser.me/api/portraits/women/89.jpg" 
+                                 class="rounded-circle me-3" width="50" height="50" alt="مريم">
+                            <div>
+                                <h6 class="mb-1">مريم السعدية</h6>
+                                <small class="text-muted">مديرة "نكهات عمانية"</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- شارك قصتك -->
+    <section id="share-story" class="py-5 text-center bg-white">
+        <div class="container">
+            <h2 class="mb-4">شاركنا قصتك الناجحة</h2>
+            <p class="lead mb-4" style="max-width: 600px; margin: 0 auto;">
+                هل لديك قصة نجاح مع "منتجي"؟ شاركها مع مجتمع رواد الأعمال 
+                وكن مصدر إلهام للآخرين.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <button class="btn btn-success btn-lg px-5 py-3" id="shareStoryBtn">
+                    <i class="fas fa-share-alt me-2"></i>شارك قصتك
+                </button>
+                <a href="register-entrepreneur.html" class="btn btn-outline-success btn-lg px-5 py-3">
+                    <i class="fas fa-rocket me-2"></i>ابدأ رحلتك
+                </a>
+                <a href="contact.html" class="btn btn-outline-primary btn-lg px-5 py-3">
+                    <i class="fas fa-headset me-2"></i>استفسر الآن
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-4">
+                        <i class="fas fa-store-alt me-2"></i>منتجي
+                    </h4>
+                    <p class="text-white-50">منصة عمانية متكاملة لدعم ريادة الأعمال والمشاريع الصغيرة والمتوسطة.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-linkedin-in fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-youtube fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-4">قصص النجاح</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#stories" class="footer-links">جميع القصص</a></li>
+                        <li class="mb-2"><a href="#stories" class="footer-links">الأطعمة</a></li>
+                        <li class="mb-2"><a href="#stories" class="footer-links">المشغولات</a></li>
+                        <li><a href="#stories" class="footer-links">التجميل الطبيعي</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-4">الموارد</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="training-courses.html" class="footer-links">الدورات التدريبية</a></li>
+                        <li class="mb-2"><a href="ai-platform.html" class="footer-links">منصة الذكاء الاصطناعي</a></li>
+                        <li class="mb-2"><a href="marketplace.html" class="footer-links">السوق الموحد</a></li>
+                        <li><a href="contact.html" class="footer-links">الدعم الفني</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5 class="mb-4">اشترك في نشرتنا</h5>
+                    <p class="text-white-50 mb-3">ابقَ على اطلاع بآخر قصص النجاح والتحديثات</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="بريدك الإلكتروني">
+                        <button class="btn btn-success" type="button">اشترك</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light opacity-25">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0 text-white-50">&copy; 2023 منتجي. جميع الحقوق محفوظة.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="privacy-policy.html" class="text-white-50 text-decoration-none me-3">سياسة الخصوصية</a>
+                    <a href="terms.html" class="text-white-50 text-decoration-none">شروط الاستخدام</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // فلترة القصص
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const storyCards = document.querySelectorAll('.story-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // إزالة النشاط من جميع الأزرار
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // إضافة النشاط للزر المحدد
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    
+                    // فلترة القصص
+                    storyCards.forEach(card => {
+                        if (category === 'all' || card.closest('[data-category]').getAttribute('data-category') === category) {
+                            card.style.display = 'block';
+                            setTimeout(() => {
+                                card.classList.add('animate__animated', 'animate__fadeIn');
+                            }, 100);
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // قراءة القصة الكاملة
+            document.querySelectorAll('.read-story').forEach(button => {
+                button.addEventListener('click', function() {
+                    const storyId = this.getAttribute('data-id');
+                    showStoryModal(storyId);
+                });
+            });
+            
+            // مشاركة قصة جديدة
+            document.getElementById('shareStoryBtn').addEventListener('click', function() {
+                showShareStoryModal();
+            });
+            
+            // تشغيل الفيديو
+            document.querySelectorAll('.play-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    showVideoModal();
+                });
+            });
+            
+            // وظائف المساعدة
+            function showStoryModal(storyId) {
+                const stories = {
+                    1: {
+                        title: "من مطبخ المنزل إلى 3 فروع",
+                        entrepreneur: "سالم البلوشي",
+                        project: "مطبخ عماني",
+                        location: "مسقط",
+                        fullStory: `
+                            <h4 class="mb-3">البداية</h4>
+                            <p>بدأ سالم مشروعه في 2020 من مطبخ منزله الصغير. كانت فكرته بسيطة: تقديم أطباق عمانية تقليدية بجودة عالية ونكهة أصلية. بدأ بطبخ أطباق قليلة وتوصيلها للجيران والأصدقاء.</p>
+                            
+                            <h4 class="mt-4 mb-3">التحديات</h4>
+                            <p>واجه سالم عدة تحديات في البداية:</p>
+                            <ul>
+                                <li>عدم معرفة كيفية التسعير المناسب</li>
+                                <li>صعوبة الوصول للعملاء الجدد</li>
+                                <li>عدم وجود نظام لإدارة الطلبات</li>
+                                <li>صعوبة حساب التكاليف والأرباح</li>
+                            </ul>
+                            
+                            <h4 class="mt-4 mb-3">الحل مع منتجي</h4>
+                            <p>بعد انضمام سالم إلى منصة "منتجي"، حصل على:</p>
+                            <ul>
+                                <li>دراسة جدوى متكاملة لمشروعه</li>
+                                <li>تدريب على إدارة المطاعم الصغيرة</li>
+                                <li>إنشاء متجر إلكتروني متكامل</li>
+                                <li>نظام لإدارة الطلبات والمخزون</li>
+                                <li>وصول إلى السوق الموحد</li>
+                            </ul>
+                            
+                            <h4 class="mt-4 mb-3">النتائج</h4>
+                            <p>خلال عامين فقط:</p>
+                            <ul>
+                                <li>زادت المبيعات بنسبة 400%</li>
+                                <li>افتتح 3 فروع جديدة</li>
+                                <li>وظف 15 شخصاً</li>
+                                <li>تجاوزت الإيرادات الشهرية 20,000 ريال</li>
+                                <li>حصل على شهادة الجودة الغذائية</li>
+                            </ul>
+                            
+                            <h4 class="mt-4 mb-3">نصيحة سالم للرواد الجدد</h4>
+                            <p>"ابدأ صغيراً، تعلم من أخطائك، واستخدم الأدوات المناسبة. منصة منتجي وفرت لي كل ما أحتاجه للنجاح."</p>
+                        `,
+                        stats: {
+                            revenue: "20,000 ريال/شهر",
+                            branches: "3 فروع",
+                            employees: "15 موظف",
+                            customers: "2,500+ عميل"
+                        }
+                    },
+                    2: {
+                        title: "إحياء التراث وتصديره للعالم",
+                        entrepreneur: "فاطمة الشكيلية",
+                        project: "حرف عمانية",
+                        location: "نزوى",
+                        fullStory: `
+                            <h4 class="mb-3">البداية</h4>
+                            <p>فاطمة ورثت الحرفة العائلية من جدتها. كانت تصنع الحلي التقليدية كمهنة جانبية، لكنها أرادت تحويلها إلى مشروع مستدام يحافظ على التراث ويوفر دخلاً جيداً.</p>
+                            
+                            <h4 class="mt-4 mb-3">التحديات</h4>
+                            <ul>
+                                <li>صعوبة التسويق للمنتجات التقليدية</li>
+                                <li>عدم معرفة أسواق التصدير</li>
+                                <li>صعوبة في إدارة الإنتاج والتسعير</li>
+                                <li>التنافس مع المنتجات المستوردة الرخيصة</li>
+                            </ul>
+                            
+                            <h4 class="mt-4 mb-3">الحل مع منتجي</h4>
+                            <ul>
+                                <li>دراسة سوقية شاملة للأسواق المحلية والدولية</li>
+                                <li>إنشاء علامة تجارية قوية</li>
+                                <li>تدريب على تصدير المنتجات</li>
+                                <li>نظام لإدارة الإنتاج والجودة</li>
+                                <li>تواصل مع معارض ودور أزياء دولية</li>
+                            </ul>
+                            
+                            <h4 class="mt-4 mb-3">النتائج</h4>
+                            <ul>
+                                <li>تصدير المنتجات لـ 8 دول خليجية وأوروبية</li>
+                                <li>تجاوزت المبيعات مليون ريال في عامين</li>
+                                <li>توظيف 25 حرفياً وحرفية</li>
+                                <li>مشاركة في معارض دولية</li>
+                                <li>تعاون مع مصممين أزياء عالميين</li>
+                            </ul>
+                            
+                            <h4 class="mt-4 mb-3">نصيحة فاطمة</h4>
+                            <p>"التراث ثروة حقيقية. استخدموا التقنية للترويج له، وحافظوا على الأصالة مع التطوير."</p>
+                        `,
+                        stats: {
+                            revenue: "1,000,000 ريال/سنتين",
+                            countries: "8 دول",
+                            artisans: "25 حرفي",
+                            exhibitions: "12 معرض دولي"
+                        }
+                    },
+                    3: {
+                        title: "من الأعشاب إلى منتجات عالمية",
+                        entrepreneur: "نورة الفارسية",
+                        project: "طبيعة",
+                        location: "صلالة",
+                        fullStory: `
+                            <h4 class="mb-3">البداية</h4>
+                            <p>نورة، خريجة صيدلة، لاحظت ندرة المنتجات الطبيعية في السوق المحلي. قررت الاستفادة من الأعشاب العمانية الفريدة في صناعة مستحضرات تجميل طبيعية.</p>
+                            
+                            <h4 class="mt-4 mb-3">التحديات</h4>
+                            <ul>
+                                <li>متطلبات ترخيص صارمة للمستحضرات</li>
+                                <li>تكاليف البحث والتطوير العالية</li>
+                                <li>منافسة شركات عالمية كبيرة</li>
+                                <li>صعوبة الحصول على شهادات الجودة</li>
+                            </ul>
+                            
+                            <h4 class="mt-4 mb-3">الحل مع منتجي</h4>
+                            <ul>
+                                <li>استشارات قانونية للمتطلبات الصحية</li>
+                                <li>معامل تطوير مجهزة بأدوات متطورة</li>
+                                <li>برامج تدريبية على التصنيع الدوائي</li>
+                                <li>مساعد في الحصول على شهادات الجودة</li>
+                                <li>تسويق متخصص للمنتجات الطبيعية</li>
+                            </ul>
+                            
+                            <h4 class="mt-4 mb-3">النتائج</h4>
+                            <ul>
+                                <li>إنتاج 50+ منتج طبيعي</li>
+                                <li>الحصول على 3 شهادات جودة دولية</li>
+                                <li>تجاوز عدد المتابعين 500,000</li>
+                                <li>تصدير المنتجات لدول خليجية</li>
+                                <li>فوز بعدة جوائز للابتكار</li>
+                            </ul>
+                            
+                            <h4 class="mt-4 mb-3">نصيحة نورة</h4>
+                            <p>"الطبيعة تقدم أفضل الحلول. اجمعوا بين العلم التقليدي والتقنية الحديثة لصناعة منتجات فريدة."</p>
+                        `,
+                        stats: {
+                            products: "50+ منتج",
+                            certificates: "3 شهادات جودة",
+                            followers: "500,000+ متابع",
+                            awards: "5 جوائز ابتكار"
+                        }
+                    }
+                };
+                
+                const story = stories[storyId];
+                if (!story) return;
+                
+                const modalHTML = `
+                    <div class="modal fade" id="storyModal" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">${story.title}</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="mb-4">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <div class="entrepreneur-info">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="me-3">
+                                                        <i class="fas fa-user-tie fa-2x text-success"></i>
+                                                    </div>
+                                                    <div>
+                                                        <h6 class="mb-1">${story.entrepreneur}</h6>
+                                                        <small class="text-muted">${story.project} - ${story.location}</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="story-content">
+                                        ${story.fullStory}
+                                    </div>
+                                    
+                                    <div class="story-stats mt-4 p-3 bg-light rounded">
+                                        <h6 class="mb-3">إحصائيات النجاح:</h6>
+                                        <div class="row text-center">
+                                            ${Object.entries(story.stats).map(([key, value]) => `
+                                                <div class="col-md-3 mb-2">
+                                                    <div class="stat-value">${value}</div>
+                                                    <small class="text-muted">${key}</small>
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                                    <button type="button" class="btn btn-success">شارك القصة</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.insertAdjacentHTML('beforeend', modalHTML);
+                const modal = new bootstrap.Modal(document.getElementById('storyModal'));
+                modal.show();
+                
+                // تنظيف المودال عند الإغلاق
+                document.getElementById('storyModal').addEventListener('hidden.bs.modal', function() {
+                    this.remove();
+                });
+            }
+            
+            function showShareStoryModal() {
+                const modalHTML = `
+                    <div class="modal fade" id="shareStoryModal" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">
+                                        <i class="fas fa-share-alt me-2"></i>شارك قصتك الناجحة
+                                    </h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <p class="mb-3">شاركنا قصتك الناجحة مع "منتجي" وكن مصدر إلهام للآخرين.</p>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">اسمك</label>
+                                        <input type="text" class="form-control" placeholder="أدخل اسمك">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">البريد الإلكتروني</label>
+                                        <input type="email" class="form-control" placeholder="example@email.com">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">اسم المشروع</label>
+                                        <input type="text" class="form-control" placeholder="اسم مشروعك">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">قصة نجاحك</label>
+                                        <textarea class="form-control" rows="4" placeholder="اكتب قصتك هنا..."></textarea>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">الصور (اختياري)</label>
+                                        <input type="file" class="form-control" accept="image/*" multiple>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                                    <button type="button" class="btn btn-success">إرسال القصة</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.insertAdjacentHTML('beforeend', modalHTML);
+                const modal = new bootstrap.Modal(document.getElementById('shareStoryModal'));
+                modal.show();
+                
+                // تنظيف المودال عند الإغلاق
+                document.getElementById('shareStoryModal').addEventListener('hidden.bs.modal', function() {
+                    this.remove();
+                });
+            }
+            
+            function showVideoModal() {
+                const modalHTML = `
+                    <div class="modal fade" id="videoModal" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-body p-0">
+                                    <div class="ratio ratio-16x9">
+                                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                                title="قصة نجاح" 
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                                allowfullscreen></iframe>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.insertAdjacentHTML('beforeend', modalHTML);
+                const modal = new bootstrap.Modal(document.getElementById('videoModal'));
+                modal.show();
+                
+                // تنظيف المودال عند الإغلاق
+                document.getElementById('videoModal').addEventListener('hidden.bs.modal', function() {
+                    this.remove();
+                });
+            }
+            
+            // تأثيرات التمرير
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                    }
+                });
+            }, observerOptions);
+            
+            // مراقبة العناصر
+            document.querySelectorAll('.story-card, .journey-step, .testimonial-card').forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>

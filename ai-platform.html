@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الذكاء الاصطناعي | منتجي</title>
+    <!-- Bootstrap RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- AOS Animation -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <style>
+        :root {
+            --primary: #28a745;
+            --secondary: #20c997;
+            --accent: #17a2b8;
+            --ai-color: #0dcaf0;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --purple: #6f42c1;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fb;
+        }
+        
+        /* شريط التنقل */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+        }
+        
+        /* الهيرو */
+        .hero-section {
+            background: linear-gradient(135deg, 
+                rgba(13, 202, 240, 0.95) 0%, 
+                rgba(32, 201, 151, 0.95) 100%),
+                url('https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.2;
+        }
+        
+        /* محادثة الذكاء الاصطناعي */
+        .ai-chat-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .chat-container {
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, var(--ai-color) 0%, #5bc0de 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .chat-body {
+            background: #f8f9fa;
+            padding: 30px;
+            height: 500px;
+            overflow-y: auto;
+        }
+        
+        .chat-message {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            flex-shrink: 0;
+        }
+        
+        .ai-avatar {
+            background: linear-gradient(135deg, var(--ai-color) 0%, #5bc0de 100%);
+            color: white;
+        }
+        
+        .user-avatar {
+            background: linear-gradient(135deg, var(--primary) 0%, #20c997 100%);
+            color: white;
+        }
+        
+        .message-content {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            max-width: 70%;
+        }
+        
+        .ai-message .message-content {
+            border-top-right-radius: 0;
+        }
+        
+        .user-message .message-content {
+            border-top-left-radius: 0;
+        }
+        
+        .user-message {
+            flex-direction: row-reverse;
+        }
+        
+        .user-message .message-avatar {
+            margin-left: 0;
+            margin-right: 15px;
+        }
+        
+        .chat-input {
+            background: white;
+            padding: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .chat-input textarea {
+            resize: none;
+            border-radius: 15px;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            min-height: 100px;
+        }
+        
+        /* أدوات الذكاء الاصطناعي */
+        .ai-tools-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .ai-tool-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            height: 100%;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            border: 2px solid transparent;
+        }
+        
+        .ai-tool-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            border-color: var(--ai-color);
+            text-decoration: none;
+        }
+        
+        .tool-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--ai-color) 0%, #5bc0de 100%);
+        }
+        
+        .ai-tool-card a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .ai-tool-card:hover .tool-icon {
+            transform: scale(1.1);
+            transition: transform 0.3s;
+        }
+        
+        .tool-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        /* نماذج الدراسات */
+        .studies-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .study-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            height: 100%;
+            margin-bottom: 30px;
+        }
+        
+        .study-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .study-header {
+            padding: 25px;
+            background: linear-gradient(135deg, var(--ai-color) 0%, #5bc0de 100%);
+            color: white;
+        }
+        
+        .study-content {
+            padding: 25px;
+        }
+        
+        .study-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--ai-color);
+        }
+        
+        /* كيفية العمل */
+        .how-it-works {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+            color: white;
+        }
+        
+        .step-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            height: 100%;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--ai-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+        
+        /* فوتر */
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        /* تأثيرات الحركة */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .floating-icon {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* التحسينات للجوال */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 80px 0;
+            }
+            
+            .chat-body {
+                height: 400px;
+            }
+            
+            .message-content {
+                max-width: 85%;
+            }
+            
+            .ai-tool-card {
+                padding: 30px 20px;
+            }
+        }
+        
+        /* تحسينات عامة */
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(135deg, var(--ai-color) 0%, #5bc0de 100%);
+            border-radius: 3px;
+        }
+        
+        .section-title.text-center::after {
+            right: 50%;
+            transform: translateX(50%);
+        }
+        
+        .btn-ai {
+            background: linear-gradient(135deg, var(--ai-color) 0%, #5bc0de 100%);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-ai:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(13, 202, 240, 0.3);
+            color: white;
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--ai-color) 0%, #5bc0de 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-robot me-2 text-info"></i>منتجي AI
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="ai-platform.html">الذكاء الاصطناعي</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="aiToolsDropdown" role="button"
+                            data-bs-toggle="dropdown">
+                            الأدوات
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="ai-business-idea.html">
+                                <i class="fas fa-lightbulb me-2"></i>مخطط الأعمال الذكي
+                            </a></li>
+                            <li><a class="dropdown-item" href="#analysis">
+                                <i class="fas fa-chart-line me-2"></i>تحليل السوق
+                            </a></li>
+                            <li><a class="dropdown-item" href="#feasibility">
+                                <i class="fas fa-file-invoice-dollar me-2"></i>دراسات الجدوى
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="ai-platform.html#chat">
+                                <i class="fas fa-comments me-2"></i>المساعد الذكي
+                            </a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#studies">نماذج</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how">كيف يعمل</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="entrepreneur-dashboard.html" class="btn btn-outline-info me-2">
+                        <i class="fas fa-tachometer-alt me-1"></i>لوحة التحكم
+                    </a>
+                    <a href="marketplace.html" class="btn btn-warning">
+                        <i class="fas fa-shopping-bag me-1"></i>السوق الموحد
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- الهيرو -->
+    <section class="hero-section" id="home">
+        <div class="container position-relative">
+            <h1 class="display-3 fw-bold mb-4 animate__animated animate__fadeInDown">
+                مساعد الذكاء الاصطناعي
+            </h1>
+            <p class="lead mb-4 animate__animated animate__fadeInUp" style="max-width: 800px; margin: 0 auto;">
+                استخدم قوة الذكاء الاصطناعي لتحليل أفكارك، إعداد دراسات الجدوى، 
+                وتحسين قراراتك الريادية بذكاء وسرعة
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3 animate__animated animate__fadeIn">
+                <a href="#chat" class="btn btn-light btn-lg px-4 py-3">
+                    <i class="fas fa-comments me-2"></i>ابدأ المحادثة
+                </a>
+                <a href="ai-business-idea.html" class="btn btn-outline-light btn-lg px-4 py-3">
+                    <i class="fas fa-lightbulb me-2"></i>مخطط الأعمال الذكي
+                </a>
+                <a href="#tools" class="btn btn-outline-light btn-lg px-4 py-3">
+                    <i class="fas fa-tools me-2"></i>استعرض الأدوات
+                </a>
+            </div>
+            <div class="animate__animated animate__fadeIn mt-5">
+                <i class="fas fa-arrow-down fa-2x text-white floating-icon"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- محادثة الذكاء الاصطناعي -->
+    <section class="ai-chat-section" id="chat">
+        <div class="container">
+            <h2 class="text-center mb-5 section-title">محادثة مع مساعد الذكاء الاصطناعي</h2>
+            <p class="lead text-center mb-5" style="max-width: 800px; margin: 0 auto;">
+                اسأل مساعدنا الذكي عن أي شيء يتعلق بريادة الأعمال، 
+                دراسة الجدوى، تحليل السوق، أو تطوير خطط العمل
+            </p>
+            
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h4 class="mb-2">
+                        <i class="fas fa-robot me-2"></i>مساعد منتجي الذكي
+                    </h4>
+                    <small>متصل الآن - جاهز للإجابة على أسئلتك</small>
+                </div>
+                
+                <div class="chat-body" id="chatBody">
+                    <!-- رسائل المحادثة -->
+                    <div class="chat-message ai-message">
+                        <div class="message-avatar ai-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="fw-bold mb-2">مساعد منتجي الذكي</div>
+                            <p class="mb-0">
+                                مرحباً بك! أنا مساعد الذكاء الاصطناعي الخاص بمنصة "منتجي". 
+                                كيف يمكنني مساعدتك اليوم في شؤون ريادة الأعمال؟
+                            </p>
+                            <small class="text-muted mt-2 d-block">الآن</small>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-message user-message">
+                        <div class="message-avatar user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="fw-bold mb-2">أنت</div>
+                            <p class="mb-0">
+                                أريد بدء مشروع أطعمة منزلية، هل يمكنك مساعدتي؟
+                            </p>
+                            <small class="text-muted mt-2 d-block">الآن</small>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-message ai-message">
+                        <div class="message-avatar ai-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="fw-bold mb-2">مساعد منتجي الذكي</div>
+                            <p class="mb-0">
+                                بالتأكيد! مشاريع الأطعمة المنزلية ممتازة للبدء. إليك بعض النقاط المهمة:
+                                <br><br>
+                                1. <strong>تحديد التخصص</strong>: ركز على نوع معين (حلويات، أطباق تقليدية، مشروبات)
+                                <br>
+                                2. <strong>التراخيص</strong>: تحتاج ترخيص صحي من البلدية
+                                <br>
+                                3. <strong>التسعير</strong>: احسب التكاليف بدقة وأضف هامش ربح 30-40%
+                                <br>
+                                4. <strong>التسويق</strong>: استخدم وسائل التواصل الاجتماعي والتسويق الشفهي
+                                <br><br>
+                                هل تريد إنشاء دراسة جدوى مفصلة لمشروعك؟
+                            </p>
+                            <small class="text-muted mt-2 d-block">الآن</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input">
+                    <form id="chatForm">
+                        <div class="mb-3">
+                            <textarea class="form-control" id="messageInput" 
+                                      placeholder="اكتب سؤالك هنا... (مثال: كيف أحسب تكاليف مشروعي؟)" 
+                                      required></textarea>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <button type="button" class="btn btn-outline-secondary btn-sm me-2" id="suggestQuestions">
+                                    <i class="fas fa-lightbulb"></i> أفكار مقترحة
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" id="clearChat">
+                                    <i class="fas fa-trash"></i> مسح المحادثة
+                                </button>
+                            </div>
+                            <button type="submit" class="btn btn-ai">
+                                <i class="fas fa-paper-plane me-2"></i>إرسال
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- اقتراحات الأسئلة -->
+            <div class="mt-4" id="suggestionsContainer" style="display: none;">
+                <h5 class="mb-3">أسئلة مقترحة:</h5>
+                <div class="row">
+                    <div class="col-md-4 mb-2">
+                        <button class="btn btn-outline-info w-100 suggestion-btn" data-question="كيف أحسب تكاليف مشروعي؟">
+                            حساب التكاليف
+                        </button>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <button class="btn btn-outline-info w-100 suggestion-btn" data-question="ما هي أفضل استراتيجيات التسويق لمشروع صغير؟">
+                            استراتيجيات التسويق
+                        </button>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <button class="btn btn-outline-info w-100 suggestion-btn" data-question="كيفة تحليل السوق والمنافسين؟">
+                            تحليل السوق
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- أدوات الذكاء الاصطناعي -->
+    <section class="ai-tools-section" id="tools">
+        <div class="container">
+            <h2 class="text-center mb-5 section-title">أدوات الذكاء الاصطناعي المتاحة</h2>
+            <p class="lead text-center mb-5" style="max-width: 800px; margin: 0 auto;">
+                اختر من بين أدواتنا الذكية التي تساعدك في كل مرحلة من مراحل مشروعك
+            </p>
+            
+            <div class="row">
+                <!-- مخطط الأعمال الذكي -->
+                <div class="col-lg-4 col-md-6">
+                    <a href="ai-business-idea.html" class="ai-tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3 class="mb-3">مخطط الأعمال الذكي</h3>
+                        <p class="text-muted mb-4">
+                            أنشئ خطة عمل متكاملة لمشروعك باستخدام الذكاء الاصطناعي.
+                            دراسة جدوى كاملة ومخطط تنفيذي.
+                        </p>
+                        <span class="btn btn-info">ابدأ التخطيط</span>
+                    </a>
+                </div>
+                
+                <!-- تحليل السوق -->
+                <div class="col-lg-4 col-md-6">
+                    <a href="#analysis" class="ai-tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-search-dollar"></i>
+                        </div>
+                        <h3 class="mb-3">تحليل السوق</h3>
+                        <p class="text-muted mb-4">
+                            احصل على تحليل مفصل للسوق المستهدف، المنافسين، 
+                            والفرص المتاحة لمشروعك.
+                        </p>
+                        <span class="btn btn-info">تحليل السوق</span>
+                    </a>
+                </div>
+                
+                <!-- الخطة المالية -->
+                <div class="col-lg-4 col-md-6">
+                    <a href="#feasibility" class="ai-tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <h3 class="mb-3">دراسة الجدوى المالية</h3>
+                        <p class="text-muted mb-4">
+                            خطط لميزانيتك، توقعات الإيرادات، 
+                            وحساب نقطة التعادل لمشروعك بشكل ذكي.
+                        </p>
+                        <span class="btn btn-info">ابدأ الدراسة</span>
+                    </a>
+                </div>
+                
+                <!-- الاستراتيجية التسويقية -->
+                <div class="col-lg-4 col-md-6">
+                    <a href="#marketing" class="ai-tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3 class="mb-3">استراتيجية تسويقية</h3>
+                        <p class="text-muted mb-4">
+                            طور استراتيجية تسويقية ذكية لمشروعك 
+                            بناءً على تحليل البيانات والسوق.
+                        </p>
+                        <span class="btn btn-info">إنشاء استراتيجية</span>
+                    </a>
+                </div>
+                
+                <!-- تحليل المخاطر -->
+                <div class="col-lg-4 col-md-6">
+                    <a href="#risks" class="ai-tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3 class="mb-3">تحليل المخاطر</h3>
+                        <p class="text-muted mb-4">
+                            حدد المخاطر المحتملة لمشروعك 
+                            واحصل على خطط بديلة للتخفيف منها.
+                        </p>
+                        <span class="btn btn-info">تحليل المخاطر</span>
+                    </a>
+                </div>
+                
+                <!-- مقارنات تنافسية -->
+                <div class="col-lg-4 col-md-6">
+                    <a href="#competition" class="ai-tool-card">
+                        <span class="tool-badge pulse-animation">الأكثر استخداماً</span>
+                        <div class="tool-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <h3 class="mb-3">مقارنات تنافسية</h3>
+                        <p class="text-muted mb-4">
+                            قارن مشروعك بالمنافسين الرئيسيين 
+                            واحصل على توصيات للتفوق عليهم.
+                        </p>
+                        <span class="btn btn-info">مقارنة المنافسين</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ميزات المنصة -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <h2 class="text-center mb-5 section-title">لماذا تختار منصة الذكاء الاصطناعي؟</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="text-center p-4">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4 class="mb-3">سرعة التنفيذ</h4>
+                        <p class="text-muted mb-0">
+                            احصل على خطط عمل وتقارير في دقائق بدلاً من أيام
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="text-center p-4">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4 class="mb-3">تحليل ذكي</h4>
+                        <p class="text-muted mb-0">
+                            تحليلات مبنية على بيانات حقيقية وتوقعات دقيقة
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="text-center p-4">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <h4 class="mb-3">دعم متكامل</h4>
+                        <p class="text-muted mb-0">
+                            مساعد ذكي متاح 24/7 للإجابة على استفساراتك
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="text-center p-4">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4 class="mb-3">توقعات دقيقة</h4>
+                        <p class="text-muted mb-0">
+                            توقعات مالية وسوقية مبنية على خوارزميات متطورة
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="text-center p-4">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h4 class="mb-3">تكامل تام</h4>
+                        <p class="text-muted mb-0">
+                            تكامل كامل مع لوحة التحكم والسوق الموحد
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="text-center p-4">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4 class="mb-3">آمن وموثوق</h4>
+                        <p class="text-muted mb-0">
+                            بياناتك محمية بأعلى معايير الأمان والخصوصية
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نماذج الدراسات -->
+    <section class="studies-section" id="studies">
+        <div class="container">
+            <h2 class="text-center mb-5 section-title">نماذج دراسات الجدوى الجاهزة</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="study-card">
+                        <div class="study-header">
+                            <h4 class="mb-2">مشروع أطعمة منزلية</h4>
+                            <small class="opacity-75">مشروع ناجح برأس مال منخفض</small>
+                        </div>
+                        <div class="study-content">
+                            <p class="mb-3">
+                                دراسة جدوى متكاملة لمشروع أطعمة منزلية متخصص 
+                                في الأطباق العمانية التقليدية والحلويات.
+                            </p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> رأس المال المطلوب: 2,000 ر.ع</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> فترة الاسترداد: 8 أشهر</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> معدل الربحية: 35%</li>
+                            </ul>
+                            <div class="study-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">94%</div>
+                                    <small>نسبة النجاح</small>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">128</div>
+                                    <small>مشروع ناجح</small>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline-info w-100 mt-3 use-template-btn" data-template="food">
+                                استخدم هذا النموذج
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="study-card">
+                        <div class="study-header">
+                            <h4 class="mb-2">مشروع مشغولات يدوية</h4>
+                            <small class="opacity-75">للحرفيين والمبدعين</small>
+                        </div>
+                        <div class="study-content">
+                            <p class="mb-3">
+                                دراسة لمشروع مشغولات يدوية تقليدية وعصرية 
+                                مع خطط تسويقية للمنتجات العمانية.
+                            </p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> رأس المال المطلوب: 1,500 ر.ع</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> فترة الاسترداد: 10 أشهر</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> معدل الربحية: 40%</li>
+                            </ul>
+                            <div class="study-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">89%</div>
+                                    <small>نسبة النجاح</small>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">96</div>
+                                    <small>مشروع ناجح</small>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline-info w-100 mt-3 use-template-btn" data-template="handicraft">
+                                استخدم هذا النموذج
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="study-card">
+                        <div class="study-header">
+                            <h4 class="mb-2">مشروع مستحضرات تجميل</h4>
+                            <small class="opacity-75">منتجات طبيعية عمانية</small>
+                        </div>
+                        <div class="study-content">
+                            <p class="mb-3">
+                                دراسة لمشروع مستحضرات تجميل طبيعية 
+                                باستخدام الأعشاب والزيوت العمانية.
+                            </p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> رأس المال المطلوب: 3,000 ر.ع</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> فترة الاسترداد: 12 شهراً</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> معدل الربحية: 45%</li>
+                            </ul>
+                            <div class="study-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">91%</div>
+                                    <small>نسبة النجاح</small>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">72</div>
+                                    <small>مشروع ناجح</small>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline-info w-100 mt-3 use-template-btn" data-template="cosmetics">
+                                استخدم هذا النموذج
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- كيفية العمل -->
+    <section class="how-it-works" id="how">
+        <div class="container">
+            <h2 class="text-center mb-5 section-title">كيف يعمل مساعد الذكاء الاصطناعي؟</h2>
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="step-card" data-aos="fade-up">
+                        <div class="step-number">1</div>
+                        <h4 class="mb-3">اطرح سؤالك</h4>
+                        <p class="mb-0 opacity-75">
+                            اشرح فكرتك أو مشكلتك للمساعد الذكي 
+                            بلغة عربية طبيعية
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="step-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="step-number">2</div>
+                        <h4 class="mb-3">تحليل البيانات</h4>
+                        <p class="mb-0 opacity-75">
+                            يحلل المساعد البيانات ويقدم إجابات 
+                            مبنية على معلومات دقيقة
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="step-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="step-number">3</div>
+                        <h4 class="mb-3">توليد التقارير</h4>
+                        <p class="mb-0 opacity-75">
+                            ينشئ لك تقارير مفصلة ودراسات جدوى 
+                            قابلة للتنزيل والمشاركة
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="step-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="step-number">4</div>
+                        <h4 class="mb-3">تطبيق النتائج</h4>
+                        <p class="mb-0 opacity-75">
+                            استخدم التوصيات في مشروعك الحقيقي 
+                            مع متابعة النتائج
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- دعوة للعمل -->
+    <section class="py-5 text-center" style="background: linear-gradient(135deg, var(--ai-color) 0%, #5bc0de 100%); color: white;">
+        <div class="container">
+            <h2 class="display-5 fw-bold mb-4">جاهز تبدأ رحلتك الذكية؟</h2>
+            <p class="lead mb-5" style="max-width: 700px; margin: 0 auto;">
+                استخدم قوة الذكاء الاصطناعي لتحويل أفكارك إلى مشاريع ناجحة.
+                ابدأ الآن مجاناً واستفد من خصم 50% على أول 6 أشهر.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="ai-business-idea.html" class="btn btn-light btn-lg px-5 py-3">
+                    <i class="fas fa-lightbulb me-2"></i>ابدأ بمخطط الأعمال
+                </a>
+                <a href="register-entrepreneur.html" class="btn btn-outline-light btn-lg px-5 py-3">
+                    <i class="fas fa-user-plus me-2"></i>سجل كرائد أعمال
+                </a>
+                <a href="entrepreneur-dashboard.html" class="btn btn-outline-light btn-lg px-5 py-3">
+                    <i class="fas fa-tachometer-alt me-2"></i>لوحة التحكم
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- فوتر -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-4">
+                        <i class="fas fa-robot me-2 text-info"></i>منتجي AI
+                    </h4>
+                    <p>منصة الذكاء الاصطناعي المتخصصة في ريادة الأعمال. نحول بياناتك إلى قرارات ذكية.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-linkedin-in fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-instagram fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-4">الأدوات</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="#chat">محادثة AI</a></li>
+                        <li class="mb-2"><a href="ai-business-idea.html">مخطط الأعمال</a></li>
+                        <li class="mb-2"><a href="#tools">أدوات التحليل</a></li>
+                        <li><a href="#studies">دراسات الجدوى</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-4">روابط سريعة</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="index.html">البوابة الرئيسية</a></li>
+                        <li class="mb-2"><a href="entrepreneur-dashboard.html">لوحة رائد الأعمال</a></li>
+                        <li class="mb-2"><a href="admin-dashboard.html">لوحة المشرفين</a></li>
+                        <li><a href="marketplace.html">السوق الموحد</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5 class="mb-4">اتصل بنا</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> مسقط، سلطنة عمان</p>
+                    <p><i class="fas fa-phone me-2"></i> +968 1234 5678</p>
+                    <p><i class="fas fa-envelope me-2"></i> ai@montaji.com</p>
+                    <div class="input-group mt-3">
+                        <input type="email" class="form-control" placeholder="اشترك في النشرة البريدية">
+                        <button class="btn btn-info" type="button">اشترك</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2023 منتجي AI. جميع الحقوق محفوظة.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="privacy-policy.html" class="text-white-50 text-decoration-none me-3">سياسة الخصوصية</a>
+                    <a href="terms.html" class="text-white-50 text-decoration-none">شروط الاستخدام</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+    <script>
+        // تهيئة AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+        
+        // محاكاة محادثة الذكاء الاصطناعي
+        const chatForm = document.getElementById('chatForm');
+        const chatBody = document.getElementById('chatBody');
+        const messageInput = document.getElementById('messageInput');
+        const suggestionsBtn = document.getElementById('suggestQuestions');
+        const suggestionsContainer = document.getElementById('suggestionsContainer');
+        const clearChatBtn = document.getElementById('clearChat');
+        
+        // إعداد مستمعي الأحداث للمحادثة
+        if (chatForm) {
+            chatForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleUserMessage();
+            });
+        }
+        
+        if (suggestionsBtn) {
+            suggestionsBtn.addEventListener('click', function() {
+                suggestionsContainer.style.display = suggestionsContainer.style.display === 'none' ? 'block' : 'none';
+            });
+        }
+        
+        if (clearChatBtn) {
+            clearChatBtn.addEventListener('click', function() {
+                if (confirm('هل تريد مسح محادثة الدردشة؟')) {
+                    clearChat();
+                }
+            });
+        }
+        
+        // مستمعي الأحداث لأزرار الاقتراحات
+        document.querySelectorAll('.suggestion-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const question = this.getAttribute('data-question');
+                messageInput.value = question;
+                suggestionsContainer.style.display = 'none';
+                handleUserMessage();
+            });
+        });
+        
+        // مستمعي الأحداث لنماذج القوالب
+        document.querySelectorAll('.use-template-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const template = this.getAttribute('data-template');
+                useTemplate(template);
+            });
+        });
+        
+        // معالجة رسالة المستخدم
+        function handleUserMessage() {
+            const message = messageInput.value.trim();
+            if (!message) return;
+            
+            // إضافة رسالة المستخدم
+            addMessage('user', message);
+            
+            // مسح حقل الإدخال
+            messageInput.value = '';
+            
+            // التمرير لآخر رسالة
+            scrollToBottom();
+            
+            // محاكاة رد الذكاء الاصطناعي بعد تأخير
+            setTimeout(() => {
+                const aiResponse = getAIResponse(message);
+                addMessage('ai', aiResponse);
+                scrollToBottom();
+            }, 1500);
+        }
+        
+        // إضافة رسالة جديدة
+        function addMessage(sender, content) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${sender}-message`;
+            
+            const avatarIcon = sender === 'ai' ? 'fa-robot' : 'fa-user';
+            const avatarClass = sender === 'ai' ? 'ai-avatar' : 'user-avatar';
+            const senderName = sender === 'ai' ? 'مساعد منتجي الذكي' : 'أنت';
+            
+            messageDiv.innerHTML = `
+                <div class="message-avatar ${avatarClass}">
+                    <i class="fas ${avatarIcon}"></i>
+                </div>
+                <div class="message-content">
+                    <div class="fw-bold mb-2">${senderName}</div>
+                    <p class="mb-0">${content}</p>
+                    <small class="text-muted mt-2 d-block">${new Date().toLocaleTimeString('ar-OM', { hour: '2-digit', minute: '2-digit' })}</small>
+                </div>
+            `;
+            
+            chatBody.appendChild(messageDiv);
+        }
+        
+        // توليد رد الذكاء الاصطناعي
+        function getAIResponse(message) {
+            const responses = {
+                default: "هذا سؤال ممتاز! بناءً على تحليل البيانات، أستطيع مساعدتك في تطوير فكرتك. هل يمكنك إعطائي المزيد من التفاصيل؟",
+                تكاليف: "لحساب تكاليف مشروعك بدقة، أحتاج معرفة: نوع المشروع، الموقع، وعدد الموظفين. بشكل عام، التكاليف تشمل: التجهيزات، المواد الأولية، الرواتب، والتسويق.",
+                تسويق: "للتسويق الفعال لمشروعك: 1) وسائل التواصل الاجتماعي 2) التسويق بالمحتوى 3) العروض الترويجية 4) برامج الولاء. هل تريد خطة تسويقية مفصلة؟",
+                سوق: "لتحليل السوق: 1) تحديد حجم السوق 2) دراسة المنافسين 3) فهم احتياجات العملاء 4) تحليل الاتجاهات. يمكنني مساعدتك في إنشاء تحليل سوق متكامل.",
+                تمويل: "لتمويل مشروعك: 1) التمويل الذاتي 2) قروض البنوك 3) المستثمرين 4) المنح الحكومية. في عمان، توجد برامج دعم عديدة للمشاريع الصغيرة.",
+                تراخيص: "للتراخيص في عمان: تحتاج لترخيص من البلدية، سجل تجاري، وترخيص صحي إذا كان مشروع أطعمة. يمكنني مساعدتك في معرفة المتطلبات الدقيقة."
+            };
+            
+            // البحث عن كلمات مفتاحية في الرسالة
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('تكاليف') || lowerMessage.includes('تكلفة')) {
+                return responses.تكاليف;
+            } else if (lowerMessage.includes('تسويق') || lowerMessage.includes('ترويج')) {
+                return responses.تسويق;
+            } else if (lowerMessage.includes('سوق') || lowerMessage.includes('منافس')) {
+                return responses.سوق;
+            } else if (lowerMessage.includes('تمويل') || lowerMessage.includes('مال')) {
+                return responses.تمويل;
+            } else if (lowerMessage.includes('ترخيص') || lowerMessage.includes('رخصة')) {
+                return responses.تراخيص;
+            } else if (lowerMessage.includes('أفكار') || lowerMessage.includes('مشروع جديد')) {
+                return "لأفكار المشاريع: 1) الأطعمة المنزلية 2) المشغولات اليدوية 3) خدمات التوصيل 4) التعليم الإلكتروني. أي مجال يهمك أكثر؟";
+            } else if (lowerMessage.includes('ربح') || lowerMessage.includes('أرباح')) {
+                return "لزيادة الأرباح: 1) خفض التكاليف 2) زيادة المبيعات 3) تحسين الجودة 4) تنويع المنتجات. هل تريد تحليل ربحية مشروع معين؟";
+            }
+            
+            return responses.default;
+        }
+        
+        // استخدام قالب دراسة جدوى
+        function useTemplate(template) {
+            const templates = {
+                food: {
+                    title: "مشروع أطعمة منزلية",
+                    message: "أريد إنشاء دراسة جدوى لمشروع أطعمة منزلية متخصص في الحلويات العمانية التقليدية"
+                },
+                handicraft: {
+                    title: "مشروع مشغولات يدوية",
+                    message: "أحتاج دراسة جدوى لمشروع مشغولات يدوية عمانية تقليدية وعصرية"
+                },
+                cosmetics: {
+                    title: "مشروع مستحضرات تجميل",
+                    message: "أرغب في دراسة جدوى لمشروع مستحضرات تجميل طبيعية من الأعشاب العمانية"
+                }
+            };
+            
+            const selectedTemplate = templates[template];
+            if (selectedTemplate) {
+                // توجيه إلى صفحة مخطط الأعمال مع البيانات
+                localStorage.setItem('templateData', JSON.stringify(selectedTemplate));
+                window.location.href = 'ai-business-idea.html';
+            }
+        }
+        
+        // مسح المحادثة
+        function clearChat() {
+            // الاحتفاظ على الرسالة الأولى من المساعد فقط
+            const initialMessage = chatBody.querySelector('.ai-message');
+            chatBody.innerHTML = '';
+            if (initialMessage) {
+                chatBody.appendChild(initialMessage);
+            } else {
+                // إضافة رسالة ترحيبية إذا لم تكن موجودة
+                addMessage('ai', 'مرحباً بك! أنا مساعد الذكاء الاصطناعي الخاص بمنصة "منتجي". كيف يمكنني مساعدتك اليوم في شؤون ريادة الأعمال؟');
+            }
+            scrollToBottom();
+        }
+        
+        // التمرير لأسفل
+        function scrollToBottom() {
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+        
+        // تأثيرات للبطاقات عند التمرير
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                }
+            });
+        }, observerOptions);
+        
+        // مراقبة العناصر
+        document.querySelectorAll('.ai-tool-card, .study-card, .step-card, .feature-icon').forEach(element => {
+            observer.observe(element);
+        });
+        
+        // تأثير التمرير السلس
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // إغلاق القوائم المنسدلة في الجوال
+                    if (window.innerWidth < 992) {
+                        const navbarCollapse = document.querySelector('.navbar-collapse');
+                        if (navbarCollapse.classList.contains('show')) {
+                            new bootstrap.Collapse(navbarCollapse).toggle();
+                        }
+                    }
+                }
+            });
+        });
+        
+        // تهيئة المحادثة الأولى
+        document.addEventListener('DOMContentLoaded', function() {
+            // إذا كانت المحادثة فارغة، أضف رسالة الترحيب
+            if (chatBody && chatBody.children.length === 0) {
+                addMessage('ai', 'مرحباً بك! أنا مساعد الذكاء الاصطناعي الخاص بمنصة "منتجي". كيف يمكنني مساعدتك اليوم في شؤون ريادة الأعمال؟');
+            }
+            
+            // تحميل القالب إذا كان هناك بيانات محفوظة
+            const templateData = localStorage.getItem('templateData');
+            if (templateData) {
+                const data = JSON.parse(templateData);
+                messageInput.value = data.message;
+                localStorage.removeItem('templateData');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السوق الموحد | منتجات رواد الأعمال العمانيين</title>
+    <!-- Bootstrap RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #28a745;
+            --secondary: #20c997;
+            --marketplace: #ff6b35;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        /* شريط التنقل */
+        .navbar {
+            background: linear-gradient(135deg, var(--marketplace) 0%, #ff8c42 100%);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* خلفية السوق */
+        .marketplace-hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                        url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            margin-bottom: 40px;
+        }
+        
+        /* بطاقات المنتجات */
+        .product-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            background: white;
+            height: 100%;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-image {
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .badge-new {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .badge-sale {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .badge-eco {
+            background: #28a745;
+            color: white;
+        }
+        
+        .product-rating {
+            color: #ffc107;
+            font-size: 0.9rem;
+        }
+        
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--marketplace);
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+        
+        /* الفلاتر */
+        .filter-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+        
+        /* رائد الأعمال */
+        .seller-info {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .seller-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 10px;
+        }
+        
+        /* عداد النتائج */
+        .results-counter {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* الفئات */
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, var(--marketplace) 0%, #ff8c42 100%);
+        }
+        
+        /* الترقية */
+        .promo-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+        
+        /* فوتر السوق */
+        .marketplace-footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+        
+        /* زر إضافة للسلة */
+        .add-to-cart-btn {
+            background: linear-gradient(135deg, var(--marketplace) 0%, #ff8c42 100%);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .add-to-cart-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+            color: white;
+        }
+        
+        /* Pagination */
+        .pagination-custom .page-link {
+            border-radius: 10px;
+            margin: 0 5px;
+            border: none;
+            color: var(--dark);
+        }
+        
+        .pagination-custom .page-item.active .page-link {
+            background: linear-gradient(135deg, var(--marketplace) 0%, #ff8c42 100%);
+            border-color: var(--marketplace);
+        }
+        
+        @media (max-width: 768px) {
+            .product-card {
+                margin-bottom: 25px;
+            }
+            
+            .filter-section {
+                padding: 20px;
+            }
+            
+            .marketplace-hero {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-store me-2"></i>سوق منتجي
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMarketplace">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMarketplace">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="marketplace.html">السوق الموحد</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="marketplace.html?category=food">الأطعمة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="marketplace.html?category=handicraft">المشغولات اليدوية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="marketplace.html?category=cosmetics">التجميل الطبيعي</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="marketplace.html?category=clothing">الملابس</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="cart.html" class="btn btn-outline-light position-relative me-3">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="position-absolute top-0 start-0 translate-middle badge rounded-pill bg-danger">
+                            3
+                        </span>
+                    </a>
+                    <div class="dropdown">
+                        <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user me-1"></i>حسابي
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="login.html">تسجيل الدخول</a></li>
+                            <li><a class="dropdown-item" href="register-entrepreneur.html">تسجيل كرائد أعمال</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="entrepreneur-dashboard.html">لوحة رائد الأعمال</a></li>
+                            <li><a class="dropdown-item" href="ai-platform.html">منصة الذكاء الاصطناعي</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- هيرو السوق -->
+    <section class="marketplace-hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-4">سوق المنتجات العمانية الأصيلة</h1>
+                    <p class="lead mb-4">تسوق من أفضل منتجات رواد الأعمال العمانيين. منتجات طبيعية، يدوية الصنع، بجودة عالية وأسعار مناسبة.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#products" class="btn btn-light btn-lg px-4 py-3">
+                            <i class="fas fa-shopping-bag me-2"></i>تصفح المنتجات
+                        </a>
+                        <a href="#categories" class="btn btn-outline-light btn-lg px-4 py-3">
+                            <i class="fas fa-list me-2"></i>استكشف الفئات
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <div class="bg-white rounded-circle p-4 d-inline-block shadow-lg">
+                        <i class="fas fa-store-alt fa-5x text-warning"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- البحث والفلاتر -->
+    <div class="container mb-4">
+        <div class="filter-section">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="ابحث عن منتج، فئة، أو رائد أعمال...">
+                        <button class="btn btn-warning">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <select class="form-select">
+                        <option value="">جميع الفئات</option>
+                        <option value="food">الأطعمة والمشروبات</option>
+                        <option value="handicraft">المشغولات اليدوية</option>
+                        <option value="cosmetics">مستحضرات التجميل</option>
+                        <option value="clothing">الملابس والأزياء</option>
+                        <option value="home">منتجات المنزل</option>
+                    </select>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <select class="form-select">
+                        <option value="">ترتيب حسب</option>
+                        <option value="popular">الأكثر شعبية</option>
+                        <option value="newest">الأحدث</option>
+                        <option value="price-low">السعر: من الأقل للأعلى</option>
+                        <option value="price-high">السعر: من الأعلى للأقل</option>
+                        <option value="rating">أعلى تقييم</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- فلاتر إضافية -->
+            <div class="row mt-3">
+                <div class="col-12">
+                    <div class="d-flex flex-wrap gap-2">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="freeShipping">
+                            <label class="form-check-label" for="freeShipping">
+                                توصيل مجاني
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="ecoFriendly">
+                            <label class="form-check-label" for="ecoFriendly">
+                                منتجات صديقة للبيئة
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="localProducts">
+                            <label class="form-check-label" for="localProducts">
+                                منتجات عمانية 100%
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="inStock">
+                            <label class="form-check-label" for="inStock">
+                                متوفر حالياً
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الفئات الرئيسية -->
+    <section id="categories" class="container mb-5">
+        <h2 class="mb-4">تصفح حسب الفئة</h2>
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h5 class="mb-2">الأطعمة</h5>
+                    <p class="text-muted small">حلويات، أطباق تقليدية، مخللات</p>
+                    <span class="badge bg-light text-dark">156 منتج</span>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <h5 class="mb-2">المشغولات اليدوية</h5>
+                    <p class="text-muted small">فخار، سجاد، حلي تقليدية</p>
+                    <span class="badge bg-light text-dark">89 منتج</span>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h5 class="mb-2">التجميل الطبيعي</h5>
+                    <p class="text-muted small">صابون طبيعي، زيوت، مستحضرات</p>
+                    <span class="badge bg-light text-dark">72 منتج</span>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h5 class="mb-2">الملابس</h5>
+                    <p class="text-muted small">أزياء تقليدية، مطرزات، أقمشة</p>
+                    <span class="badge bg-light text-dark">124 منتج</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- المنتجات -->
+    <section id="products" class="container mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0">المنتجات الأكثر شعبية</h2>
+            <div class="results-counter">
+                <span class="text-muted me-2">عرض</span>
+                <span class="fw-bold">16</span>
+                <span class="text-muted">من</span>
+                <span class="fw-bold">1,240</span>
+                <span class="text-muted">منتج</span>
+            </div>
+        </div>
+        
+        <div class="row">
+            <!-- المنتج 1 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="product-card">
+                    <span class="product-badge badge-new">جديد</span>
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                         class="product-image" alt="وجبة عمانية تقليدية">
+                    <div class="p-3">
+                        <h5 class="mb-2">وجبة عمانية تقليدية</h5>
+                        <p class="text-muted small mb-2">وجبة كاملة من الأرز واللحم مع الخضار والتوابل الخاصة</p>
+                        
+                        <div class="product-rating mb-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span class="text-muted ms-1">(48)</span>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="product-price">
+                                5.00 ر.ع
+                            </div>
+                            <div class="text-muted small">
+                                متوفر: 24
+                            </div>
+                        </div>
+                        
+                        <div class="seller-info">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" 
+                                 class="seller-avatar" alt="سالم البلوشي">
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0">سالم البلوشي</h6>
+                                <small class="text-muted">مسقط</small>
+                            </div>
+                            <i class="fas fa-check-circle text-success"></i>
+                        </div>
+                        
+                        <button class="btn add-to-cart-btn w-100 mt-3">
+                            <i class="fas fa-cart-plus me-2"></i>أضف للسلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- المنتج 2 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="product-card">
+                    <span class="product-badge badge-sale">خصم 20%</span>
+                    <img src="https://images.unsplash.com/photo-1534531173927-aeb928d54385?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                         class="product-image" alt="سجادة يدوية">
+                    <div class="p-3">
+                        <h5 class="mb-2">سجادة عمانية يدوية</h5>
+                        <p class="text-muted small mb-2">سجادة من الصوف الطبيعي بتصميم عماني تقليدي</p>
+                        
+                        <div class="product-rating mb-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span class="text-muted ms-1">(36)</span>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <span class="original-price">120.00 ر.ع</span>
+                                <span class="product-price">96.00 ر.ع</span>
+                            </div>
+                            <div class="text-muted small">
+                                متوفر: 8
+                            </div>
+                        </div>
+                        
+                        <div class="seller-info">
+                            <img src="https://randomuser.me/api/portraits/women/45.jpg" 
+                                 class="seller-avatar" alt="فاطمة الشكيلية">
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0">فاطمة الشكيلية</h6>
+                                <small class="text-muted">نزوى</small>
+                            </div>
+                            <i class="fas fa-check-circle text-success"></i>
+                        </div>
+                        
+                        <button class="btn add-to-cart-btn w-100 mt-3">
+                            <i class="fas fa-cart-plus me-2"></i>أضف للسلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- المنتج 3 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="product-card">
+                    <span class="product-badge badge-eco">صديق للبيئة</span>
+                    <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                         class="product-image" alt="صابون طبيعي">
+                    <div class="p-3">
+                        <h5 class="mb-2">صابون أعشاب عماني</h5>
+                        <p class="text-muted small mb-2">صابون طبيعي من الأعشاب العمانية للبشرة الحساسة</p>
+                        
+                        <div class="product-rating mb-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span class="text-muted ms-1">(52)</span>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="product-price">
+                                3.50 ر.ع
+                            </div>
+                            <div class="text-muted small">
+                                متوفر: 45
+                            </div>
+                        </div>
+                        
+                        <div class="seller-info">
+                            <img src="https://randomuser.me/api/portraits/women/32.jpg" 
+                                 class="seller-avatar" alt="نورة الفارسية">
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0">نورة الفارسية</h6>
+                                <small class="text-muted">صلالة</small>
+                            </div>
+                            <i class="fas fa-check-circle text-success"></i>
+                        </div>
+                        
+                        <button class="btn add-to-cart-btn w-100 mt-3">
+                            <i class="fas fa-cart-plus me-2"></i>أضف للسلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- المنتج 4 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                         class="product-image" alt="ملابس تقليدية">
+                    <div class="p-3">
+                        <h5 class="mb-2">ثوب عماني مطرز</h5>
+                        <p class="text-muted small mb-2">ثوب تقليدي مطرز يدوياً بخيوط ذهبية وفضية</p>
+                        
+                        <div class="product-rating mb-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span class="text-muted ms-1">(29)</span>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="product-price">
+                                85.00 ر.ع
+                            </div>
+                            <div class="text-muted small">
+                                متوفر: 12
+                            </div>
+                        </div>
+                        
+                        <div class="seller-info">
+                            <img src="https://randomuser.me/api/portraits/men/67.jpg" 
+                                 class="seller-avatar" alt="محمد الحوسني">
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0">محمد الحوسني</h6>
+                                <small class="text-muted">صور</small>
+                            </div>
+                            <i class="fas fa-check-circle text-success"></i>
+                        </div>
+                        
+                        <button class="btn add-to-cart-btn w-100 mt-3">
+                            <i class="fas fa-cart-plus me-2"></i>أضف للسلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- المزيد من المنتجات... -->
+        </div>
+        
+        <!-- الترقية -->
+        <div class="promo-banner text-center">
+            <h3 class="mb-3">عرض خاص للموسم!</h3>
+            <p class="mb-4">احصل على خصم 15% على جميع المشغولات اليدوية + توصيل مجاني للطلبات فوق 20 ريال</p>
+            <a href="marketplace.html?category=handicraft" class="btn btn-light btn-lg">
+                <i class="fas fa-gift me-2"></i>استعرض العروض
+            </a>
+        </div>
+        
+        <!-- ترقيم الصفحات -->
+        <nav aria-label="ترقيم الصفحات" class="mt-5">
+            <ul class="pagination pagination-custom justify-content-center">
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" tabindex="-1">
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                </li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item"><a class="page-link" href="#">4</a></li>
+                <li class="page-item"><a class="page-link" href="#">5</a></li>
+                <li class="page-item">
+                    <a class="page-link" href="#">
+                        <i class="fas fa-chevron-left"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </section>
+
+    <!-- فوتر السوق -->
+    <footer class="marketplace-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-4">
+                        <i class="fas fa-store me-2"></i>سوق منتجي
+                    </h4>
+                    <p class="text-white-50">أكبر سوق إلكتروني للمنتجات العمانية الأصلية من رواد الأعمال المحليين.</p>
+                    <div class="mt-3">
+                        <h6 class="text-white mb-3">وسائل الدفع المقبولة:</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-light text-dark p-2">بطاقات الائتمان</span>
+                            <span class="badge bg-light text-dark p-2">حساب بنكي</span>
+                            <span class="badge bg-light text-dark p-2">فوري</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-4">الفئات</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">الأطعمة</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">المشغولات اليدوية</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">التجميل الطبيعي</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">الملابس</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-4">المساعدة</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="contact.html" class="text-white-50 text-decoration-none">مركز المساعدة</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">سياسة التوصيل</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">سياسة الإرجاع</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">الأسئلة الشائعة</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5 class="mb-4">اشترك في النشرة</h5>
+                    <p class="text-white-50 mb-3">كن أول من يعرف عن العروض الجديدة والمنتجات المميزة</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="بريدك الإلكتروني">
+                        <button class="btn btn-warning" type="button">اشترك</button>
+                    </div>
+                    <div class="social-icons mt-4">
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-whatsapp fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-telegram fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light opacity-25">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0 text-white-50">&copy; 2023 سوق منتجي. جميع الحقوق محفوظة.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="index.html" class="text-white-50 text-decoration-none me-3">الرئيسية</a>
+                    <a href="about.html" class="text-white-50 text-decoration-none me-3">عن المنصة</a>
+                    <a href="privacy-policy.html" class="text-white-50 text-decoration-none">سياسة الخصوصية</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحديث عداد السلة
+            function updateCartCounter() {
+                const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+                const cartCounter = document.querySelector('.badge');
+                if (cartCounter) {
+                    cartCounter.textContent = cartItems.length;
+                }
+            }
+            
+            updateCartCounter();
+            
+            // إضافة منتج للسلة
+            document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productCard = this.closest('.product-card');
+                    const productName = productCard.querySelector('h5').textContent;
+                    const productPrice = productCard.querySelector('.product-price').textContent;
+                    
+                    // إضافة المنتج للسلة
+                    const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+                    cartItems.push({
+                        name: productName,
+                        price: productPrice,
+                        quantity: 1
+                    });
+                    localStorage.setItem('cartItems', JSON.stringify(cartItems));
+                    
+                    // تحديث العداد
+                    updateCartCounter();
+                    
+                    // إشعار النجاح
+                    showNotification('تم إضافة المنتج إلى سلة التسوق', 'success');
+                });
+            });
+            
+            // وظيفة إظهار الإشعارات
+            function showNotification(message, type) {
+                const alert = document.createElement('div');
+                alert.className = `alert alert-${type} position-fixed`;
+                alert.style.cssText = `
+                    top: 20px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    z-index: 9999;
+                    min-width: 300px;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                    border-radius: 10px;
+                    text-align: center;
+                `;
+                alert.textContent = message;
+                
+                document.body.appendChild(alert);
+                
+                setTimeout(() => {
+                    alert.remove();
+                }, 3000);
+            }
+            
+            // فلترة المنتجات
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', filterProducts);
+            });
+            
+            function filterProducts() {
+                // يمكن إضافة منطق الفلترة هنا
+                console.log('فلترة المنتجات...');
+            }
+        });
+    </script>
+</body>
+</html>

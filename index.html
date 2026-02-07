@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منتجي - البوابة الرئيسية | النظام المتكامل لريادة الأعمال</title>
+    <!-- Bootstrap RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary: #28a745;
+            --secondary: #20c997;
+            --accent: #17a2b8;
+            --entrepreneur: #6a11cb;
+            --marketplace: #ff6b35;
+            --admin: #dc3545;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+        }
+        
+        /* شريط التنقل */
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+        }
+        
+        /* الهيرو المتحرك */
+        .hero-section {
+            background: linear-gradient(135deg, 
+                rgba(40, 167, 69, 0.95) 0%, 
+                rgba(32, 201, 151, 0.95) 100%),
+                url('https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease-out;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.2;
+        }
+        
+        /* تصميم النص المتحرك */
+        .hero-animated-text {
+            height: 120px;
+            position: relative;
+            margin: 20px 0;
+        }
+        
+        .animated-text-wrapper {
+            position: relative;
+            height: 100%;
+        }
+        
+        .animated-text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            font-size: 3.5rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .animated-text.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .text-item {
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            padding: 0 10px;
+            border-radius: 10px;
+        }
+        
+        .hero-tagline-container {
+            height: 140px;
+            position: relative;
+            margin: 30px 0;
+        }
+        
+        .tagline-wrapper {
+            position: relative;
+            height: 100%;
+        }
+        
+        .hero-tagline {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.8s ease 0.2s;
+        }
+        
+        .hero-tagline.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .hero-image-container {
+            height: 450px;
+            position: relative;
+        }
+        
+        .hero-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hero-image.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+        
+        .hero-buttons {
+            position: relative;
+            height: 60px;
+            overflow: hidden;
+        }
+        
+        .hero-btn {
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+            white-space: nowrap;
+        }
+        
+        .hero-btn.active {
+            opacity: 1;
+            transform: translateY(0);
+            position: relative;
+        }
+        
+        .hero-indicators {
+            margin-top: 20px;
+        }
+        
+        .indicator-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .indicator-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: scale(1.1);
+        }
+        
+        .indicator-btn.active {
+            background: white;
+            color: var(--primary);
+            border-color: white;
+            transform: scale(1.1);
+        }
+        
+        .bg-purple {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        /* بوابة اللوحات */
+        .portals-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .portal-card {
+            border: none;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            height: 100%;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+        
+        .portal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+        }
+        
+        .portal-card.entrepreneur::before {
+            background: linear-gradient(135deg, var(--entrepreneur) 0%, #8a2be2 100%);
+        }
+        
+        .portal-card.admin::before {
+            background: linear-gradient(135deg, var(--admin) 0%, #c82333 100%);
+        }
+        
+        .portal-card.ai::before {
+            background: linear-gradient(135deg, var(--accent) 0%, #5bc0de 100%);
+        }
+        
+        .portal-card.marketplace::before {
+            background: linear-gradient(135deg, var(--marketplace) 0%, #ffa500 100%);
+        }
+        
+        .portal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .portal-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            color: white;
+            font-size: 2.5rem;
+        }
+        
+        .portal-card.entrepreneur .portal-icon {
+            background: linear-gradient(135deg, var(--entrepreneur) 0%, #8a2be2 100%);
+        }
+        
+        .portal-card.admin .portal-icon {
+            background: linear-gradient(135deg, var(--admin) 0%, #c82333 100%);
+        }
+        
+        .portal-card.ai .portal-icon {
+            background: linear-gradient(135deg, var(--accent) 0%, #5bc0de 100%);
+        }
+        
+        .portal-card.marketplace .portal-icon {
+            background: linear-gradient(135deg, var(--marketplace) 0%, #ffa500 100%);
+        }
+        
+        .portal-features {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+            text-align: right;
+        }
+        
+        .portal-features li {
+            padding: 8px 0;
+            color: #666;
+        }
+        
+        .portal-features li i {
+            color: var(--primary);
+            margin-left: 10px;
+        }
+        
+        /* قسم الإحصائيات */
+        .stats-section {
+            background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .stat-number.entrepreneur {
+            color: #8a2be2;
+        }
+        
+        .stat-number.admin {
+            color: #dc3545;
+        }
+        
+        .stat-number.ai {
+            color: #17a2b8;
+        }
+        
+        .stat-number.marketplace {
+            color: #ff6b35;
+        }
+        
+        /* كيفية الاختيار */
+        .choose-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .choose-card {
+            border: none;
+            border-radius: 15px;
+            padding: 30px;
+            height: 100%;
+            transition: all 0.3s;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .choose-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        /* فوتر */
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        /* تأثيرات الحركة */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .hero-image .rounded-circle {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 80px 0;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+            
+            .animated-text {
+                font-size: 2.5rem;
+            }
+            
+            .hero-tagline-container {
+                height: 180px;
+            }
+            
+            .hero-image-container {
+                height: 350px;
+                margin-top: 30px;
+            }
+            
+            .hero-buttons {
+                height: auto;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .hero-btn {
+                position: relative;
+                opacity: 0;
+                transform: translateY(10px);
+                width: 100%;
+            }
+            
+            .hero-btn.active {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-store-alt me-2"></i>منتجي
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">عن منتجي</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">اتصل بنا</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="login.html" class="btn btn-outline-light me-2">
+                        <i class="fas fa-sign-in-alt me-1"></i>تسجيل الدخول
+                    </a>
+                    <a href="register-entrepreneur.html" class="btn btn-warning fw-bold">
+                        <i class="fas fa-rocket me-1"></i>ابدأ مشروعك
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- الهيرو المتحرك -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="row align-items-center">
+                    <div class="col-lg-7">
+                        <!-- العنوان المتحرك -->
+                        <div class="hero-title-container mb-4">
+                            <h1 class="display-3 fw-bold mb-2">نحوّل</h1>
+                            <div class="hero-animated-text">
+                                <div class="animated-text-wrapper">
+                                    <span class="animated-text active" data-index="0">
+                                        <span class="text-item">مشروعك المنزلي</span>
+                                        <i class="fas fa-home ms-2"></i>
+                                    </span>
+                                    <span class="animated-text" data-index="1">
+                                        <span class="text-item">فكرتك الريادية</span>
+                                        <i class="fas fa-lightbulb ms-2"></i>
+                                    </span>
+                                    <span class="animated-text" data-index="2">
+                                        <span class="text-item">مشروعك الناشئ</span>
+                                        <i class="fas fa-rocket ms-2"></i>
+                                    </span>
+                                    <span class="animated-text" data-index="3">
+                                        <span class="text-item">متجرك الإلكتروني</span>
+                                        <i class="fas fa-store ms-2"></i>
+                                    </span>
+                                    <span class="animated-text" data-index="4">
+                                        <span class="text-item">طموحك الشبابي</span>
+                                        <i class="fas fa-users ms-2"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <h1 class="display-3 fw-bold mt-2">إلى واقع ناجح</h1>
+                        </div>
+
+                        <!-- الرسالة الوصفية المتحركة -->
+                        <div class="hero-tagline-container">
+                            <div class="tagline-wrapper">
+                                <p class="lead hero-tagline active" data-index="0">
+                                    <strong>من بيتك.. ابدأ مشروعك</strong><br>
+                                    حوّل هوايتك في الطبخ، الحلويات، أو المشغولات اليدوية 
+                                    إلى مشروع منزلي ناجح يدر عليك دخلًا مستمرًا.
+                                </p>
+                                <p class="lead hero-tagline" data-index="1">
+                                    <strong>من فكرة إلى مشروع قابل للنمو</strong><br>
+                                    استخدم أدواتنا الذكية لتطوير فكرتك، إنشاء خطة عمل، 
+                                    وإطلاق مشروعك الريادي بثقة واحترافية.
+                                </p>
+                                <p class="lead hero-tagline" data-index="2">
+                                    <strong>ارتقِ بمشروعك الناشئ</strong><br>
+                                    أدوات متقدمة للإدارة، التسويق، والتوسع لتحويل 
+                                    شركتك الناشئة إلى شركة رائدة في السوق.
+                                </p>
+                                <p class="lead hero-tagline" data-index="3">
+                                    <strong>استخدم السوق الموحد</strong><br>
+                                    انضم إلى أكبر سوق عماني للمنتجات المحلية وابدأ البيع 
+                                    على منصة موثوقة مع نظام دفع وشحن متكامل.
+                                </p>
+                                <p class="lead hero-tagline" data-index="4">
+                                    <strong>لطموح الشباب لا حدود</strong><br>
+                                    نوفر لك المسار الكامل من التدريب إلى التمويل 
+                                    لتحويل طموحك إلى مشروع حقيقي وناجح.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- الأزرار -->
+                        <div class="hero-buttons d-flex flex-wrap gap-3">
+                            <a href="#portals" class="btn btn-light btn-lg px-4 py-3 hero-btn active" data-index="0">
+                                <i class="fas fa-home me-2"></i>ابدأ مشروعك المنزلي
+                            </a>
+                            <a href="#entrepreneur" class="btn btn-light btn-lg px-4 py-3 hero-btn" data-index="1">
+                                <i class="fas fa-rocket me-2"></i>ابدأ مشروعك الريادي
+                            </a>
+                            <a href="#startups" class="btn btn-light btn-lg px-4 py-3 hero-btn" data-index="2">
+                                <i class="fas fa-building me-2"></i>طور شركتك الناشئة
+                            </a>
+                            <a href="#marketplace" class="btn btn-light btn-lg px-4 py-3 hero-btn" data-index="3">
+                                <i class="fas fa-store me-2"></i>انضم للسوق الموحد
+                            </a>
+                            <a href="#youth" class="btn btn-light btn-lg px-4 py-3 hero-btn" data-index="4">
+                                <i class="fas fa-users me-2"></i>لطلاب وخريجي الجامعات
+                            </a>
+                            <a href="ai-platform.html" class="btn btn-outline-light btn-lg px-4 py-3">
+                                <i class="fas fa-robot me-2"></i>منصة الذكاء الاصطناعي
+                            </a>
+                        </div>
+
+                        <!-- مؤشرات التبديل -->
+                        <div class="hero-indicators mt-4">
+                            <div class="d-flex justify-content-center gap-2">
+                                <button class="indicator-btn active" data-index="0" title="المشاريع المنزلية">
+                                    <i class="fas fa-home"></i>
+                                </button>
+                                <button class="indicator-btn" data-index="1" title="ريادة الأعمال">
+                                    <i class="fas fa-lightbulb"></i>
+                                </button>
+                                <button class="indicator-btn" data-index="2" title="الشركات الناشئة">
+                                    <i class="fas fa-rocket"></i>
+                                </button>
+                                <button class="indicator-btn" data-index="3" title="السوق الموحد">
+                                    <i class="fas fa-store"></i>
+                                </button>
+                                <button class="indicator-btn" data-index="4" title="الشباب الطموحين">
+                                    <i class="fas fa-users"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-5">
+                        <div class="hero-image-container position-relative">
+                            <!-- الصور المتحركة -->
+                            <div class="hero-image-wrapper">
+                                <div class="hero-image active" data-index="0">
+                                    <img src="image/Front.jpeg" 
+                                         alt="المشاريع المنزلية" class="img-fluid rounded-3 shadow-lg">
+                                    <div class="position-absolute top-0 start-0 translate-middle bg-warning text-dark p-3 rounded-circle">
+                                        <i class="fas fa-home fa-2x"></i>
+                                    </div>
+                                </div>
+                                <div class="hero-image" data-index="1">
+                                    <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                                         alt="ريادة الأعمال" class="img-fluid rounded-3 shadow-lg">
+                                    <div class="position-absolute top-0 start-0 translate-middle bg-primary text-white p-3 rounded-circle">
+                                        <i class="fas fa-lightbulb fa-2x"></i>
+                                    </div>
+                                </div>
+                                <div class="hero-image" data-index="2">
+                                    <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                                         alt="الشركات الناشئة" class="img-fluid rounded-3 shadow-lg">
+                                    <div class="position-absolute top-0 start-0 translate-middle bg-success text-white p-3 rounded-circle">
+                                        <i class="fas fa-rocket fa-2x"></i>
+                                    </div>
+                                </div>
+                                <div class="hero-image" data-index="3">
+                                    <img src="image/StartEnt.jpeg" 
+                                         alt="السوق الموحد" class="img-fluid rounded-3 shadow-lg">
+                                    <div class="position-absolute top-0 start-0 translate-middle bg-warning text-white p-3 rounded-circle">
+                                        <i class="fas fa-store fa-2x"></i>
+                                    </div>
+                                </div>
+                                <div class="hero-image" data-index="4">
+                                    <img src="image/Back.jpeg" 
+                                         alt="الشباب الطموحين" class="img-fluid rounded-3 shadow-lg">
+                                    <div class="position-absolute top-0 start-0 translate-middle bg-purple text-white p-3 rounded-circle">
+                                        <i class="fas fa-users fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بوابة اللوحات -->
+    <section class="portals-section" id="portals">
+        <div class="container">
+            <h2 class="text-center mb-5">بوابات النظام المتكامل</h2>
+            <p class="lead text-center mb-5" style="max-width: 800px; margin: 0 auto;">
+                كل بوابة مصممة خصيصاً لتلبية احتياجات مستخدم مختلف في نظام "منتجي"
+            </p>
+            
+            <div class="row">
+                <!-- بوابة رائد الأعمال -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="portal-card entrepreneur">
+                        <div class="portal-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h3 class="mb-4">لوحة رائد الأعمال</h3>
+                        <p class="text-muted mb-4">
+                            إدارة مشروعك بشكل كامل. المبيعات، المخزون، الموارد البشرية، 
+                            والتقارير المالية في مكان واحد.
+                        </p>
+                        <ul class="portal-features">
+                            <li><i class="fas fa-check-circle"></i> الإدارة المالية الشاملة</li>
+                            <li><i class="fas fa-check-circle"></i> إدارة المخزون والمواد</li>
+                            <li><i class="fas fa-check-circle"></i> الموارد البشرية والرواتب</li>
+                            <li><i class="fas fa-check-circle"></i> التقارير والتحليلات</li>
+                        </ul>
+                        <a href="entrepreneur-dashboard.html" class="btn btn-primary mt-3">
+                            <i class="fas fa-sign-in-alt me-2"></i>الدخول للوحة
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- بوابة المشرفين -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="portal-card admin">
+                        <div class="portal-icon">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <h3 class="mb-4">لوحة المشرفين</h3>
+                        <p class="text-muted mb-4">
+                            إدارة منصة "منتجي" كاملة. مراقبة الرواد، المنتجات، 
+                            الطلبات، وضمان جودة الخدمة.
+                        </p>
+                        <ul class="portal-features">
+                            <li><i class="fas fa-check-circle"></i> إدارة حسابات الرواد</li>
+                            <li><i class="fas fa-check-circle"></i> مراقبة المنتجات</li>
+                            <li><i class="fas fa-check-circle"></i> إدارة الطلبات والمشاكل</li>
+                            <li><i class="fas fa-check-circle"></i> تقارير المنصة الشاملة</li>
+                        </ul>
+                        <a href="admin-dashboard.html" class="btn btn-danger mt-3">
+                            <i class="fas fa-sign-in-alt me-2"></i>الدخول للوحة
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- بوابة الذكاء الاصطناعي -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="portal-card ai">
+                        <div class="portal-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3 class="mb-4">منصة الذكاء الاصطناعي</h3>
+                        <p class="text-muted mb-4">
+                            استخدم قوة الذكاء الاصطناعي لتحليل مشروعك، 
+                            دراسة الجدوى، وتحسين القرارات.
+                        </p>
+                        <ul class="portal-features">
+                            <li><i class="fas fa-check-circle"></i> دراسة جدوى ذكية</li>
+                            <li><i class="fas fa-check-circle"></i> تحليل السوق الآني</li>
+                            <li><i class="fas fa-check-circle"></i> توقعات مالية دقيقة</li>
+                            <li><i class="fas fa-check-circle"></i> توصيات تحسينية</li>
+                        </ul>
+                        <a href="ai-platform.html" class="btn btn-info mt-3">
+                            <i class="fas fa-sign-in-alt me-2"></i>الدخول للمنصة
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- بوابة السوق الموحد -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="portal-card marketplace">
+                        <div class="portal-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <h3 class="mb-4">السوق الموحد</h3>
+                        <p class="text-muted mb-4">
+                            تسوق من أفضل منتجات رواد الأعمال العمانيين. 
+                            تجربة تسوق آمنة مع توصيل لكل السلطنة.
+                        </p>
+                        <ul class="portal-features">
+                            <li><i class="fas fa-check-circle"></i> آلاف المنتجات العمانية</li>
+                            <li><i class="fas fa-check-circle"></i> دفع إلكتروني آمن</li>
+                            <li><i class="fas fa-check-circle"></i> توصيل لكل المحافظات</li>
+                            <li><i class="fas fa-check-circle"></i> ضمان جودة المنتجات</li>
+                        </ul>
+                        <a href="marketplace.html" class="btn btn-warning mt-3">
+                            <i class="fas fa-sign-in-alt me-2"></i>الدخول للسوق
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- إحصائيات -->
+    <section class="stats-section">
+        <div class="container">
+            <h2 class="text-center mb-5 text-white">أرقام من منصة "منتجي"</h2>
+            <div class="row text-center">
+                <div class="col-md-3 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-number entrepreneur">2,500+</div>
+                        <p class="text-white-50">رائد أعمال نشط</p>
+                        <small>في لوحة رواد الأعمال</small>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-number admin">50+</div>
+                        <p class="text-white-50">مشرف منصة</p>
+                        <small>في لوحة المشرفين</small>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-number ai">10,000+</div>
+                        <p class="text-white-50">دراسة جدوى</p>
+                        <small>أنشئت بالذكاء الاصطناعي</small>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-number marketplace">15,000+</div>
+                        <p class="text-white-50">منتج متاح</p>
+                        <small>في السوق الموحد</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- كيفية الاختيار -->
+    <section class="choose-section">
+        <div class="container">
+            <h2 class="text-center mb-5">كيف تختار البوابة المناسبة؟</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="choose-card h-100">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="me-3">
+                                <i class="fas fa-user-tie fa-2x text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="mb-0">رائد أعمال</h4>
+                                <small class="text-muted">أصحاب المشاريع والشركات الناشئة</small>
+                            </div>
+                        </div>
+                        <p class="mb-4">
+                            إذا كنت تملك مشروعاً أو تريد بدء مشروع جديد، 
+                            اختر <strong>لوحة رائد الأعمال</strong> لإدارة 
+                            كل جوانب مشروعك.
+                        </p>
+                        <div class="text-end">
+                            <a href="entrepreneur-dashboard.html" class="btn btn-outline-primary">
+                                <i class="fas fa-arrow-left me-2"></i>اذهب للوحة
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="choose-card h-100">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="me-3">
+                                <i class="fas fa-user-shield fa-2x text-danger"></i>
+                            </div>
+                            <div>
+                                <h4 class="mb-0">مشرف منصة</h4>
+                                <small class="text-muted">موظفو منصة "منتجي"</small>
+                            </div>
+                        </div>
+                        <p class="mb-4">
+                            إذا كنت من فريق عمل "منتجي" المسؤول عن إدارة المنصة، 
+                            اختر <strong>لوحة المشرفين</strong>.
+                        </p>
+                        <div class="text-end">
+                            <a href="admin-dashboard.html" class="btn btn-outline-danger">
+                                <i class="fas fa-arrow-left me-2"></i>اذهب للوحة
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="choose-card h-100">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="me-3">
+                                <i class="fas fa-robot fa-2x text-info"></i>
+                            </div>
+                            <div>
+                                <h4 class="mb-0">مهتم بالذكاء الاصطناعي</h4>
+                                <small class="text-muted">للتحليل واتخاذ القرارات</small>
+                            </div>
+                        </div>
+                        <p class="mb-4">
+                            إذا كنت تريد تحليل مشروعك أو دراسة فكرة جديدة، 
+                            اختر <strong>منصة الذكاء الاصطناعي</strong>.
+                        </p>
+                        <div class="text-end">
+                            <a href="ai-platform.html" class="btn btn-outline-info">
+                                <i class="fas fa-arrow-left me-2"></i>اذهب للمنصة
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="choose-card h-100">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="me-3">
+                                <i class="fas fa-shopping-bag fa-2x text-warning"></i>
+                            </div>
+                            <div>
+                                <h4 class="mb-0">عميل أو متسوق</h4>
+                                <small class="text-muted">لمشتريات المنتجات العمانية</small>
+                            </div>
+                        </div>
+                        <p class="mb-4">
+                            إذا كنت تريد التسوق وشراء منتجات عمانية أصلية، 
+                            اختر <strong>السوق الموحد</strong>.
+                        </p>
+                        <div class="text-end">
+                            <a href="marketplace.html" class="btn btn-outline-warning">
+                                <i class="fas fa-arrow-left me-2"></i>اذهب للسوق
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- دعوة للعمل -->
+    <section class="py-5 text-center bg-white">
+        <div class="container">
+            <h2 class="mb-4">جديد على منصة "منتجي"؟</h2>
+            <p class="lead mb-4" style="max-width: 600px; margin: 0 auto;">
+                انضم إلى مجتمع رواد الأعمال في عمان وابدأ رحلتك الريادية اليوم.
+                سجل مجاناً واحصل على دعم كامل لتحويل فكرتك إلى مشروع ناجح.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="register-entrepreneur.html" class="btn btn-success btn-lg px-5 py-3">
+                    <i class="fas fa-user-plus me-2"></i>سجل كرائد أعمال
+                </a>
+                <a href="marketplace.html" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="fas fa-shopping-cart me-2"></i>تسوق من السوق الموحد
+                </a>
+                <a href="ai-platform.html" class="btn btn-info btn-lg px-5 py-3">
+                    <i class="fas fa-robot me-2"></i>جرب منصة الذكاء الاصطناعي
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- فوتر -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-4">
+                        <i class="fas fa-store-alt me-2"></i>منتجي
+                    </h4>
+                    <p>النظام المتكامل لريادة الأعمال في سلطنة عمان. منصة شاملة لدعم المشاريع الصغيرة والمتوسطة والمنزلية.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin-in fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-4">بوابات النظام</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="entrepreneur-dashboard.html">رائد الأعمال</a></li>
+                        <li class="mb-2"><a href="admin-dashboard.html">المشرفين</a></li>
+                        <li class="mb-2"><a href="ai-platform.html">الذكاء الاصطناعي</a></li>
+                        <li><a href="marketplace.html">السوق الموحد</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-4">روابط مهمة</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="about.html">عن منتجي</a></li>
+                        <li class="mb-2"><a href="success-stories.html">قصص النجاح</a></li>
+                        <li class="mb-2"><a href="training-courses.html">الدورات التدريبية</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5 class="mb-4">اتصل بنا</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> مسقط، سلطنة عمان</p>
+                    <p><i class="fas fa-phone me-2"></i> +968 1234 5678</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@montaji.com</p>
+                    <div class="input-group mt-3">
+                        <input type="email" class="form-control" placeholder="اشترك في النشرة البريدية">
+                        <button class="btn btn-success" type="button">اشترك</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2023 منتجي. جميع الحقوق محفوظة.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="privacy-policy.html" class="text-white-50 text-decoration-none me-3">سياسة الخصوصية</a>
+                    <a href="terms.html" class="text-white-50 text-decoration-none">شروط الاستخدام</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // كود الهيرو المتحرك
+        document.addEventListener('DOMContentLoaded', function() {
+            const heroElements = {
+                texts: document.querySelectorAll('.animated-text'),
+                taglines: document.querySelectorAll('.hero-tagline'),
+                images: document.querySelectorAll('.hero-image'),
+                buttons: document.querySelectorAll('.hero-btn'),
+                indicators: document.querySelectorAll('.indicator-btn')
+            };
+
+            let currentIndex = 0;
+            const totalSlides = heroElements.texts.length;
+            let autoSlideInterval;
+
+            // تهيئة جميع العناصر
+            function initializeSlides() {
+                heroElements.texts.forEach((text, index) => {
+                    text.classList.remove('active');
+                });
+                heroElements.taglines.forEach((tagline, index) => {
+                    tagline.classList.remove('active');
+                });
+                heroElements.images.forEach((image, index) => {
+                    image.classList.remove('active');
+                });
+                heroElements.buttons.forEach((button, index) => {
+                    button.classList.remove('active');
+                });
+                heroElements.indicators.forEach((indicator, index) => {
+                    indicator.classList.remove('active');
+                });
+            }
+
+            // عرض الشريحة المحددة
+            function showSlide(index) {
+                initializeSlides();
+                
+                heroElements.texts[index].classList.add('active');
+                heroElements.taglines[index].classList.add('active');
+                heroElements.images[index].classList.add('active');
+                heroElements.buttons[index].classList.add('active');
+                heroElements.indicators[index].classList.add('active');
+                
+                currentIndex = index;
+            }
+
+            // الانتقال للشريحة التالية
+            function nextSlide() {
+                let nextIndex = (currentIndex + 1) % totalSlides;
+                showSlide(nextIndex);
+            }
+
+            // بدء التشغيل التلقائي
+            function startAutoSlide() {
+                autoSlideInterval = setInterval(nextSlide, 5000); // التبديل كل 5 ثواني
+            }
+
+            // إيقاف التشغيل التلقائي
+            function stopAutoSlide() {
+                clearInterval(autoSlideInterval);
+            }
+
+            // إضافة أحداث النقر للمؤشرات
+            heroElements.indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => {
+                    stopAutoSlide();
+                    showSlide(index);
+                    startAutoSlide();
+                });
+            });
+
+            // بدء العرض
+            showSlide(0);
+            startAutoSlide();
+
+            // إعادة تشغيل العرض التلقائي عندما يعود المستخدم للتبويب
+            document.addEventListener('visibilitychange', function() {
+                if (document.hidden) {
+                    stopAutoSlide();
+                } else {
+                    startAutoSlide();
+                }
+            });
+
+            // تأثير Parallax
+            const heroSection = document.querySelector('.hero-section');
+            heroSection.addEventListener('mousemove', (e) => {
+                const { clientX, clientY } = e;
+                const { width, height } = heroSection.getBoundingClientRect();
+                
+                const x = (clientX / width - 0.5) * 10;
+                const y = (clientY / height - 0.5) * 10;
+                
+                heroSection.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${-y}deg)`;
+            });
+            
+            heroSection.addEventListener('mouseleave', () => {
+                heroSection.style.transform = 'perspective(1000px) rotateY(0) rotateX(0)';
+            });
+
+            // تأثيرات للبطاقات عند التمرير
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                    }
+                });
+            }, observerOptions);
+            
+            // مراقبة العناصر
+            document.querySelectorAll('.portal-card, .choose-card').forEach(element => {
+                observer.observe(element);
+            });
+
+            // تأثير التمرير السلس
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

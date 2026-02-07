@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عربة التسوق | منتجي - السوق الموحد</title>
+    <!-- Bootstrap RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #28a745;
+            --secondary: #20c997;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+        }
+        
+        /* شريط التقدم */
+        .checkout-steps {
+            padding: 40px 0;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #e9ecef;
+            color: #6c757d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 0 auto 10px;
+            transition: all 0.3s;
+        }
+        
+        .step.active .step-number {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .step.completed .step-number {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .step-line {
+            position: absolute;
+            top: 25px;
+            right: 50%;
+            left: -50%;
+            height: 2px;
+            background: #e9ecef;
+            z-index: -1;
+        }
+        
+        /* محتوى العربة */
+        .cart-section {
+            padding: 40px 0;
+        }
+        
+        .cart-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .cart-item {
+            padding: 25px;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s;
+        }
+        
+        .cart-item:hover {
+            background: #f8f9fa;
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .product-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #dee2e6;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .quantity-btn:hover {
+            background: #f8f9fa;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .quantity-input {
+            width: 60px;
+            text-align: center;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 8px;
+            font-weight: bold;
+        }
+        
+        /* ملخص الطلب */
+        .order-summary {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .summary-item.total {
+            border-top: 2px solid var(--primary);
+            border-bottom: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-top: 15px;
+            padding-top: 20px;
+        }
+        
+        /* خيارات الشحن */
+        .shipping-options {
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        
+        .shipping-option {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .shipping-option:hover {
+            background: #f8f9fa;
+        }
+        
+        .shipping-option.active {
+            background: #e8f5e8;
+            border-right: 4px solid var(--primary);
+        }
+        
+        .shipping-option:last-child {
+            border-bottom: none;
+        }
+        
+        /* الأزرار */
+        .cart-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .btn-continue {
+            background: #f8f9fa;
+            color: #495057;
+            border: 1px solid #dee2e6;
+        }
+        
+        .btn-continue:hover {
+            background: #e9ecef;
+            color: #212529;
+        }
+        
+        /* رسالة العربة الفارغة */
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .empty-cart-icon {
+            font-size: 5rem;
+            color: #dee2e6;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .step-line {
+                display: none;
+            }
+            
+            .product-image {
+                width: 100%;
+                height: 200px;
+                margin-bottom: 15px;
+            }
+            
+            .cart-actions {
+                flex-direction: column;
+            }
+            
+            .cart-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-store-alt me-2"></i>منتجي
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCart">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCart">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="marketplace.html">السوق الموحد</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="cart.html">عربة التسوق</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="orders.html">طلباتي</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="cart.html" class="position-relative me-4 text-dark">
+                        <i class="fas fa-shopping-cart fa-lg"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartCount">3</span>
+                    </a>
+                    <a href="login.html" class="btn btn-outline-primary me-2">تسجيل الدخول</a>
+                    <a href="register-entrepreneur.html" class="btn btn-primary">سجل كرائد أعمال</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- شريط التقدم -->
+    <section class="checkout-steps">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="step active">
+                        <div class="step-number">1</div>
+                        <span>عربة التسوق</span>
+                        <div class="step-line"></div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <span>الدفع</span>
+                        <div class="step-line"></div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <span>تأكيد الطلب</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- محتوى العربة -->
+    <section class="cart-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mb-4">
+                    <h3 class="mb-4">عربة التسوق (<span id="itemCount">3</span> منتجات)</h3>
+                    
+                    <!-- المنتجات في العربة -->
+                    <div class="cart-card">
+                        <!-- منتج 1 -->
+                        <div class="cart-item">
+                            <div class="row align-items-center">
+                                <div class="col-md-3 col-6">
+                                    <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                         alt="تمور مجدول عماني" class="product-image">
+                                </div>
+                                <div class="col-md-5 col-6">
+                                    <h5 class="mb-2">تمور مجدول عماني</h5>
+                                    <p class="text-muted mb-1">1 كيلو جرام</p>
+                                    <p class="text-muted mb-2">من مزرعة النخيل العمانية</p>
+                                    <p class="mb-0">
+                                        <span class="badge bg-success">شحن سريع</span>
+                                        <span class="badge bg-warning text-dark">الأكثر مبيعاً</span>
+                                    </p>
+                                </div>
+                                <div class="col-md-2 col-6 mt-3 mt-md-0">
+                                    <div class="quantity-control">
+                                        <button class="quantity-btn decrease" data-product="1">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                        <input type="number" class="quantity-input" value="2" min="1" max="10" data-product="1">
+                                        <button class="quantity-btn increase" data-product="1">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 col-6 text-end mt-3 mt-md-0">
+                                    <h5 class="text-primary mb-2">12.500 <small>ر.ع</small></h5>
+                                    <button class="btn btn-sm btn-outline-danger remove-item" data-product="1">
+                                        <i class="fas fa-trash me-1"></i>حذف
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- منتج 2 -->
+                        <div class="cart-item">
+                            <div class="row align-items-center">
+                                <div class="col-md-3 col-6">
+                                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                         alt="عسل سمرة عماني" class="product-image">
+                                </div>
+                                <div class="col-md-5 col-6">
+                                    <h5 class="mb-2">عسل سمرة عماني</h5>
+                                    <p class="text-muted mb-1">500 جرام</p>
+                                    <p class="text-muted mb-2">عسل طبيعي 100% من جبال ظفار</p>
+                                    <p class="mb-0">
+                                        <span class="badge bg-success">منتج عضوي</span>
+                                        <span class="badge bg-info">جديد</span>
+                                    </p>
+                                </div>
+                                <div class="col-md-2 col-6 mt-3 mt-md-0">
+                                    <div class="quantity-control">
+                                        <button class="quantity-btn decrease" data-product="2">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                        <input type="number" class="quantity-input" value="1" min="1" max="10" data-product="2">
+                                        <button class="quantity-btn increase" data-product="2">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 col-6 text-end mt-3 mt-md-0">
+                                    <h5 class="text-primary mb-2">8.750 <small>ر.ع</small></h5>
+                                    <button class="btn btn-sm btn-outline-danger remove-item" data-product="2">
+                                        <i class="fas fa-trash me-1"></i>حذف
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- منتج 3 -->
+                        <div class="cart-item">
+                            <div class="row align-items-center">
+                                <div class="col-md-3 col-6">
+                                    <img src="https://images.unsplash.com/photo-1556228578-9c360e3d0d82?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                         alt="مجموعة توابل عمانية" class="product-image">
+                                </div>
+                                <div class="col-md-5 col-6">
+                                    <h5 class="mb-2">مجموعة توابل عمانية</h5>
+                                    <p class="text-muted mb-1">6 عبوات متنوعة</p>
+                                    <p class="text-muted mb-2">توابل طبيعية من الأسواق العمانية</p>
+                                    <p class="mb-0">
+                                        <span class="badge bg-warning text-dark">توصيل مجاني</span>
+                                    </p>
+                                </div>
+                                <div class="col-md-2 col-6 mt-3 mt-md-0">
+                                    <div class="quantity-control">
+                                        <button class="quantity-btn decrease" data-product="3">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                        <input type="number" class="quantity-input" value="1" min="1" max="10" data-product="3">
+                                        <button class="quantity-btn increase" data-product="3">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 col-6 text-end mt-3 mt-md-0">
+                                    <h5 class="text-primary mb-2">6.250 <small>ر.ع</small></h5>
+                                    <button class="btn btn-sm btn-outline-danger remove-item" data-product="3">
+                                        <i class="fas fa-trash me-1"></i>حذف
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- خيارات الشحن -->
+                    <div class="cart-card mt-4">
+                        <h5 class="mb-4">خيارات الشحن</h5>
+                        <div class="shipping-options">
+                            <div class="shipping-option active" data-shipping="5">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">التوصيل السريع</h6>
+                                        <p class="text-muted mb-0">توصيل خلال 24-48 ساعة</p>
+                                    </div>
+                                    <div class="text-primary fw-bold">5.000 ر.ع</div>
+                                </div>
+                            </div>
+                            <div class="shipping-option" data-shipping="3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">التوصيل العادي</h6>
+                                        <p class="text-muted mb-0">توصيل خلال 3-5 أيام عمل</p>
+                                    </div>
+                                    <div class="text-primary fw-bold">3.000 ر.ع</div>
+                                </div>
+                            </div>
+                            <div class="shipping-option" data-shipping="0">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">التوصيل المجاني</h6>
+                                        <p class="text-muted mb-0">توصيل خلال 5-7 أيام عمل (للطلبات فوق 20 ر.ع)</p>
+                                    </div>
+                                    <div class="text-success fw-bold">مجاناً</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- أزرار التنقل -->
+                    <div class="cart-actions mt-4">
+                        <a href="marketplace.html" class="btn btn-lg btn-continue">
+                            <i class="fas fa-arrow-right me-2"></i>مواصلة التسوق
+                        </a>
+                        <a href="checkout.html" class="btn btn-lg btn-primary">
+                            <i class="fas fa-lock me-2"></i>انتقال إلى الدفع
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- ملخص الطلب -->
+                <div class="col-lg-4">
+                    <div class="order-summary">
+                        <h5 class="mb-4">ملخص الطلب</h5>
+                        
+                        <div class="summary-item">
+                            <span>المجموع الجزئي</span>
+                            <span id="subtotal">27.500 ر.ع</span>
+                        </div>
+                        
+                        <div class="summary-item">
+                            <span>رسوم الشحن</span>
+                            <span id="shippingCost">5.000 ر.ع</span>
+                        </div>
+                        
+                        <div class="summary-item">
+                            <span>الضريبة (5%)</span>
+                            <span id="tax">1.375 ر.ع</span>
+                        </div>
+                        
+                        <div class="summary-item">
+                            <span>خصم الكوبون</span>
+                            <span class="text-danger" id="discount">-0.000 ر.ع</span>
+                        </div>
+                        
+                        <div class="summary-item total">
+                            <span>المجموع الكلي</span>
+                            <span id="total">33.875 ر.ع</span>
+                        </div>
+                        
+                        <!-- تطبيق كوبون -->
+                        <div class="mt-4">
+                            <label class="form-label">كود الخصم</label>
+                            <div class="input-group mb-3">
+                                <input type="text" class="form-control" placeholder="أدخل الكود" id="couponCode">
+                                <button class="btn btn-success" type="button" id="applyCoupon">تطبيق</button>
+                            </div>
+                            <div class="coupon-suggestions">
+                                <small class="text-muted">أكواد مقترحة:</small>
+                                <div class="d-flex gap-2 mt-2">
+                                    <span class="badge bg-light text-dark border cursor-pointer" data-coupon="WELCOME10">WELCOME10</span>
+                                    <span class="badge bg-light text-dark border cursor-pointer" data-coupon="SAVE15">SAVE15</span>
+                                    <span class="badge bg-light text-dark border cursor-pointer" data-coupon="FIRSTORDER">FIRSTORDER</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- معلومات الدفع الآمن -->
+                        <div class="mt-4 p-3 bg-light rounded">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fas fa-lock text-success me-2"></i>
+                                <small class="text-muted">دفع آمن ومشفر</small>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <img src="https://cdn-icons-png.flaticon.com/128/179/179457.png" height="30" alt="Visa">
+                                <img src="https://cdn-icons-png.flaticon.com/128/179/179459.png" height="30" alt="Mastercard">
+                                <img src="https://cdn-icons-png.flaticon.com/128/825/825454.png" height="30" alt="Mada">
+                                <img src="https://cdn-icons-png.flaticon.com/128/825/825462.png" height="30" alt="Apple Pay">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="bg-dark text-white py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-4">
+                        <i class="fas fa-store-alt me-2"></i>منتجي
+                    </h4>
+                    <p class="text-white-50">السوق الموحد للمنتجات العمانية. تسوق بثقة من رواد الأعمال العمانيين.</p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-4">المساعدة</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="faq.html" class="text-white-50 text-decoration-none">الأسئلة الشائعة</a></li>
+                        <li class="mb-2"><a href="shipping.html" class="text-white-50 text-decoration-none">الشحن والتوصيل</a></li>
+                        <li class="mb-2"><a href="returns.html" class="text-white-50 text-decoration-none">الإرجاع والاستبدال</a></li>
+                        <li><a href="contact.html" class="text-white-50 text-decoration-none">الدعم الفني</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-4">حسابي</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="login.html" class="text-white-50 text-decoration-none">تسجيل الدخول</a></li>
+                        <li class="mb-2"><a href="orders.html" class="text-white-50 text-decoration-none">طلباتي</a></li>
+                        <li class="mb-2"><a href="wishlist.html" class="text-white-50 text-decoration-none">المفضلة</a></li>
+                        <li><a href="profile.html" class="text-white-50 text-decoration-none">الملف الشخصي</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5 class="mb-4">تواصل معنا</h5>
+                    <p class="text-white-50 mb-2"><i class="fas fa-phone me-2"></i> 800-1234-5678</p>
+                    <p class="text-white-50"><i class="fas fa-envelope me-2"></i> support@montaji.com</p>
+                </div>
+            </div>
+            <hr class="bg-light opacity-25">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0 text-white-50">&copy; 2023 منتجي. جميع الحقوق محفوظة.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="privacy-policy.html" class="text-white-50 text-decoration-none me-3">سياسة الخصوصية</a>
+                    <a href="terms.html" class="text-white-50 text-decoration-none">شروط الاستخدام</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // أسعار المنتجات
+            const productPrices = {
+                1: 12.500,
+                2: 8.750,
+                3: 6.250
+            };
+            
+            // تحديث الكميات والأسعار
+            function updateQuantity(productId, change) {
+                const input = document.querySelector(`.quantity-input[data-product="${productId}"]`);
+                let value = parseInt(input.value);
+                
+                if (change === 'increase' && value < 10) {
+                    value++;
+                } else if (change === 'decrease' && value > 1) {
+                    value--;
+                }
+                
+                input.value = value;
+                updateCart();
+            }
+            
+            // حذف منتج
+            function removeProduct(productId) {
+                const item = document.querySelector(`.cart-item .quantity-input[data-product="${productId}"]`).closest('.cart-item');
+                item.remove();
+                updateCart();
+            }
+            
+            // تحديث خيارات الشحن
+            function updateShipping(option) {
+                document.querySelectorAll('.shipping-option').forEach(opt => {
+                    opt.classList.remove('active');
+                });
+                option.classList.add('active');
+                updateCart();
+            }
+            
+            // تطبيق كوبون
+            function applyCoupon(code) {
+                const discountMap = {
+                    'WELCOME10': 0.10,
+                    'SAVE15': 0.15,
+                    'FIRSTORDER': 0.20
+                };
+                
+                if (discountMap[code]) {
+                    const discount = discountMap[code];
+                    document.getElementById('discount').textContent = `-${(discount * 100)}%`;
+                    document.getElementById('couponCode').value = code;
+                    
+                    // إظهار رسالة نجاح
+                    alert(`تم تطبيق كوبون ${code} بنجاح!`);
+                    updateCart();
+                } else {
+                    alert('كود الخصم غير صالح');
+                }
+            }
+            
+            // تحديث العربة
+            function updateCart() {
+                let subtotal = 0;
+                let itemCount = 0;
+                
+                // حساب المجموع الجزئي
+                document.querySelectorAll('.cart-item').forEach(item => {
+                    const productId = item.querySelector('.quantity-input').dataset.product;
+                    const quantity = parseInt(item.querySelector('.quantity-input').value);
+                    const price = productPrices[productId];
+                    
+                    subtotal += price * quantity;
+                    itemCount += quantity;
+                });
+                
+                // حساب الشحن
+                const shippingOption = document.querySelector('.shipping-option.active');
+                const shippingCost = parseFloat(shippingOption.dataset.shipping);
+                
+                // حساب الضريبة (5%)
+                const tax = subtotal * 0.05;
+                
+                // حساب الإجمالي
+                let total = subtotal + shippingCost + tax;
+                
+                // تطبيق الخصم إذا وجد
+                const discountText = document.getElementById('discount').textContent;
+                if (discountText.includes('%')) {
+                    const discountPercent = parseFloat(discountText.match(/\d+/)[0]) / 100;
+                    const discountAmount = total * discountPercent;
+                    total -= discountAmount;
+                }
+                
+                // تحديث الواجهة
+                document.getElementById('subtotal').textContent = subtotal.toFixed(3) + ' ر.ع';
+                document.getElementById('shippingCost').textContent = shippingCost.toFixed(3) + ' ر.ع';
+                document.getElementById('tax').textContent = tax.toFixed(3) + ' ر.ع';
+                document.getElementById('total').textContent = total.toFixed(3) + ' ر.ع';
+                document.getElementById('itemCount').textContent = itemCount;
+                document.getElementById('cartCount').textContent = itemCount;
+                
+                // إخفاء العربة إذا كانت فارغة
+                if (itemCount === 0) {
+                    document.querySelector('.cart-section .row').innerHTML = `
+                        <div class="col-12">
+                            <div class="empty-cart">
+                                <div class="empty-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <h4 class="mb-3">عربة التسوق فارغة</h4>
+                                <p class="text-muted mb-4">لم تقم بإضافة أي منتجات إلى عربة التسوق بعد</p>
+                                <a href="marketplace.html" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-shopping-bag me-2"></i>ابدأ التسوق الآن
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+            
+            // إضافة الأحداث
+            // أزرار الزيادة والنقصان
+            document.querySelectorAll('.increase').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    updateQuantity(btn.dataset.product, 'increase');
+                });
+            });
+            
+            document.querySelectorAll('.decrease').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    updateQuantity(btn.dataset.product, 'decrease');
+                });
+            });
+            
+            // حذف المنتجات
+            document.querySelectorAll('.remove-item').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (confirm('هل أنت متأكد من حذف هذا المنتج من العربة؟')) {
+                        removeProduct(btn.dataset.product);
+                    }
+                });
+            });
+            
+            // تحديث الكمية يدوياً
+            document.querySelectorAll('.quantity-input').forEach(input => {
+                input.addEventListener('change', () => {
+                    if (input.value < 1) input.value = 1;
+                    if (input.value > 10) input.value = 10;
+                    updateCart();
+                });
+            });
+            
+            // خيارات الشحن
+            document.querySelectorAll('.shipping-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    updateShipping(option);
+                });
+            });
+            
+            // تطبيق الكوبون
+            document.getElementById('applyCoupon').addEventListener('click', () => {
+                const code = document.getElementById('couponCode').value.trim().toUpperCase();
+                if (code) {
+                    applyCoupon(code);
+                }
+            });
+            
+            // الأكواد المقترحة
+            document.querySelectorAll('[data-coupon]').forEach(badge => {
+                badge.addEventListener('click', () => {
+                    applyCoupon(badge.dataset.coupon);
+                });
+            });
+            
+            // تهيئة العربة
+            updateCart();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدفع والتوصيل | منتجي - السوق الموحد</title>
+    <!-- Bootstrap RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #28a745;
+            --secondary: #20c997;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+        }
+        
+        /* شريط التقدم */
+        .checkout-steps {
+            padding: 40px 0;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #e9ecef;
+            color: #6c757d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 0 auto 10px;
+            transition: all 0.3s;
+        }
+        
+        .step.active .step-number {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .step.completed .step-number {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .step-line {
+            position: absolute;
+            top: 25px;
+            right: 50%;
+            left: -50%;
+            height: 2px;
+            background: #e9ecef;
+            z-index: -1;
+        }
+        
+        /* محتوى الدفع */
+        .checkout-section {
+            padding: 40px 0;
+        }
+        
+        .checkout-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, #20c997 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-left: 15px;
+        }
+        
+        /* طريقة الدفع */
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .payment-method {
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .payment-method:hover {
+            border-color: var(--primary);
+            background: #f8f9fa;
+        }
+        
+        .payment-method.active {
+            border-color: var(--primary);
+            background: #e8f5e8;
+        }
+        
+        .payment-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .payment-icon {
+            width: 60px;
+            height: 40px;
+            object-fit: contain;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 5px;
+            background: white;
+        }
+        
+        /* تفاصيل البطاقة */
+        .card-details {
+            margin-top: 20px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .card-details.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card-preview {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 25px;
+            color: white;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-preview::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .card-chip {
+            width: 50px;
+            height: 40px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffa500 100%);
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .card-number {
+            font-family: monospace;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+        
+        .card-details-row {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        /* معلومات التوصيل */
+        .address-option {
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .address-option:hover {
+            border-color: var(--primary);
+            background: #f8f9fa;
+        }
+        
+        .address-option.active {
+            border-color: var(--primary);
+            background: #e8f5e8;
+        }
+        
+        .address-type {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #f0f0f0;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .address-type.home {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .address-type.work {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+        
+        /* ملخص الطلب */
+        .order-summary {
+            position: sticky;
+            top: 20px;
+        }
+        
+        .order-items {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        
+        .order-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        
+        .order-item-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-left: 15px;
+        }
+        
+        .order-item-details {
+            flex: 1;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .summary-item.total {
+            border-top: 2px solid var(--primary);
+            border-bottom: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-top: 15px;
+            padding-top: 20px;
+        }
+        
+        /* أزرار التنقل */
+        .checkout-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 768px) {
+            .step-line {
+                display: none;
+            }
+            
+            .checkout-actions {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .checkout-actions .btn {
+                width: 100%;
+            }
+            
+            .payment-method {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-store-alt me-2"></i>منتجي
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCheckout">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCheckout">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="marketplace.html">السوق الموحد</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart.html">عربة التسوق</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="checkout.html">الدفع</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="cart.html" class="position-relative me-4 text-dark">
+                        <i class="fas fa-shopping-cart fa-lg"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">3</span>
+                    </a>
+                    <a href="login.html" class="btn btn-outline-primary me-2">تسجيل الدخول</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- شريط التقدم -->
+    <section class="checkout-steps">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="step completed">
+                        <div class="step-number"><i class="fas fa-check"></i></div>
+                        <span>عربة التسوق</span>
+                        <div class="step-line"></div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="step active">
+                        <div class="step-number">2</div>
+                        <span>الدفع</span>
+                        <div class="step-line"></div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <span>تأكيد الطلب</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- محتوى الدفع -->
+    <section class="checkout-section">
+        <div class="container">
+            <form id="checkoutForm">
+                <div class="row">
+                    <div class="col-lg-8 mb-4">
+                        <!-- معلومات التوصيل -->
+                        <div class="checkout-card">
+                            <div class="section-title">
+                                <div class="section-icon">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <div>
+                                    <h4 class="mb-0">معلومات التوصيل</h4>
+                                    <p class="text-muted mb-0">أين تريد استلام طلبك؟</p>
+                                </div>
+                            </div>
+                            
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">الاسم الأول *</label>
+                                    <input type="text" class="form-control form-control-lg" required value="محمد">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">اسم العائلة *</label>
+                                    <input type="text" class="form-control form-control-lg" required value="الزيدي">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">البريد الإلكتروني *</label>
+                                    <input type="email" class="form-control form-control-lg" required value="mohammed@example.com">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">رقم الهاتف *</label>
+                                    <input type="tel" class="form-control form-control-lg" required value="+968 1234 5678">
+                                </div>
+                            </div>
+                            
+                            <h5 class="mb-3">العناوين المحفوظة</h5>
+                            <div class="address-options">
+                                <div class="address-option active" data-address="1">
+                                    <div class="address-type home">المنزل</div>
+                                    <h6 class="mb-1">العنوان الرئيسي</h6>
+                                    <p class="text-muted mb-2">شارع السلطان قابوس، حي القرم، مسقط، سلطنة عمان</p>
+                                    <p class="text-muted mb-0">هاتف: +968 1234 5678</p>
+                                </div>
+                                
+                                <div class="address-option" data-address="2">
+                                    <div class="address-type work">العمل</div>
+                                    <h6 class="mb-1">عنوان العمل</h6>
+                                    <p class="text-muted mb-2">مجمع الوطية التجاري، الطابق الثالث، مكتب 305، مسقط</p>
+                                    <p class="text-muted mb-0">هاتف: +968 8765 4321</p>
+                                </div>
+                            </div>
+                            
+                            <button type="button" class="btn btn-outline-primary mt-3" data-bs-toggle="collapse" data-bs-target="#newAddress">
+                                <i class="fas fa-plus me-2"></i>إضافة عنوان جديد
+                            </button>
+                            
+                            <div class="collapse mt-3" id="newAddress">
+                                <div class="card card-body">
+                                    <h6 class="mb-3">إضافة عنوان جديد</h6>
+                                    <div class="row g-3">
+                                        <div class="col-md-12">
+                                            <label class="form-label">العنوان *</label>
+                                            <input type="text" class="form-control" placeholder="الشارع، المنطقة، المدينة">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">المحافظة *</label>
+                                            <select class="form-select">
+                                                <option value="">اختر المحافظة</option>
+                                                <option value="مسقط">مسقط</option>
+                                                <option value="ظفار">ظفار</option>
+                                                <option value="الداخلية">الداخلية</option>
+                                                <option value="الظاهرة">الظاهرة</option>
+                                                <option value="الباطنة">الباطنة</option>
+                                                <option value="الشرقية">الشرقية</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">الرمز البريدي</label>
+                                            <input type="text" class="form-control" placeholder="123">
+                                        </div>
+                                        <div class="col-md-12">
+                                            <label class="form-label">ملاحظات إضافية</label>
+                                            <textarea class="form-control" rows="3" placeholder="ملاحظات خاصة بالعنوان (اختياري)"></textarea>
+                                        </div>
+                                        <div class="col-12">
+                                            <button type="button" class="btn btn-primary">حفظ العنوان</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- طريقة الدفع -->
+                        <div class="checkout-card">
+                            <div class="section-title">
+                                <div class="section-icon">
+                                    <i class="fas fa-credit-card"></i>
+                                </div>
+                                <div>
+                                    <h4 class="mb-0">طريقة الدفع</h4>
+                                    <p class="text-muted mb-0">اختر طريقة الدفع المناسبة</p>
+                                </div>
+                            </div>
+                            
+                            <div class="payment-methods">
+                                <div class="payment-method active" data-payment="card">
+                                    <div class="payment-info">
+                                        <img src="https://cdn-icons-png.flaticon.com/128/179/179457.png" alt="بطاقة ائتمان" class="payment-icon">
+                                        <div>
+                                            <h6 class="mb-1">بطاقة ائتمان/مدى</h6>
+                                            <p class="text-muted mb-0">ادفع باستخدام بطاقة Visa، Mastercard أو مدى</p>
+                                        </div>
+                                    </div>
+                                    <div class="payment-select">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="payment-method" data-payment="applepay">
+                                    <div class="payment-info">
+                                        <img src="https://cdn-icons-png.flaticon.com/128/825/825462.png" alt="Apple Pay" class="payment-icon">
+                                        <div>
+                                            <h6 class="mb-1">Apple Pay</h6>
+                                            <p class="text-muted mb-0">ادفع بسرعة وأمان باستخدام Apple Pay</p>
+                                        </div>
+                                    </div>
+                                    <div class="payment-select">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="payment-method" data-payment="cod">
+                                    <div class="payment-info">
+                                        <img src="https://cdn-icons-png.flaticon.com/128/2331/2331966.png" alt="الدفع عند الاستلام" class="payment-icon">
+                                        <div>
+                                            <h6 class="mb-1">الدفع عند الاستلام</h6>
+                                            <p class="text-muted mb-0">ادفع نقداً عند استلام الطلب</p>
+                                        </div>
+                                    </div>
+                                    <div class="payment-select">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="payment-method" data-payment="bank">
+                                    <div class="payment-info">
+                                        <img src="https://cdn-icons-png.flaticon.com/128/3135/3135695.png" alt="التحويل البنكي" class="payment-icon">
+                                        <div>
+                                            <h6 class="mb-1">التحويل البنكي</h6>
+                                            <p class="text-muted mb-0">قم بالتحويل إلى حسابنا البنكي</p>
+                                        </div>
+                                    </div>
+                                    <div class="payment-select">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- تفاصيل البطاقة -->
+                            <div class="card-details active" id="cardDetails">
+                                <div class="card-preview">
+                                    <div class="card-chip"></div>
+                                    <div class="card-number">•••• •••• •••• 4567</div>
+                                    <div class="card-details-row">
+                                        <div>
+                                            <small>حامل البطاقة</small>
+                                            <div>MOHAMMED AL ZAIDI</div>
+                                        </div>
+                                        <div>
+                                            <small>انتهاء الصلاحية</small>
+                                            <div>12/26</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row g-3">
+                                    <div class="col-md-12">
+                                        <label class="form-label">رقم البطاقة *</label>
+                                        <input type="text" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">تاريخ الانتهاء *</label>
+                                        <input type="text" class="form-control" placeholder="MM/YY">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">رمز الأمان (CVV) *</label>
+                                        <input type="password" class="form-control" placeholder="123" maxlength="3">
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="saveCard">
+                                            <label class="form-check-label" for="saveCard">
+                                                حفظ معلومات البطاقة للمرات القادمة
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- ملاحظات الطلب -->
+                        <div class="checkout-card">
+                            <div class="section-title">
+                                <div class="section-icon">
+                                    <i class="fas fa-sticky-note"></i>
+                                </div>
+                                <div>
+                                    <h4 class="mb-0">ملاحظات الطلب</h4>
+                                    <p class="text-muted mb-0">أضف تعليمات خاصة للطلب (اختياري)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">ملاحظات للبائع</label>
+                                <textarea class="form-control" rows="3" placeholder="مثال: الوقت المناسب للتوصيل، تعليمات خاصة بالتغليف، إلخ"></textarea>
+                            </div>
+                            
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="giftWrap">
+                                <label class="form-check-label" for="giftWrap">
+                                    <i class="fas fa-gift me-2"></i>إضافة تغليف هدايا (+2.000 ر.ع)
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- أزرار التنقل -->
+                        <div class="checkout-actions">
+                            <a href="cart.html" class="btn btn-lg btn-outline-primary">
+                                <i class="fas fa-arrow-right me-2"></i>العودة إلى العربة
+                            </a>
+                            <button type="submit" class="btn btn-lg btn-primary">
+                                <i class="fas fa-lock me-2"></i>تأكيد الطلب والدفع
+                                <span id="orderTotal">33.875 ر.ع</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- ملخص الطلب -->
+                    <div class="col-lg-4">
+                        <div class="order-summary">
+                            <div class="checkout-card">
+                                <h5 class="mb-4">ملخص الطلب</h5>
+                                
+                                <div class="order-items">
+                                    <!-- المنتج 1 -->
+                                    <div class="order-item">
+                                        <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                             alt="تمور مجدول عماني" class="order-item-img">
+                                        <div class="order-item-details">
+                                            <h6 class="mb-1">تمور مجدول عماني</h6>
+                                            <p class="text-muted mb-0">2 × 12.500 ر.ع</p>
+                                        </div>
+                                        <div class="order-item-price text-primary fw-bold">
+                                            25.000 ر.ع
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- المنتج 2 -->
+                                    <div class="order-item">
+                                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                             alt="عسل سمرة عماني" class="order-item-img">
+                                        <div class="order-item-details">
+                                            <h6 class="mb-1">عسل سمرة عماني</h6>
+                                            <p class="text-muted mb-0">1 × 8.750 ر.ع</p>
+                                        </div>
+                                        <div class="order-item-price text-primary fw-bold">
+                                            8.750 ر.ع
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- المنتج 3 -->
+                                    <div class="order-item">
+                                        <img src="https://images.unsplash.com/photo-1556228578-9c360e3d0d82?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                             alt="مجموعة توابل عمانية" class="order-item-img">
+                                        <div class="order-item-details">
+                                            <h6 class="mb-1">مجموعة توابل عمانية</h6>
+                                            <p class="text-muted mb-0">1 × 6.250 ر.ع</p>
+                                        </div>
+                                        <div class="order-item-price text-primary fw-bold">
+                                            6.250 ر.ع
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="summary-item">
+                                    <span>المجموع الجزئي</span>
+                                    <span>40.000 ر.ع</span>
+                                </div>
+                                
+                                <div class="summary-item">
+                                    <span>رسوم الشحن</span>
+                                    <span>5.000 ر.ع</span>
+                                </div>
+                                
+                                <div class="summary-item">
+                                    <span>تغليف هدايا</span>
+                                    <span>+2.000 ر.ع</span>
+                                </div>
+                                
+                                <div class="summary-item">
+                                    <span>الضريبة (5%)</span>
+                                    <span>2.350 ر.ع</span>
+                                </div>
+                                
+                                <div class="summary-item">
+                                    <span>خصم الكوبون</span>
+                                    <span class="text-danger">-4.000 ر.ع</span>
+                                </div>
+                                
+                                <div class="summary-item total">
+                                    <span>المجموع الكلي</span>
+                                    <span>45.350 ر.ع</span>
+                                </div>
+                                
+                                <!-- معلومات الشحن -->
+                                <div class="mt-4 pt-3 border-top">
+                                    <h6 class="mb-3">معلومات التوصيل</h6>
+                                    <div class="d-flex align-items-start mb-2">
+                                        <i class="fas fa-map-marker-alt text-primary mt-1 me-2"></i>
+                                        <div>
+                                            <p class="mb-1">شارع السلطان قابوس، حي القرم، مسقط</p>
+                                            <small class="text-muted">التوصيل السريع (24-48 ساعة)</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- سياسات -->
+                                <div class="mt-4">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                                        <label class="form-check-label" for="agreeTerms">
+                                            أوافق على <a href="terms.html" class="text-primary">شروط الاستخدام</a> و <a href="privacy-policy.html" class="text-primary">سياسة الخصوصية</a>
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="newsletter">
+                                        <label class="form-check-label" for="newsletter">
+                                            أرغب في تلقي العروض الترويجية عبر البريد الإلكتروني
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="bg-dark text-white py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-4">
+                        <i class="fas fa-store-alt me-2"></i>منتجي
+                    </h4>
+                    <p class="text-white-50">دفع آمن ومشفر 100%. نحن نستخدم أحدث تقنيات الحماية لحماية معلوماتك.</p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-4">الدفع الآمن</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        <img src="https://cdn-icons-png.flaticon.com/128/179/179457.png" height="30" alt="Visa">
+                        <img src="https://cdn-icons-png.flaticon.com/128/179/179459.png" height="30" alt="Mastercard">
+                        <img src="https://cdn-icons-png.flaticon.com/128/825/825454.png" height="30" alt="Mada">
+                        <img src="https://cdn-icons-png.flaticon.com/128/349/349228.png" height="30" alt="SSL">
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-4">المساعدة</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="faq.html" class="text-white-50 text-decoration-none">أسئلة الدفع الشائعة</a></li>
+                        <li class="mb-2"><a href="shipping.html" class="text-white-50 text-decoration-none">سياسة الشحن</a></li>
+                        <li><a href="returns.html" class="text-white-50 text-decoration-none">سياسة الإرجاع</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5 class="mb-4">الدعم</h5>
+                    <p class="text-white-50 mb-2"><i class="fas fa-phone me-2"></i> 800-1234-5678</p>
+                    <p class="text-white-50"><i class="fas fa-envelope me-2"></i> support@montaji.com</p>
+                    <p class="text-white-50 small mt-3">الدعم متاح من السبت إلى الخميس، 8 صباحاً - 8 مساءً</p>
+                </div>
+            </div>
+            <hr class="bg-light opacity-25">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0 text-white-50">&copy; 2023 منتجي. جميع الحقوق محفوظة.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="privacy-policy.html" class="text-white-50 text-decoration-none me-3">سياسة الخصوصية</a>
+                    <a href="terms.html" class="text-white-50 text-decoration-none">شروط الاستخدام</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // اختيار عنوان
+            document.querySelectorAll('.address-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    document.querySelectorAll('.address-option').forEach(opt => {
+                        opt.classList.remove('active');
+                    });
+                    option.classList.add('active');
+                });
+            });
+            
+            // اختيار طريقة الدفع
+            const paymentMethods = document.querySelectorAll('.payment-method');
+            const cardDetails = document.getElementById('cardDetails');
+            
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', () => {
+                    paymentMethods.forEach(m => {
+                        m.classList.remove('active');
+                    });
+                    method.classList.add('active');
+                    
+                    // إظهار تفاصيل البطاقة فقط إذا كانت الطريقة المختارة هي البطاقة
+                    if (method.dataset.payment === 'card') {
+                        cardDetails.classList.add('active');
+                    } else {
+                        cardDetails.classList.remove('active');
+                    }
+                });
+            });
+            
+            // تنسيق رقم البطاقة
+            const cardNumberInput = document.querySelector('input[placeholder="1234 5678 9012 3456"]');
+            if (cardNumberInput) {
+                cardNumberInput.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+                    let formattedValue = value.replace(/(\d{4})/g, '$1 ').trim();
+                    e.target.value = formattedValue.substring(0, 19);
+                });
+            }
+            
+            // تنسيق تاريخ الانتهاء
+            const expiryInput = document.querySelector('input[placeholder="MM/YY"]');
+            if (expiryInput) {
+                expiryInput.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\D/g, '');
+                    if (value.length >= 2) {
+                        value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                    }
+                    e.target.value = value.substring(0, 5);
+                });
+            }
+            
+            // تغيير تغليف الهدايا
+            const giftWrapCheckbox = document.getElementById('giftWrap');
+            const orderTotalElement = document.getElementById('orderTotal');
+            
+            giftWrapCheckbox.addEventListener('change', function() {
+                let currentTotal = orderTotalElement.textContent;
+                let numericTotal = parseFloat(currentTotal.replace(' ر.ع', ''));
+                
+                if (this.checked) {
+                    numericTotal += 2.000;
+                } else {
+                    numericTotal -= 2.000;
+                }
+                
+                orderTotalElement.textContent = numericTotal.toFixed(3) + ' ر.ع';
+            });
+            
+            // إرسال النموذج
+            const checkoutForm = document.getElementById('checkoutForm');
+            checkoutForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // التحقق من الموافقة على الشروط
+                const agreeTerms = document.getElementById('agreeTerms');
+                if (!agreeTerms.checked) {
+                    alert('يجب الموافقة على شروط الاستخدام وسياسة الخصوصية للمتابعة');
+                    agreeTerms.focus();
+                    return;
+                }
+                
+                // محاكاة عملية الدفع
+                const submitBtn = checkoutForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>جاري المعالجة...';
+                submitBtn.disabled = true;
+                
+                // محاكاة التأخير
+                setTimeout(() => {
+                    window.location.href = 'order-confirmation.html';
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>

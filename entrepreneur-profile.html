@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي | منتجي - لوحة رائد الأعمال</title>
+    <!-- Bootstrap RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #28a745;
+            --secondary: #20c997;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+        }
+        
+        /* الشريط الجانبي */
+        .sidebar {
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+        }
+        
+        .sidebar-brand {
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+        
+        .nav-link {
+            color: #555;
+            padding: 15px 25px;
+            border-right: 4px solid transparent;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+            background: #f8f9fa;
+            border-right-color: var(--primary);
+        }
+        
+        .nav-link.active {
+            color: var(--primary);
+            background: #e8f5e8;
+            border-right-color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .nav-icon {
+            width: 30px;
+            text-align: center;
+            margin-left: 10px;
+        }
+        
+        /* الرأس العلوي */
+        .top-bar {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+        }
+        
+        /* محتوى الصفحة */
+        .page-content {
+            padding: 20px;
+        }
+        
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #20c997 100%);
+            border-radius: 15px;
+            padding: 40px;
+            color: white;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .verification-badge {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            color: var(--primary);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* بطاقات الإحصائيات */
+        .stats-cards {
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            border-top: 4px solid transparent;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-card.orders {
+            border-top-color: var(--primary);
+        }
+        
+        .stat-card.revenue {
+            border-top-color: var(--secondary);
+        }
+        
+        .stat-card.products {
+            border-top-color: var(--info);
+        }
+        
+        .stat-card.rating {
+            border-top-color: var(--warning);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card.orders .stat-icon {
+            background: rgba(40, 167, 69, 0.1);
+            color: var(--primary);
+        }
+        
+        .stat-card.revenue .stat-icon {
+            background: rgba(32, 201, 151, 0.1);
+            color: var(--secondary);
+        }
+        
+        .stat-card.products .stat-icon {
+            background: rgba(23, 162, 184, 0.1);
+            color: var(--info);
+        }
+        
+        .stat-card.rating .stat-icon {
+            background: rgba(255, 193, 7, 0.1);
+            color: var(--warning);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        /* تبويبات الملف الشخصي */
+        .profile-tabs {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .nav-tabs {
+            border-bottom: 2px solid #f0f0f0;
+            padding: 0 20px;
+        }
+        
+        .nav-tabs .nav-link {
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: #666;
+            padding: 15px 25px;
+            border-radius: 0;
+        }
+        
+        .nav-tabs .nav-link:hover {
+            background: transparent;
+            color: var(--primary);
+        }
+        
+        .nav-tabs .nav-link.active {
+            background: transparent;
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            padding: 30px;
+        }
+        
+        /* نموذج المعلومات الشخصية */
+        .form-section {
+            margin-bottom: 30px;
+        }
+        
+        .form-section h5 {
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+            color: var(--primary);
+        }
+        
+        .profile-image-upload {
+            text-align: center;
+            padding: 30px;
+            border: 2px dashed #dee2e6;
+            border-radius: 10px;
+            background: #f8f9fa;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .profile-image-upload:hover {
+            border-color: var(--primary);
+            background: #e8f5e8;
+        }
+        
+        .upload-icon {
+            font-size: 3rem;
+            color: #6c757d;
+            margin-bottom: 15px;
+        }
+        
+        /* بطاقات المشاريع */
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            margin-bottom: 25px;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-image {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .project-status {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+        }
+        
+        .project-rating {
+            color: #ffc107;
+        }
+        
+        /* المهارات */
+        .skill-item {
+            margin-bottom: 20px;
+        }
+        
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .skill-progress {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .skill-progress-bar {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 5px;
+            transition: width 1s ease;
+        }
+        
+        /* الجوائز والشهادات */
+        .certificate-card {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        
+        .certificate-card:hover {
+            background: #e9ecef;
+            transform: translateX(-5px);
+        }
+        
+        .certificate-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-left: 20px;
+        }
+        
+        /* الإعدادات */
+        .settings-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+        
+        .settings-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .settings-option:last-child {
+            border-bottom: none;
+        }
+        
+        @media (max-width: 992px) {
+            .sidebar {
+                min-height: auto;
+                position: relative;
+            }
+            
+            .profile-header {
+                text-align: center;
+            }
+            
+            .verification-badge {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                display: inline-block;
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- الشريط الجانبي -->
+            <div class="col-lg-2 px-0">
+                <div class="sidebar">
+                    <div class="sidebar-brand">
+                        <h4 class="fw-bold text-primary">
+                            <i class="fas fa-store-alt me-2"></i>منتجي
+                        </h4>
+                        <small class="text-muted">لوحة رائد الأعمال</small>
+                    </div>
+                    
+                    <ul class="nav flex-column sidebar-menu">
+                        <li class="nav-item">
+                            <a class="nav-link" href="entrepreneur-dashboard.html">
+                                <span class="nav-icon"><i class="fas fa-tachometer-alt"></i></span>
+                                <span>لوحة التحكم</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="entrepreneur-profile.html">
+                                <span class="nav-icon"><i class="fas fa-user"></i></span>
+                                <span>الملف الشخصي</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="entrepreneur-products.html">
+                                <span class="nav-icon"><i class="fas fa-box"></i></span>
+                                <span>المنتجات</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="entrepreneur-orders.html">
+                                <span class="nav-icon"><i class="fas fa-shopping-cart"></i></span>
+                                <span>الطلبات</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="entrepreneur-finance.html">
+                                <span class="nav-icon"><i class="fas fa-chart-line"></i></span>
+                                <span>المالية</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="entrepreneur-inventory.html">
+                                <span class="nav-icon"><i class="fas fa-warehouse"></i></span>
+                                <span>المخزون</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="entrepreneur-marketing.html">
+                                <span class="nav-icon"><i class="fas fa-bullhorn"></i></span>
+                                <span>التسويق</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="entrepreneur-reports.html">
+                                <span class="nav-icon"><i class="fas fa-file-alt"></i></span>
+                                <span>التقارير</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="ai-platform.html">
+                                <span class="nav-icon"><i class="fas fa-robot"></i></span>
+                                <span>الذكاء الاصطناعي</span>
+                            </a>
+                        </li>
+                        <li class="nav-item mt-4">
+                            <a class="nav-link text-danger" href="index.html">
+                                <span class="nav-icon"><i class="fas fa-sign-out-alt"></i></span>
+                                <span>تسجيل الخروج</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- المحتوى الرئيسي -->
+            <div class="col-lg-10 px-0">
+                <!-- الرأس العلوي -->
+                <div class="top-bar">
+                    <div class="container-fluid">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-0">الملف الشخصي</h5>
+                                <small class="text-muted">إدارة معلومات حسابك ومشاريعك</small>
+                            </div>
+                            <div class="user-menu">
+                                <div class="dropdown">
+                                    <button class="btn btn-light dropdown-toggle d-flex align-items-center" type="button" data-bs-toggle="dropdown">
+                                        <img src="image/Owner.jpeg" alt="محمد الزيدي" class="user-avatar me-2">
+                                        <div class="text-start">
+                                            <small class="d-block">مرحباً،</small>
+                                            <strong>محمد الزيدي</strong>
+                                        </div>
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="entrepreneur-profile.html"><i class="fas fa-user me-2"></i>الملف الشخصي</a></li>
+                                        <li><a class="dropdown-item" href="entrepreneur-settings.html"><i class="fas fa-cog me-2"></i>الإعدادات</a></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><a class="dropdown-item text-danger" href="index.html"><i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج</a></li>
+                                    </ul>
+                                </div>
+                                <a href="marketplace.html" class="btn btn-primary">
+                                    <i class="fas fa-store me-2"></i>السوق الموحد
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- المحتوى -->
+                <div class="page-content">
+                    <div class="container-fluid">
+                        <!-- رأس الملف الشخصي -->
+                        <div class="profile-header">
+                            <div class="row align-items-center">
+                                <div class="col-lg-3 text-center">
+                                    <img src="image/Owner.jpeg" alt="محمد الزيدي" class="profile-avatar">
+                                </div>
+                                <div class="col-lg-9">
+                                    <h1 class="mb-2">محمد بن سعيد الزيدي</h1>
+                                    <p class="lead mb-3">رائد أعمال ومؤسس مشاريع غذائية عمانية</p>
+                                    <div class="d-flex flex-wrap gap-3 mb-3">
+                                        <span class="badge bg-light text-dark fs-6">
+                                            <i class="fas fa-map-marker-alt me-2"></i>مسقط، سلطنة عمان
+                                        </span>
+                                        <span class="badge bg-light text-dark fs-6">
+                                            <i class="fas fa-calendar-alt me-2"></i>عضو منذ 2021
+                                        </span>
+                                        <span class="badge bg-light text-dark fs-6">
+                                            <i class="fas fa-star me-2"></i>تصنيف 4.8/5
+                                        </span>
+                                    </div>
+                                    <div class="d-flex flex-wrap gap-3">
+                                        <a href="#" class="btn btn-light">
+                                            <i class="fab fa-twitter me-2"></i>Twitter
+                                        </a>
+                                        <a href="#" class="btn btn-light">
+                                            <i class="fab fa-linkedin me-2"></i>LinkedIn
+                                        </a>
+                                        <a href="#" class="btn btn-light">
+                                            <i class="fab fa-instagram me-2"></i>Instagram
+                                        </a>
+                                        <a href="#" class="btn btn-light">
+                                            <i class="fas fa-share-alt me-2"></i>مشاركة
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="verification-badge">
+                                <i class="fas fa-check-circle me-2"></i>حساب موثق
+                            </div>
+                        </div>
+                        
+                        <!-- إحصائيات سريعة -->
+                        <div class="row stats-cards">
+                            <div class="col-lg-3 col-md-6 mb-4">
+                                <div class="stat-card orders">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                    <div class="stat-number">142</div>
+                                    <p class="text-muted mb-0">الطلبات النشطة</p>
+                                    <small class="text-success">+12% عن الشهر الماضي</small>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-4">
+                                <div class="stat-card revenue">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-money-bill-wave"></i>
+                                    </div>
+                                    <div class="stat-number">8,420 <small>ر.ع</small></div>
+                                    <p class="text-muted mb-0">الإيرادات الشهرية</p>
+                                    <small class="text-success">+18% عن الشهر الماضي</small>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-4">
+                                <div class="stat-card products">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-box-open"></i>
+                                    </div>
+                                    <div class="stat-number">24</div>
+                                    <p class="text-muted mb-0">منتج نشط</p>
+                                    <small class="text-info">3 منتجات جديدة</small>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-4">
+                                <div class="stat-card rating">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <div class="stat-number">4.8</div>
+                                    <p class="text-muted mb-0">متوسط التقييم</p>
+                                    <small class="text-warning">من 156 تقييم</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- تبويبات الملف الشخصي -->
+                        <div class="profile-tabs">
+                            <ul class="nav nav-tabs" id="profileTab" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="personal-tab" data-bs-toggle="tab" data-bs-target="#personal">
+                                        <i class="fas fa-user-circle me-2"></i>المعلومات الشخصية
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="projects-tab" data-bs-toggle="tab" data-bs-target="#projects">
+                                        <i class="fas fa-briefcase me-2"></i>المشاريع
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="skills-tab" data-bs-toggle="tab" data-bs-target="#skills">
+                                        <i class="fas fa-tools me-2"></i>المهارات
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="certificates-tab" data-bs-toggle="tab" data-bs-target="#certificates">
+                                        <i class="fas fa-award me-2"></i>الشهادات والجوائز
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="settings-tab" data-bs-toggle="tab" data-bs-target="#settings">
+                                        <i class="fas fa-cog me-2"></i>إعدادات الحساب
+                                    </button>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="profileTabContent">
+                                <!-- تبويب المعلومات الشخصية -->
+                                <div class="tab-pane fade show active" id="personal" role="tabpanel">
+                                    <form>
+                                        <div class="row">
+                                            <div class="col-lg-4">
+                                                <div class="form-section">
+                                                    <h5>الصورة الشخصية</h5>
+                                                    <div class="profile-image-upload" id="uploadArea">
+                                                        <div class="upload-icon">
+                                                            <i class="fas fa-cloud-upload-alt"></i>
+                                                        </div>
+                                                        <h6>اسحب وأفلت الصورة هنا</h6>
+                                                        <p class="text-muted small">أو انقر للاختيار من الجهاز</p>
+                                                        <small class="text-muted">JPEG, PNG, حجم أقصى 5MB</small>
+                                                        <input type="file" id="profileImage" class="d-none" accept="image/*">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-8">
+                                                <div class="form-section">
+                                                    <h5>المعلومات الأساسية</h5>
+                                                    <div class="row g-3">
+                                                        <div class="col-md-6">
+                                                            <label class="form-label">الاسم الأول *</label>
+                                                            <input type="text" class="form-control" value="محمد">
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <label class="form-label">اسم العائلة *</label>
+                                                            <input type="text" class="form-control" value="الزيدي">
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <label class="form-label">البريد الإلكتروني *</label>
+                                                            <input type="email" class="form-control" value="mohammed@montaji.com">
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <label class="form-label">رقم الهاتف *</label>
+                                                            <input type="tel" class="form-control" value="+968 1234 5678">
+                                                        </div>
+                                                        <div class="col-12">
+                                                            <label class="form-label">عنوان السكن</label>
+                                                            <input type="text" class="form-control" value="مسقط، حي القرم، شارع السلطان قابوس">
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <label class="form-label">المحافظة</label>
+                                                            <select class="form-select">
+                                                                <option value="مسقط" selected>مسقط</option>
+                                                                <option value="ظفار">ظفار</option>
+                                                                <option value="الداخلية">الداخلية</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <label class="form-label">تاريخ الميلاد</label>
+                                                            <input type="date" class="form-control" value="1990-05-15">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="form-section">
+                                                    <h5>المعلومات المهنية</h5>
+                                                    <div class="row g-3">
+                                                        <div class="col-md-6">
+                                                            <label class="form-label">المسمى الوظيفي</label>
+                                                            <input type="text" class="form-control" value="رائد أعمال غذائي">
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <label class="form-label">سنوات الخبرة</label>
+                                                            <select class="form-select">
+                                                                <option value="1">أقل من سنة</option>
+                                                                <option value="3">1-3 سنوات</option>
+                                                                <option value="5" selected>3-5 سنوات</option>
+                                                                <option value="10">5-10 سنوات</option>
+                                                                <option value="20">أكثر من 10 سنوات</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="col-12">
+                                                            <label class="form-label">نبذة عني</label>
+                                                            <textarea class="form-control" rows="4">أنا محمد الزيدي، رائد أعمال عماني متخصص في الصناعات الغذائية التقليدية. أسعى لتطوير المنتجات العمانية الأصيلة وتقديمها للعالم بأفضل جودة. لدي خبرة 4 سنوات في إدارة المشاريع الغذائية وقد حصلت على عدة جوائز محلية.</textarea>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="text-end">
+                                                    <button type="button" class="btn btn-outline-primary me-2">إلغاء</button>
+                                                    <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                                
+                                <!-- تبويب المشاريع -->
+                                <div class="tab-pane fade" id="projects" role="tabpanel">
+                                    <div class="d-flex justify-content-between align-items-center mb-4">
+                                        <h5>مشاريعي (3 مشاريع)</h5>
+                                        <a href="add-project.html" class="btn btn-primary">
+                                            <i class="fas fa-plus me-2"></i>إضافة مشروع جديد
+                                        </a>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <!-- مشروع 1 -->
+                                        <div class="col-lg-4 col-md-6">
+                                            <div class="project-card">
+                                                <div class="position-relative">
+                                                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                                         alt="مشروع التمور العمانية" class="project-image">
+                                                    <span class="badge bg-success project-status">نشط</span>
+                                                </div>
+                                                <div class="p-3">
+                                                    <h5 class="mb-2">مشروع التمور العمانية</h5>
+                                                    <p class="text-muted small mb-3">تصنيع وتوزيع تمور عمانية عضوية عالية الجودة</p>
+                                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                                        <div class="project-rating">
+                                                            <i class="fas fa-star"></i>
+                                                            <i class="fas fa-star"></i>
+                                                            <i class="fas fa-star"></i>
+                                                            <i class="fas fa-star"></i>
+                                                            <i class="fas fa-star-half-alt"></i>
+                                                            <small class="text-muted ms-1">(4.5)</small>
+                                                        </div>
+                                                        <span class="badge bg-success">مربح</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <a href="project-details.html" class="btn btn-sm btn-outline-primary">تفاصيل</a>
+                                                        <a href="project-analytics.html" class="btn btn-sm btn-outline-info">تحليلات</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- مشروع 2 -->
+                                        <div class="col-lg-4 col-md-6">
+                                            <div class="project-card">
+                                                <div class="position-relative">
+                                                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                                         alt="مشروع العسل الطبيعي" class="project-image">
+                                                    <span class="badge bg-success project-status">نشط</span>
+                                                </div>
+                                                <div class="p-3">
+                                                    <h5 class="mb-2">مشروع العسل الطبيعي</h5>
+                                                    <p class="text-muted small mb-3">إنتاج وتصدير عسل سمرة طبيعي من جبال ظفار</p>
+                                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                                        <div class="project-rating">
+                                                            <i class="fas fa-star"></i>
+                                                            <i class="fas fa-star"></i>
+                                                            <i class="fas fa-star"></i>
+                                                            <i class="fas fa-star"></i>
+                                                            <i class="fas fa-star"></i>
+                                                            <small class="text-muted ms-1">(5.0)</small>
+                                                        </div>
+                                                        <span class="badge bg-success">مربح</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <a href="project-details.html" class="btn btn-sm btn-outline-primary">تفاصيل</a>
+                                                        <a href="project-analytics.html" class="btn btn-sm btn-outline-info">تحليلات</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- مشروع 3 -->
+                                        <div class="col-lg-4 col-md-6">
+                                            <div class="project-card">
+                                                <div class="position-relative">
+                                                    <img src="https://images.unsplash.com/photo-1556228578-9c360e3d0d82?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                                         alt="مشروع التوابل العمانية" class="project-image">
+                                                    <span class="badge bg-warning project-status">قيد التطوير</span>
+                                                </div>
+                                                <div class="p-3">
+                                                    <h5 class="mb-2">مشروع التوابل العمانية</h5>
+                                                    <p class="text-muted small mb-3">تصنيع خلطات توابل عمانية تقليدية</p>
+                                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                                        <div class="project-rating">
+                                                            <i class="fas fa-star"></i>
+                                                            <i class="fas fa-star"></i>
+                                                            <i class="fas fa-star"></i>
+                                                            <i class="fas fa-star"></i>
+                                                            <i class="far fa-star"></i>
+                                                            <small class="text-muted ms-1">(4.0)</small>
+                                                        </div>
+                                                        <span class="badge bg-info">جديد</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <a href="project-details.html" class="btn btn-sm btn-outline-primary">تفاصيل</a>
+                                                        <a href="project-analytics.html" class="btn btn-sm btn-outline-info">تحليلات</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- تبويب المهارات -->
+                                <div class="tab-pane fade" id="skills" role="tabpanel">
+                                    <div class="row">
+                                        <div class="col-lg-8">
+                                            <h5 class="mb-4">المهارات والخبرات</h5>
+                                            
+                                            <div class="skill-item">
+                                                <div class="skill-header">
+                                                    <span>إدارة المشاريع</span>
+                                                    <span>95%</span>
+                                                </div>
+                                                <div class="skill-progress">
+                                                    <div class="skill-progress-bar" style="width: 95%"></div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="skill-item">
+                                                <div class="skill-header">
+                                                    <span>التسويق الرقمي</span>
+                                                    <span>88%</span>
+                                                </div>
+                                                <div class="skill-progress">
+                                                    <div class="skill-progress-bar" style="width: 88%"></div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="skill-item">
+                                                <div class="skill-header">
+                                                    <span>إدارة المالية</span>
+                                                    <span>92%</span>
+                                                </div>
+                                                <div class="skill-progress">
+                                                    <div class="skill-progress-bar" style="width: 92%"></div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="skill-item">
+                                                <div class="skill-header">
+                                                    <span>جودة الإنتاج</span>
+                                                    <span>90%</span>
+                                                </div>
+                                                <div class="skill-progress">
+                                                    <div class="skill-progress-bar" style="width: 90%"></div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="skill-item">
+                                                <div class="skill-header">
+                                                    <span>التخطيط الاستراتيجي</span>
+                                                    <span>85%</span>
+                                                </div>
+                                                <div class="skill-progress">
+                                                    <div class="skill-progress-bar" style="width: 85%"></div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="skill-item">
+                                                <div class="skill-header">
+                                                    <span>الذكاء الاصطناعي للأعمال</span>
+                                                    <span>75%</span>
+                                                </div>
+                                                <div class="skill-progress">
+                                                    <div class="skill-progress-bar" style="width: 75%"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-lg-4">
+                                            <div class="settings-card">
+                                                <h6 class="mb-3">إضافة مهارة جديدة</h6>
+                                                <div class="mb-3">
+                                                    <label class="form-label">اسم المهارة</label>
+                                                    <input type="text" class="form-control" placeholder="مثال: التحليل المالي">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">مستوى المهارة (%)</label>
+                                                    <input type="range" class="form-range" min="0" max="100" value="50">
+                                                </div>
+                                                <button class="btn btn-primary w-100">
+                                                    <i class="fas fa-plus me-2"></i>إضافة المهارة
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- تبويب الشهادات والجوائز -->
+                                <div class="tab-pane fade" id="certificates" role="tabpanel">
+                                    <div class="d-flex justify-content-between align-items-center mb-4">
+                                        <h5>الشهادات والجوائز</h5>
+                                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCertificateModal">
+                                            <i class="fas fa-plus me-2"></i>إضافة شهادة
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="certificate-card">
+                                                <div class="certificate-icon">
+                                                    <i class="fas fa-award"></i>
+                                                </div>
+                                                <div>
+                                                    <h6 class="mb-1">جائزة رواد الأعمال العمانيين 2022</h6>
+                                                    <p class="text-muted mb-0">وزارة التجارة والصناعة - فئة الصناعات الغذائية</p>
+                                                    <small class="text-muted">ديسمبر 2022</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-lg-6">
+                                            <div class="certificate-card">
+                                                <div class="certificate-icon">
+                                                    <i class="fas fa-certificate"></i>
+                                                </div>
+                                                <div>
+                                                    <h6 class="mb-1">شهادة ISO 22000:2018</h6>
+                                                    <p class="text-muted mb-0">نظام إدارة سلامة الغذاء</p>
+                                                    <small class="text-muted">أكتوبر 2022</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-lg-6">
+                                            <div class="certificate-card">
+                                                <div class="certificate-icon">
+                                                    <i class="fas fa-medal"></i>
+                                                </div>
+                                                <div>
+                                                    <h6 class="mb-1">جائزة المنتج المتميز 2023</h6>
+                                                    <p class="text-muted mb-0">منصة منتجي - فئة المنتجات العضوية</p>
+                                                    <small class="text-muted">مارس 2023</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-lg-6">
+                                            <div class="certificate-card">
+                                                <div class="certificate-icon">
+                                                    <i class="fas fa-graduation-cap"></i>
+                                                </div>
+                                                <div>
+                                                    <h6 class="mb-1">دبلوم إدارة المشاريع الصغيرة</h6>
+                                                    <p class="text-muted mb-0">كلية السلطان قابوس للعلوم</p>
+                                                    <small class="text-muted">يناير 2021</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- تبويب الإعدادات -->
+                                <div class="tab-pane fade" id="settings" role="tabpanel">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="settings-card">
+                                                <h5 class="mb-4">إعدادات الخصوصية</h5>
+                                                
+                                                <div class="settings-option">
+                                                    <div>
+                                                        <h6 class="mb-1">الملف الشخصي العام</h6>
+                                                        <p class="text-muted mb-0">إظهار معلوماتك للعامة</p>
+                                                    </div>
+                                                    <div class="form-check form-switch">
+                                                        <input class="form-check-input" type="checkbox" checked>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="settings-option">
+                                                    <div>
+                                                        <h6 class="mb-1">إظهار الإيرادات</h6>
+                                                        <p class="text-muted mb-0">إظهار إيراداتك في لوحة المتصفحين</p>
+                                                    </div>
+                                                    <div class="form-check form-switch">
+                                                        <input class="form-check-input" type="checkbox">
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="settings-option">
+                                                    <div>
+                                                        <h6 class="mb-1">تلقي رسائل البريد</h6>
+                                                        <p class="text-muted mb-0">الرسائل الإخبارية والعروض</p>
+                                                    </div>
+                                                    <div class="form-check form-switch">
+                                                        <input class="form-check-input" type="checkbox" checked>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="settings-option">
+                                                    <div>
+                                                        <h6 class="mb-1">إشعارات الطلبات</h6>
+                                                        <p class="text-muted mb-0">إشعارات عند استلام طلبات جديدة</p>
+                                                    </div>
+                                                    <div class="form-check form-switch">
+                                                        <input class="form-check-input" type="checkbox" checked>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-lg-6">
+                                            <div class="settings-card">
+                                                <h5 class="mb-4">إعدادات الأمان</h5>
+                                                
+                                                <div class="settings-option">
+                                                    <div>
+                                                        <h6 class="mb-1">المصادقة الثنائية</h6>
+                                                        <p class="text-muted mb-0">تفعيل المصادقة الثنائية لتسجيل الدخول</p>
+                                                    </div>
+                                                    <div class="form-check form-switch">
+                                                        <input class="form-check-input" type="checkbox">
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="settings-option">
+                                                    <div>
+                                                        <h6 class="mb-1">جلسات الدخول النشطة</h6>
+                                                        <p class="text-muted mb-0">إدارة جلسات الدخول على الأجهزة المختلفة</p>
+                                                    </div>
+                                                    <a href="login-sessions.html" class="btn btn-sm btn-outline-primary">عرض</a>
+                                                </div>
+                                                
+                                                <div class="settings-option">
+                                                    <div>
+                                                        <h6 class="mb-1">تغيير كلمة المرور</h6>
+                                                        <p class="text-muted mb-0">آخر تحديث: منذ 3 أشهر</p>
+                                                    </div>
+                                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#changePasswordModal">تغيير</button>
+                                                </div>
+                                                
+                                                <div class="settings-option">
+                                                    <div>
+                                                        <h6 class="mb-1">حذف الحساب</h6>
+                                                        <p class="text-muted mb-0">حذف حسابك بشكل دائم</p>
+                                                    </div>
+                                                    <button class="btn btn-sm btn-outline-danger">حذف</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="text-end mt-4">
+                                        <button class="btn btn-primary">
+                                            <i class="fas fa-save me-2"></i>حفظ جميع الإعدادات
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحميل الصورة الشخصية
+            const uploadArea = document.getElementById('uploadArea');
+            const profileImageInput = document.getElementById('profileImage');
+            const profileAvatar = document.querySelector('.profile-avatar');
+            
+            uploadArea.addEventListener('click', () => {
+                profileImageInput.click();
+            });
+            
+            profileImageInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        profileAvatar.src = e.target.result;
+                        // يمكنك إضافة كود رفع الملف للخادم هنا
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // سحب وإفلات الصورة
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.style.borderColor = 'var(--primary)';
+                uploadArea.style.background = '#e8f5e8';
+            });
+            
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.style.borderColor = '#dee2e6';
+                uploadArea.style.background = '#f8f9fa';
+            });
+            
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.style.borderColor = '#dee2e6';
+                uploadArea.style.background = '#f8f9fa';
+                
+                const file = e.dataTransfer.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    profileImageInput.files = e.dataTransfer.files;
+                    const event = new Event('change');
+                    profileImageInput.dispatchEvent(event);
+                }
+            });
+            
+            // تحريك مؤشرات المهارات
+            const progressBars = document.querySelectorAll('.skill-progress-bar');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 100);
+            });
+            
+            // حفظ النموذج
+            const profileForm = document.querySelector('form');
+            profileForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // محاكاة حفظ البيانات
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>جاري الحفظ...';
+                submitBtn.disabled = true;
+                
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    
+                    // إظهار رسالة نجاح
+                    alert('تم حفظ التغييرات بنجاح!');
+                }, 1500);
+            });
+            
+            // إدارة التبويبات
+            const tabTriggers = document.querySelectorAll('[data-bs-toggle="tab"]');
+            tabTriggers.forEach(trigger => {
+                trigger.addEventListener('shown.bs.tab', () => {
+                    // إعادة تحريك مؤشرات المهارات عند فتح تبويب المهارات
+                    if (trigger.id === 'skills-tab') {
+                        progressBars.forEach(bar => {
+                            const width = bar.style.width;
+                            bar.style.width = '0';
+                            setTimeout(() => {
+                                bar.style.width = width;
+                            }, 100);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

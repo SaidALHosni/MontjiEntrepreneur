@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عن منتجي | النظام المتكامل لريادة الأعمال</title>
+    <!-- Bootstrap RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary: #28a745;
+            --secondary: #20c997;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+        }
+        
+        /* شريط التنقل */
+        .navbar {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* هيرو القسم */
+        .about-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #20c997 100%);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.2;
+        }
+        
+        /* قسم القيم */
+        .values-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .value-card {
+            text-align: center;
+            padding: 40px 30px;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            height: 100%;
+            transition: all 0.3s;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, #20c997 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin: 0 auto 30px;
+        }
+        
+        /* قسم الفريق */
+        .team-section {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+        
+        .team-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .team-img {
+            height: 300px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .team-social {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .team-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            transition: all 0.3s;
+        }
+        
+        .team-social a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* قسم المهمة والرؤية */
+        .mission-vision-section {
+            padding: 100px 0;
+            background: white;
+            position: relative;
+        }
+        
+        .mission-card, .vision-card {
+            padding: 50px;
+            border-radius: 20px;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mission-card {
+            background: linear-gradient(135deg, var(--primary) 0%, #20c997 100%);
+            color: white;
+        }
+        
+        .vision-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            opacity: 0.2;
+        }
+        
+        /* قسم الإحصائيات */
+        .stats-counter {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+            color: white;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        /* قسم الشركاء */
+        .partners-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .partner-logo {
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 150px;
+        }
+        
+        .partner-logo img {
+            max-width: 100%;
+            max-height: 80px;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s;
+        }
+        
+        .partner-logo:hover img {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+        
+        /* قسم الجدول الزمني */
+        .timeline-section {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 50%;
+            width: 4px;
+            background: var(--primary);
+            transform: translateX(50%);
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+        
+        .timeline-content {
+            flex: 1;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 50px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-right: 50px;
+        }
+        
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            right: 50%;
+            transform: translate(50%, -50%);
+            z-index: 1;
+        }
+        
+        .timeline-year {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-year {
+            left: -100px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-year {
+            right: -100px;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline::before {
+                right: 30px;
+            }
+            
+            .timeline-item {
+                flex-direction: column !important;
+            }
+            
+            .timeline-content {
+                margin: 0 0 20px 0 !important;
+            }
+            
+            .timeline-dot {
+                right: 30px;
+                transform: translateX(50%);
+            }
+            
+            .timeline-year {
+                position: relative;
+                margin-bottom: 10px;
+                right: auto !important;
+                left: auto !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-store-alt me-2"></i>منتجي
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarAbout">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarAbout">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="about.html">عن منتجي</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="success-stories.html">قصص النجاح</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="training-courses.html">الدورات التدريبية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">اتصل بنا</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="login.html" class="btn btn-outline-primary me-2">تسجيل الدخول</a>
+                    <a href="register-entrepreneur.html" class="btn btn-primary">سجل كرائد أعمال</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- هيرو القسم -->
+    <section class="about-hero">
+        <div class="container position-relative">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-3 fw-bold mb-4 animate__animated animate__fadeInDown">
+                        <i class="fas fa-store-alt me-3"></i>منتجي
+                    </h1>
+                    <p class="lead mb-4 animate__animated animate__fadeInUp">
+                        منصة عمانية متكاملة لدعم وتمكين رواد الأعمال والمشاريع الصغيرة والمتوسطة.
+                        نقدم حلولاً تقنية متطورة لتطوير وإدارة وتسويق المشاريع الريادية.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 animate__animated animate__fadeIn">
+                        <a href="#mission" class="btn btn-light btn-lg px-4">
+                            <i class="fas fa-bullseye me-2"></i>مهمتنا
+                        </a>
+                        <a href="#values" class="btn btn-outline-light btn-lg px-4">
+                            <i class="fas fa-heart me-2"></i>قيمنا
+                        </a>
+                        <a href="#story" class="btn btn-outline-light btn-lg px-4">
+                            <i class="fas fa-history me-2"></i>قصتنا
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center animate__animated animate__fadeIn">
+                    <div class="bg-white rounded-circle p-5 d-inline-block shadow-lg">
+                        <i class="fas fa-rocket fa-6x text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المهمة والرؤية -->
+    <section id="mission" class="mission-vision-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="mission-card">
+                        <div class="card-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3 class="mb-4">مهمتنا</h3>
+                        <p class="lead mb-4">
+                            تمكين رواد الأعمال العمانيين من خلال توفير منصة متكاملة تدعمهم في كل مراحل رحلتهم الريادية، 
+                            من الفكرة إلى النمو والتوسع.
+                        </p>
+                        <ul class="list-unstyled">
+                            <li class="mb-3">
+                                <i class="fas fa-check-circle me-2"></i>
+                                توفير أدوات تقنية متطورة للإدارة والتسويق
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check-circle me-2"></i>
+                                تمكين الوصول إلى الأسواق المحلية والعالمية
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle me-2"></i>
+                                بناء مجتمع ريادي داعم ومتعاون
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="vision-card">
+                        <div class="card-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3 class="mb-4">رؤيتنا</h3>
+                        <p class="lead mb-4">
+                            أن نكون المنصة الرائدة في دعم ريادة الأعمال في منطقة الخليج العربي، 
+                            وأن نساهم في تحويل الاقتصاد العماني إلى اقتصاد معرفي ومبتكر.
+                        </p>
+                        <ul class="list-unstyled">
+                            <li class="mb-3">
+                                <i class="fas fa-star me-2"></i>
+                                تحقيق ريادة إقليمية في مجال تقنيات ريادة الأعمال
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-star me-2"></i>
+                                المساهمة في زيادة حصة المشاريع الصغيرة في الناتج المحلي
+                            </li>
+                            <li>
+                                <i class="fas fa-star me-2"></i>
+                                تمكين 10,000 رائد أعمال عماني بحلول 2030
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم القيم -->
+    <section id="values" class="values-section">
+        <div class="container">
+            <h2 class="text-center mb-5">قيمنا الأساسية</h2>
+            <p class="lead text-center mb-5" style="max-width: 800px; margin: 0 auto;">
+                نؤمن بأن النجاح الحقيقي يأتي من خلال الالتزام بقيم راسخة توجه كل ما نقوم به
+            </p>
+            
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4 class="mb-3">التمكين</h4>
+                        <p class="text-muted">
+                            نمنح رواد الأعمال الأدوات والمعرفة اللازمة لتحقيق أحلامهم الريادية.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h4 class="mb-3">الابتكار</h4>
+                        <p class="text-muted">
+                            نطور حلولاً مبتكرة تلبي احتياجات السوق المتغيرة باستمرار.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h4 class="mb-3">الشراكة</h4>
+                        <p class="text-muted">
+                            نعمل مع شركائنا لبناء نظام بيئي ريادي متكامل ومستدام.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4 class="mb-3">الموثوقية</h4>
+                        <p class="text-muted">
+                            نلتزم بأعلى معايير الجودة والموثوقية في كل خدماتنا.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الإحصائيات -->
+    <section class="stats-counter">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-number">2,500+</div>
+                        <p class="mb-1">رائد أعمال نشط</p>
+                        <small class="text-white-50">ينمو شهرياً</small>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-number">15,000+</div>
+                        <p class="mb-1">منتج متاح</p>
+                        <small class="text-white-50">في السوق الموحد</small>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-number">42,000+</div>
+                        <p class="mb-1">طلب تم معالجته</p>
+                        <small class="text-white-50">بنجاح</small>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-number">94%</div>
+                        <p class="mb-1">رضا العملاء</p>
+                        <small class="text-white-50">متوسط التقييم</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الجدول الزمني -->
+    <section id="story" class="timeline-section">
+        <div class="container">
+            <h2 class="text-center mb-5">رحلة منتجي</h2>
+            <p class="lead text-center mb-5" style="max-width: 800px; margin: 0 auto;">
+                قصتنا بدأت بفكرة بسيطة وتطورت إلى منصة متكاملة تدعم آلاف رواد الأعمال
+            </p>
+            
+            <div class="timeline">
+                <!-- 2020 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4 class="mb-3">البداية</h4>
+                        <p>
+                            انطلاق منصة "منتجي" كفكرة طموحة لدعم رواد الأعمال العمانيين، 
+                            مع إطلاق النسخة التجريبية الأولى.
+                        </p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2020</div>
+                </div>
+                
+                <!-- 2021 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4 class="mb-3">إطلاق السوق الموحد</h4>
+                        <p>
+                            إطلاق أول سوق إلكتروني متخصص للمنتجات العمانية، 
+                            مع توفير نظام دفع وتوصيل متكامل.
+                        </p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2021</div>
+                </div>
+                
+                <!-- 2022 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4 class="mb-3">منصة الذكاء الاصطناعي</h4>
+                        <p>
+                            إطلاق منصة الذكاء الاصطناعي لمساعدة رواد الأعمال 
+                            في تحليل الأسواق واتخاذ القرارات.
+                        </p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2022</div>
+                </div>
+                
+                <!-- 2023 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4 class="mb-3">التوسع الإقليمي</h4>
+                        <p>
+                            بدء التوسع إلى دول خليجية أخرى، 
+                            مع إطلاق برامج تدريبية متخصصة.
+                        </p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2023</div>
+                </div>
+                
+                <!-- 2024 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4 class="mb-3">رؤية المستقبل</h4>
+                        <p>
+                            العمل على تطوير منصة التعلم الآلي المتقدمة 
+                            والتوسع إلى أسواق إقليمية جديدة.
+                        </p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2024</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الفريق -->
+    <section class="team-section">
+        <div class="container">
+            <h2 class="text-center mb-5">فريق القيادة</h2>
+            <p class="lead text-center mb-5" style="max-width: 800px; margin: 0 auto;">
+                فريق من الخبراء الملتزمين بدعم رواد الأعمال وتحقيق رؤية "منتجي"
+            </p>
+            
+            <div class="row g-4" position:middle>
+                <div class="col-lg-3 col-md-6">
+                    <div class="team-card">
+                        <img src="image/Owner.jpeg" 
+                             class="team-img" alt="الرئيس التنفيذي">
+                        <div class="p-4">
+                            <h5 class="mb-1">فريق العمل</h5>
+                            <p class="text-muted mb-3">الرئيس التنفيذي</p>
+
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+             
+               
+                
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الشركاء -->
+    <section class="partners-section">
+        <div class="container">
+            <h2 class="text-center mb-5">شركاؤنا</h2>
+            <p class="lead text-center mb-5" style="max-width: 800px; margin: 0 auto;">
+                نعمل مع أفضل المؤسسات والجهات الداعمة لريادة الأعمال في عمان
+            </p>
+            
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="partner-logo">
+                        <i class="fas fa-university fa-3x text-primary"></i>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="partner-logo">
+                        <i class="fas fa-handshake fa-3x text-success"></i>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="partner-logo">
+                        <i class="fas fa-chart-line fa-3x text-warning"></i>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="partner-logo">
+                        <i class="fas fa-gem fa-3x text-danger"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- دعوة للعمل -->
+    <section class="py-5 text-center bg-white">
+        <div class="container">
+            <h2 class="mb-4">انضم إلى مجتمع منتجي</h2>
+            <p class="lead mb-4" style="max-width: 600px; margin: 0 auto;">
+                سواء كنت رائد أعمال مبتدئ أو لديك مشروع قائم، 
+                "منتجي" يوفر لك كل ما تحتاجه للنجاح والتطور.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="register-entrepreneur.html" class="btn btn-primary btn-lg px-5 py-3">
+                    <i class="fas fa-user-plus me-2"></i>سجل كرائد أعمال
+                </a>
+                <a href="contact.html" class="btn btn-outline-primary btn-lg px-5 py-3">
+                    <i class="fas fa-envelope me-2"></i>تواصل معنا
+                </a>
+                <a href="training-courses.html" class="btn btn-success btn-lg px-5 py-3">
+                    <i class="fas fa-graduation-cap me-2"></i>استعرض الدورات
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-4">
+                        <i class="fas fa-store-alt me-2"></i>منتجي
+                    </h4>
+                    <p class="text-white-50">منصة عمانية متكاملة لدعم ريادة الأعمال والمشاريع الصغيرة والمتوسطة.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-linkedin-in fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-youtube fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-4">عن منتجي</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="about.html" class="text-white-50 text-decoration-none">قصتنا</a></li>
+                        <li class="mb-2"><a href="#mission" class="text-white-50 text-decoration-none">مهمتنا</a></li>
+                        <li class="mb-2"><a href="#values" class="text-white-50 text-decoration-none">قيمنا</a></li>
+                        <li><a href="#story" class="text-white-50 text-decoration-none">رحلتنا</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-4">الخدمات</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="entrepreneur-dashboard.html" class="text-white-50 text-decoration-none">لوحة رائد الأعمال</a></li>
+                        <li class="mb-2"><a href="ai-platform.html" class="text-white-50 text-decoration-none">الذكاء الاصطناعي</a></li>
+                        <li class="mb-2"><a href="marketplace.html" class="text-white-50 text-decoration-none">السوق الموحد</a></li>
+                        <li><a href="training-courses.html" class="text-white-50 text-decoration-none">التدريب</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5 class="mb-4">اشترك في نشرتنا</h5>
+                    <p class="text-white-50 mb-3">ابقَ على اطلاع بآخر التحديثات والعروض</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="بريدك الإلكتروني">
+                        <button class="btn btn-primary" type="button">اشترك</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light opacity-25">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0 text-white-50">&copy; 2023 منتجي. جميع الحقوق محفوظة.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="privacy-policy.html" class="text-white-50 text-decoration-none me-3">سياسة الخصوصية</a>
+                    <a href="terms.html" class="text-white-50 text-decoration-none">شروط الاستخدام</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // تأثيرات التمرير
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                    }
+                });
+            }, observerOptions);
+            
+            // مراقبة العناصر
+            document.querySelectorAll('.value-card, .team-card, .timeline-content, .partner-logo').forEach(element => {
+                observer.observe(element);
+            });
+            
+            // تأثير التمرير السلس
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول | منتجي</title>
+    <!-- Bootstrap RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #28a745;
+            --secondary: #20c997;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .login-container {
+            max-width: 1200px;
+            width: 100%;
+        }
+        
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.5s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .login-illustration {
+            background: linear-gradient(135deg, var(--primary) 0%, #20c997 100%);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px;
+            color: white;
+        }
+        
+        .login-form-section {
+            padding: 50px;
+        }
+        
+        .logo-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, #20c997 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin: 0 auto 20px;
+        }
+        
+        .form-group-custom {
+            margin-bottom: 25px;
+        }
+        
+        .form-control-custom {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 15px 20px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-control-custom:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(40, 167, 69, 0.25);
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+        
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .login-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(40, 167, 69, 0.3);
+        }
+        
+        .divider {
+            text-align: center;
+            position: relative;
+            margin: 30px 0;
+        }
+        
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 0;
+            left: 0;
+            height: 1px;
+            background: #e0e0e0;
+        }
+        
+        .divider span {
+            background: white;
+            padding: 0 15px;
+            color: #666;
+            position: relative;
+        }
+        
+        .social-login {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .social-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .social-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .login-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .user-type-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .user-type-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            background: white;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .user-type-btn.active {
+            border-color: var(--primary);
+            background: rgba(40, 167, 69, 0.1);
+        }
+        
+        .user-type-btn i {
+            display: block;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .security-tips {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 992px) {
+            .login-illustration {
+                padding: 30px;
+            }
+            
+            .login-form-section {
+                padding: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .login-illustration {
+                display: none;
+            }
+            
+            .social-login {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="row g-0">
+                <!-- الجانب الأيسر (الصورة/التوضيح) -->
+                <div class="col-lg-6 d-none d-lg-block">
+                    <div class="login-illustration">
+                        <div class="text-center">
+                            <div class="mb-4">
+                                <i class="fas fa-store-alt fa-6x text-white"></i>
+                            </div>
+                            <h2 class="mb-3">مرحباً بك في منتجي</h2>
+                            <p class="lead mb-4">النظام المتكامل لريادة الأعمال في عمان</p>
+                            <div class="features-list text-start">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-check-circle fa-lg me-3"></i>
+                                    <span>إدارة مشروعك من مكان واحد</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-check-circle fa-lg me-3"></i>
+                                    <span>منصة ذكاء اصطناعي متطورة</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-check-circle fa-lg me-3"></i>
+                                    <span>وصول إلى السوق الموحد</span>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-check-circle fa-lg me-3"></i>
+                                    <span>دعم فني على مدار الساعة</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- الجانب الأيمن (النموذج) -->
+                <div class="col-lg-6">
+                    <div class="login-form-section">
+                        <!-- الشعار -->
+                        <div class="logo-section">
+                            <div class="logo-icon">
+                                <i class="fas fa-store-alt"></i>
+                            </div>
+                            <h2 class="mb-2">تسجيل الدخول</h2>
+                            <p class="text-muted">أدخل بيانات حسابك للوصول إلى منصتك</p>
+                        </div>
+                        
+                        <!-- اختيار نوع المستخدم -->
+                        <div class="user-type-selector">
+                            <div class="user-type-btn active" data-type="entrepreneur">
+                                <i class="fas fa-user-tie"></i>
+                                <span>رائد أعمال</span>
+                            </div>
+                            <div class="user-type-btn" data-type="admin">
+                                <i class="fas fa-user-shield"></i>
+                                <span>مشرف</span>
+                            </div>
+                            <div class="user-type-btn" data-type="customer">
+                                <i class="fas fa-user"></i>
+                                <span>عميل</span>
+                            </div>
+                        </div>
+                        
+                        <!-- نموذج تسجيل الدخول -->
+                        <form id="loginForm">
+                            <!-- البريد الإلكتروني -->
+                            <div class="form-group-custom">
+                                <label for="email" class="form-label fw-bold">البريد الإلكتروني</label>
+                                <div class="input-with-icon">
+                                    <input type="email" class="form-control form-control-custom" 
+                                           id="email" placeholder="أدخل بريدك الإلكتروني" required>
+                                    <span class="input-icon">
+                                        <i class="fas fa-envelope"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <!-- كلمة المرور -->
+                            <div class="form-group-custom">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <label for="password" class="form-label fw-bold">كلمة المرور</label>
+                                    <a href="#" class="text-primary text-decoration-none small" id="forgotPassword">
+                                        نسيت كلمة المرور؟
+                                    </a>
+                                </div>
+                                <div class="input-with-icon">
+                                    <input type="password" class="form-control form-control-custom" 
+                                           id="password" placeholder="أدخل كلمة المرور" required>
+                                    <span class="input-icon">
+                                        <i class="fas fa-lock"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <!-- تذكرني -->
+                            <div class="remember-forgot">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="rememberMe">
+                                    <label class="form-check-label" for="rememberMe">
+                                        تذكرني
+                                    </label>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="showPassword">
+                                    <label class="form-check-label" for="showPassword">
+                                        إظهار كلمة المرور
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- زر تسجيل الدخول -->
+                            <button type="submit" class="login-btn mb-4">
+                                <i class="fas fa-sign-in-alt me-2"></i>تسجيل الدخول
+                            </button>
+                            
+                            <!-- خط الفصل -->
+                            <div class="divider">
+                                <span>أو</span>
+                            </div>
+                            
+                            <!-- تسجيل الدخول عبر وسائل التواصل -->
+                            <div class="social-login">
+                                <button type="button" class="social-btn">
+                                    <i class="fab fa-google text-danger"></i>
+                                    <span>جوجل</span>
+                                </button>
+                                <button type="button" class="social-btn">
+                                    <i class="fab fa-apple"></i>
+                                    <span>آبل</span>
+                                </button>
+                                <button type="button" class="social-btn">
+                                    <i class="fab fa-facebook text-primary"></i>
+                                    <span>فيسبوك</span>
+                                </button>
+                            </div>
+                            
+                            <!-- رابط التسجيل -->
+                            <div class="login-footer">
+                                <p class="mb-3">ليس لديك حساب؟</p>
+                                <div class="d-flex flex-wrap gap-2 justify-content-center">
+                                    <a href="register-entrepreneur.html" class="btn btn-outline-primary">
+                                        <i class="fas fa-user-tie me-2"></i>سجل كرائد أعمال
+                                    </a>
+                                    <a href="marketplace.html" class="btn btn-outline-success">
+                                        <i class="fas fa-shopping-cart me-2"></i>تسوق كعميل
+                                    </a>
+                                </div>
+                            </div>
+                        </form>
+                        
+                        <!-- نصائح أمنية -->
+                        <div class="security-tips">
+                            <h6 class="mb-3">
+                                <i class="fas fa-shield-alt text-primary me-2"></i>نصائح أمنية
+                            </h6>
+                            <ul class="list-unstyled mb-0 small">
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    لا تشارك بيانات تسجيل الدخول الخاصة بك
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    استخدم كلمة مرور قوية ومختلفة لكل حساب
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    قم بتسجيل الخروج بعد الانتهاء من استخدام المنصة
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحديد نوع المستخدم
+            const userTypeButtons = document.querySelectorAll('.user-type-btn');
+            let selectedUserType = 'entrepreneur';
+            
+            userTypeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // إزالة النشاط من جميع الأزرار
+                    userTypeButtons.forEach(btn => btn.classList.remove('active'));
+                    // إضافة النشاط للزر المحدد
+                    this.classList.add('active');
+                    selectedUserType = this.getAttribute('data-type');
+                    
+                    // تحديث النموذج بناءً على نوع المستخدم
+                    updateFormForUserType(selectedUserType);
+                });
+            });
+            
+            // إظهار/إخفاء كلمة المرور
+            const showPasswordCheckbox = document.getElementById('showPassword');
+            const passwordInput = document.getElementById('password');
+            
+            showPasswordCheckbox.addEventListener('change', function() {
+                if (this.checked) {
+                    passwordInput.type = 'text';
+                } else {
+                    passwordInput.type = 'password';
+                }
+            });
+            
+            // إرسال النموذج
+            const loginForm = document.getElementById('loginForm');
+            
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                const rememberMe = document.getElementById('rememberMe').checked;
+                
+                // التحقق من صحة البيانات
+                if (!email || !password) {
+                    showNotification('الرجاء ملء جميع الحقول المطلوبة', 'danger');
+                    return;
+                }
+                
+                // محاكاة عملية تسجيل الدخول
+                showLoading();
+                
+                setTimeout(() => {
+                    hideLoading();
+                    
+                    // توجيه المستخدم بناءً على نوعه
+                    switch(selectedUserType) {
+                        case 'entrepreneur':
+                            window.location.href = 'entrepreneur-dashboard.html';
+                            break;
+                        case 'admin':
+                            window.location.href = 'admin-dashboard.html';
+                            break;
+                        case 'customer':
+                            window.location.href = 'marketplace.html';
+                            break;
+                        default:
+                            window.location.href = 'entrepreneur-dashboard.html';
+                    }
+                    
+                    // حفظ بيانات تسجيل الدخول إن اختار "تذكرني"
+                    if (rememberMe) {
+                        localStorage.setItem('userEmail', email);
+                        localStorage.setItem('userType', selectedUserType);
+                    }
+                    
+                    showNotification('تم تسجيل الدخول بنجاح', 'success');
+                }, 1500);
+            });
+            
+            // استعادة بيانات تسجيل الدخول المحفوظة
+            const savedEmail = localStorage.getItem('userEmail');
+            const savedUserType = localStorage.getItem('userType');
+            
+            if (savedEmail) {
+                document.getElementById('email').value = savedEmail;
+                document.getElementById('rememberMe').checked = true;
+                
+                if (savedUserType) {
+                    userTypeButtons.forEach(btn => {
+                        if (btn.getAttribute('data-type') === savedUserType) {
+                            btn.classList.add('active');
+                            selectedUserType = savedUserType;
+                        } else {
+                            btn.classList.remove('active');
+                        }
+                    });
+                }
+            }
+            
+            // نسيت كلمة المرور
+            document.getElementById('forgotPassword').addEventListener('click', function(e) {
+                e.preventDefault();
+                showPasswordResetModal();
+            });
+            
+            // وظائف المساعدة
+            function updateFormForUserType(userType) {
+                const formTitle = document.querySelector('.logo-section h2');
+                const formDescription = document.querySelector('.logo-section p');
+                
+                switch(userType) {
+                    case 'entrepreneur':
+                        formTitle.textContent = 'تسجيل الدخول - رائد أعمال';
+                        formDescription.textContent = 'أدخل بيانات حسابك للوصول إلى لوحة التحكم';
+                        break;
+                    case 'admin':
+                        formTitle.textContent = 'تسجيل الدخول - مشرف';
+                        formDescription.textContent = 'أدخل بيانات حسابك للوصول إلى لوحة المشرفين';
+                        break;
+                    case 'customer':
+                        formTitle.textContent = 'تسجيل الدخول - عميل';
+                        formDescription.textContent = 'أدخل بيانات حسابك للوصول إلى السوق الموحد';
+                        break;
+                }
+            }
+            
+            function showPasswordResetModal() {
+                const modalHTML = `
+                    <div class="modal fade" id="passwordResetModal" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">
+                                        <i class="fas fa-key me-2"></i>استعادة كلمة المرور
+                                    </h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <p class="mb-3">أدخل بريدك الإلكتروني وسنرسل لك رابطاً لاستعادة كلمة المرور.</p>
+                                    <div class="mb-3">
+                                        <label for="resetEmail" class="form-label">البريد الإلكتروني</label>
+                                        <input type="email" class="form-control" id="resetEmail" 
+                                               placeholder="أدخل بريدك الإلكتروني">
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                                    <button type="button" class="btn btn-primary" id="sendResetLink">
+                                        إرسال رابط الاستعادة
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.insertAdjacentHTML('beforeend', modalHTML);
+                
+                const modal = new bootstrap.Modal(document.getElementById('passwordResetModal'));
+                modal.show();
+                
+                document.getElementById('sendResetLink').addEventListener('click', function() {
+                    const email = document.getElementById('resetEmail').value;
+                    
+                    if (!email) {
+                        showNotification('الرجاء إدخال البريد الإلكتروني', 'danger');
+                        return;
+                    }
+                    
+                    // محاكاة إرسال رابط الاستعادة
+                    showLoading();
+                    
+                    setTimeout(() => {
+                        hideLoading();
+                        modal.hide();
+                        showNotification('تم إرسال رابط استعادة كلمة المرور إلى بريدك الإلكتروني', 'success');
+                    }, 1500);
+                });
+                
+                // تنظيف المودال عند الإغلاق
+                document.getElementById('passwordResetModal').addEventListener('hidden.bs.modal', function() {
+                    this.remove();
+                });
+            }
+            
+            function showNotification(message, type) {
+                const notification = document.createElement('div');
+                notification.className = `alert alert-${type} position-fixed`;
+                notification.style.cssText = `
+                    top: 20px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    z-index: 9999;
+                    min-width: 300px;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                    border-radius: 10px;
+                    text-align: center;
+                `;
+                notification.innerHTML = `
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'} me-2"></i>
+                    ${message}
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            }
+            
+            function showLoading() {
+                const loadingDiv = document.createElement('div');
+                loadingDiv.className = 'loading-overlay';
+                loadingDiv.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: rgba(255,255,255,0.9);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 9999;
+                `;
+                loadingDiv.innerHTML = `
+                    <div class="text-center">
+                        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                            <span class="visually-hidden">جاري التحميل...</span>
+                        </div>
+                        <p class="mt-3 text-primary">جاري تسجيل الدخول...</p>
+                    </div>
+                `;
+                
+                document.body.appendChild(loadingDiv);
+            }
+            
+            function hideLoading() {
+                const loadingDiv = document.querySelector('.loading-overlay');
+                if (loadingDiv) {
+                    loadingDiv.remove();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

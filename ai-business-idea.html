@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مخطط الأعمال الذكي | منتجي</title>
+    <!-- Bootstrap RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary: #28a745;
+            --secondary: #20c997;
+            --ai-color: #0dcaf0;
+            --purple: #6f42c1;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* شريط التنقل */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* الحاوية الرئيسية */
+        .ai-container {
+            max-width: 1000px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* الهيدر */
+        .ai-header {
+            background: linear-gradient(135deg, var(--purple) 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ai-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.2;
+        }
+        
+        /* بطاقات الأقسام */
+        .section-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 5px solid var(--purple);
+        }
+        
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* بطاقات الخيارات */
+        .option-card {
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            height: 100%;
+            padding: 20px;
+            background: white;
+        }
+        
+        .option-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 28px rgba(102, 126, 234, 0.15);
+            border-color: var(--purple);
+        }
+        
+        .option-card.selected {
+            border-color: var(--purple);
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+        }
+        
+        /* حقل الإدخال */
+        .form-control:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+        }
+        
+        /* قسم التحميل */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+        }
+        
+        /* قسم النتائج */
+        .result-section {
+            border-right: 4px solid var(--purple);
+            padding-right: 20px;
+            margin-bottom: 35px;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* الزر المطبوع */
+        .print-button {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border-radius: 50px;
+            padding: 15px 25px;
+            background: linear-gradient(135deg, var(--purple) 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            transition: all 0.3s;
+        }
+        
+        .print-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* الطباعة */
+        @media print {
+            .print-button, .no-print { 
+                display: none !important; 
+            }
+            .ai-header { 
+                background: #667eea !important; 
+                -webkit-print-color-adjust: exact;
+            }
+            .result-section {
+                break-inside: avoid;
+            }
+        }
+        
+        /* شريط التقدم */
+        .progress-container {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: white;
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            display: none;
+        }
+        
+        .progress-step {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .progress-step.active {
+            background: var(--purple);
+            color: white;
+        }
+        
+        /* تحسينات للجوال */
+        @media (max-width: 768px) {
+            .ai-container {
+                margin: 15px;
+                border-radius: 15px;
+            }
+            
+            .ai-header {
+                padding: 30px 20px;
+            }
+            
+            .print-button {
+                bottom: 15px;
+                left: 15px;
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-robot me-2 text-info"></i>منتجي AI
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ai-platform.html">الذكاء الاصطناعي</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="ai-business-idea.html">مخطط الأعمال</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="entrepreneur-dashboard.html">لوحة التحكم</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="ai-platform.html" class="btn btn-outline-info me-2">
+                        <i class="fas fa-arrow-left me-1"></i>العودة للمنصة
+                    </a>
+                    <a href="dashboard.html" class="btn btn-primary">
+                        <i class="fas fa-tachometer-alt me-1"></i> لوحة التحكم
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- شريط التقدم -->
+    <div class="progress-container" id="progressContainer">
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <div class="progress-step active me-2" id="step1">1</div>
+                <span class="me-3">معلومات المشروع</span>
+                <div class="progress-step me-2" id="step2">2</div>
+                <span class="me-3">اختيار الخطة</span>
+                <div class="progress-step" id="step3">3</div>
+                <span>النتائج</span>
+            </div>
+            <span class="text-muted" id="progressText">جاري العمل...</span>
+        </div>
+    </div>
+
+    <!-- نموذج الذكاء الاصطناعي -->
+    <div class="ai-container animate__animated animate__fadeIn">
+        <!-- الهيدر -->
+        <div class="ai-header">
+            <h1 class="display-5 fw-bold mb-3">
+                <i class="fas fa-lightbulb me-2"></i>مخطط الأعمال الذكي
+            </h1>
+            <p class="lead mb-0">احصل على خطة عمل متكاملة لمشروعك باستخدام الذكاء الاصطناعي</p>
+            <div class="mt-4">
+                <span class="badge bg-light text-dark me-2">مدعوم بـ GPT-4</span>
+                <span class="badge bg-light text-dark me-2">تحليل ذكي</span>
+                <span class="badge bg-light text-dark">نتائج فورية</span>
+            </div>
+        </div>
+
+        <!-- المحتوى -->
+        <div class="p-4 p-md-5">
+            <!-- النموذج -->
+            <div id="formSection">
+                <!-- معلومات المشروع الأساسية -->
+                <div class="card section-card">
+                    <div class="card-body">
+                        <h3 class="card-title mb-4 text-primary">
+                            <i class="fas fa-clipboard-list me-2"></i>معلومات المشروع الأساسية
+                        </h3>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="businessName" class="form-label fw-bold">
+                                    <i class="fas fa-signature me-1"></i>اسم المشروع
+                                </label>
+                                <input type="text" class="form-control" id="businessName" 
+                                       placeholder="أدخل اسم مشروعك" required>
+                                <div class="invalid-feedback">الرجاء إدخال اسم المشروع</div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="location" class="form-label fw-bold">
+                                    <i class="fas fa-map-marker-alt me-1"></i>موقع المشروع
+                                </label>
+                                <select class="form-select" id="location" required>
+                                    <option value="">اختر الموقع</option>
+                                    <option value="مسقط">مسقط</option>
+                                    <option value="صلالة">صلالة</option>
+                                    <option value="صحار">صحار</option>
+                                    <option value="نزوى">نزوى</option>
+                                    <option value="صور">صور</option>
+                                    <option value="البريمي">البريمي</option>
+                                    <option value="عبري">عبري</option>
+                                    <option value="السويق">السويق</option>
+                                    <option value="الخابورة">الخابورة</option>
+                                    <option value="بركاء">بركاء</option>
+                                    <option value="منزلة المنصة">منزلة المنصة</option>
+                                </select>
+                                <div class="invalid-feedback">الرجاء اختيار الموقع</div>
+                            </div>
+                            
+                            <div class="col-12 mb-3">
+                                <label for="businessIdea" class="form-label fw-bold">
+                                    <i class="fas fa-lightbulb me-1"></i>وصف فكرة المشروع
+                                </label>
+                                <textarea class="form-control" id="businessIdea" rows="4" 
+                                          placeholder="اشرح فكرة مشروعك بالتفصيل... (مثال: مشروع أطعمة منزلية متخصص في الحلويات العمانية التقليدية)" 
+                                          required></textarea>
+                                <div class="invalid-feedback">الرجاء وصف فكرة المشروع</div>
+                                <small class="text-muted">كلما كانت الوصفة مفصلة، كانت الخطة أفضل</small>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="businessType" class="form-label fw-bold">
+                                    <i class="fas fa-briefcase me-1"></i>نوع المشروع
+                                </label>
+                                <select class="form-select" id="businessType" required>
+                                    <option value="">اختر نوع المشروع</option>
+                                    <option value="منتجات">منتجات</option>
+                                    <option value="خدمات">خدمات</option>
+                                    <option value="منتجات وخدمات">منتجات وخدمات</option>
+                                    <option value="تجارة إلكترونية">تجارة إلكترونية</option>
+                                    <option value="صناعي">صناعي</option>
+                                    <option value="زراعي">زراعي</option>
+                                    <option value="سياحي">سياحي</option>
+                                    <option value="تعليمي">تعليمي</option>
+                                    <option value="صحي">صحي</option>
+                                    <option value="تقني">تقني</option>
+                                </select>
+                                <div class="invalid-feedback">الرجاء اختيار نوع المشروع</div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="businessField" class="form-label fw-bold">
+                                    <i class="fas fa-industry me-1"></i>مجال المشروع
+                                </label>
+                                <select class="form-select" id="businessField" required>
+                                    <option value="">اختر المجال</option>
+                                    <option value="الأطعمة والمشروبات">الأطعمة والمشروبات</option>
+                                    <option value="المشغولات اليدوية">المشغولات اليدوية</option>
+                                    <option value="مستحضرات التجميل">مستحضرات التجميل</option>
+                                    <option value="الملابس والأزياء">الملابس والأزياء</option>
+                                    <option value="التكنولوجيا والبرمجيات">التكنولوجيا والبرمجيات</option>
+                                    <option value="التعليم والتدريب">التعليم والتدريب</option>
+                                    <option value="الصحة واللياقة">الصحة واللياقة</option>
+                                    <option value="التجزئة والتسويق">التجزئة والتسويق</option>
+                                    <option value="السياحة والترفيه">السياحة والترفيه</option>
+                                    <option value="الزراعة والثروة الحيوانية">الزراعة والثروة الحيوانية</option>
+                                    <option value="الطاقة والمياه">الطاقة والمياه</option>
+                                    <option value="النقل والخدمات اللوجستية">النقل والخدمات اللوجستية</option>
+                                </select>
+                                <div class="invalid-feedback">الرجاء اختيار مجال المشروع</div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="targetMarket" class="form-label fw-bold">
+                                    <i class="fas fa-users me-1"></i>السوق المستهدف
+                                </label>
+                                <input type="text" class="form-control" id="targetMarket" 
+                                       placeholder="مثال: العائلات، الشباب، الشركات...">
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="initialBudget" class="form-label fw-bold">
+                                    <i class="fas fa-money-bill-wave me-1"></i>الميزانية الأولية (ريال عماني)
+                                </label>
+                                <div class="input-group">
+                                    <input type="number" class="form-control" id="initialBudget" 
+                                           min="100" value="1000" step="100">
+                                    <span class="input-group-text">ر.ع</span>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12 mb-3">
+                                <label for="additionalNotes" class="form-label fw-bold">
+                                    <i class="fas fa-sticky-note me-1"></i>ملاحظات إضافية
+                                </label>
+                                <textarea class="form-control" id="additionalNotes" rows="3" 
+                                          placeholder="أي معلومات إضافية تريد إضافتها... (خبرات سابقة، موارد متاحة، أهداف خاصة)"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- خيارات الخطة -->
+                <div class="card section-card">
+                    <div class="card-body">
+                        <h3 class="card-title mb-4 text-primary">
+                            <i class="fas fa-bullseye me-2"></i>اختر ما تحتاجه في خطة عملك
+                        </h3>
+                        <p class="text-muted mb-4">يمكنك اختيار عنصر واحد أو أكثر للحصول على خطة متكاملة</p>
+                        
+                        <div class="row" id="optionsContainer">
+                            <!-- سيتم إضافة الخيارات ديناميكياً -->
+                        </div>
+                        
+                        <div class="alert alert-warning mt-3 d-none" id="optionsWarning">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            الرجاء اختيار عنصر واحد على الأقل من خطة العمل
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أزرار الإجراءات -->
+                <div class="text-center mt-5">
+                    <button class="btn btn-primary btn-lg px-5 me-3" id="generateBtn">
+                        <i class="fas fa-robot me-2"></i>إنشاء خطة العمل
+                    </button>
+                    <button class="btn btn-outline-secondary btn-lg" id="resetBtn">
+                        <i class="fas fa-redo me-2"></i>إعادة تعيين
+                    </button>
+                </div>
+            </div>
+
+            <!-- قسم النتائج -->
+            <div id="resultSection" class="d-none">
+                <!-- سيتم عرض النتائج هنا -->
+            </div>
+            
+            <!-- قسم التحميل -->
+            <div id="loadingSection" class="loading d-none">
+                <div class="text-center">
+                    <div class="spinner-grow text-primary" style="width: 4rem; height: 4rem;" role="status">
+                        <span class="visually-hidden">جاري التحميل...</span>
+                    </div>
+                    <h4 class="mt-4 text-primary">جاري إنشاء خطة عملك باستخدام الذكاء الاصطناعي...</h4>
+                    <p class="text-muted mb-3">نحلل المعلومات ونعد خطة مخصصة لمشروعك</p>
+                    <div class="progress" style="height: 8px; max-width: 300px; margin: 0 auto;">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                             style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // بيانات الخيارات المحسنة
+        const planOptions = [
+            {
+                value: 'logo',
+                title: 'تصميم الشعار والهوية',
+                description: 'أفكار للشعار، الألوان، والهوية البصرية',
+                icon: 'fas fa-palette',
+                color: 'text-danger'
+            },
+            {
+                value: 'vision',
+                title: 'الرؤية والرسالة والأهداف',
+                description: 'صياغة الرؤية المستقبلية والأهداف الاستراتيجية',
+                icon: 'fas fa-eye',
+                color: 'text-success'
+            },
+            {
+                value: 'strategy',
+                title: 'الخطة الاستراتيجية',
+                description: 'استراتيجية النمو، التوسع، والتطوير',
+                icon: 'fas fa-chart-line',
+                color: 'text-warning'
+            },
+            {
+                value: 'marketing',
+                title: 'الخطة التسويقية',
+                description: 'استراتيجيات التسويق، الترويج، والمبيعات',
+                icon: 'fas fa-bullhorn',
+                color: 'text-info'
+            },
+            {
+                value: 'financial',
+                title: 'الدراسة المالية',
+                description: 'الميزانية، التكاليف، الإيرادات، والربحية',
+                icon: 'fas fa-chart-pie',
+                color: 'text-primary'
+            },
+            {
+                value: 'competitors',
+                title: 'تحليل السوق والمنافسين',
+                description: 'دراسة السوق، المنافسين، والعملاء',
+                icon: 'fas fa-users',
+                color: 'text-purple'
+            },
+            {
+                value: 'swot',
+                title: 'تحليل SWOT المتكامل',
+                description: 'نقاط القوة، الضعف، الفرص، والتهديدات',
+                icon: 'fas fa-balance-scale',
+                color: 'text-secondary'
+            },
+            {
+                value: 'operations',
+                title: 'الخطة التشغيلية',
+                description: 'العمليات اليومية، الجدولة، والإدارة',
+                icon: 'fas fa-cogs',
+                color: 'text-dark'
+            },
+            {
+                value: 'risks',
+                title: 'إدارة المخاطر',
+                description: 'تحديد المخاطر وخطط الطوارئ',
+                icon: 'fas fa-exclamation-triangle',
+                color: 'text-danger'
+            }
+        ];
+
+        // الحالة الحالية
+        let selectedOptions = new Set();
+        let businessData = null;
+        let currentStep = 1;
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            initOptions();
+            setupEventListeners();
+            updateProgress();
+            
+            // تحميل البيانات المحفوظة إن وجدت
+            loadSavedData();
+        });
+
+        // تهيئة خيارات الخطة
+        function initOptions() {
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+            
+            planOptions.forEach(option => {
+                const col = document.createElement('div');
+                col.className = 'col-lg-4 col-md-6 mb-3';
+                
+                col.innerHTML = `
+                    <div class="option-card" data-value="${option.value}">
+                        <div class="d-flex align-items-start">
+                            <div class="me-3">
+                                <i class="${option.icon} fa-2x ${option.color}"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5 class="mb-1">${option.title}</h5>
+                                <p class="text-muted mb-0 small">${option.description}</p>
+                                <span class="badge bg-light text-dark mt-2">إضافة</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(col);
+            });
+        }
+
+        // إعداد مستمعي الأحداث
+        function setupEventListeners() {
+            // اختيار/إلغاء اختيار الخيارات
+            document.addEventListener('click', function(e) {
+                const optionCard = e.target.closest('.option-card');
+                if (optionCard) {
+                    const value = optionCard.getAttribute('data-value');
+                    toggleOption(value, optionCard);
+                }
+            });
+
+            // زر الإنشاء
+            document.getElementById('generateBtn').addEventListener('click', generatePlan);
+            
+            // زر إعادة التعيين
+            document.getElementById('resetBtn').addEventListener('click', resetForm);
+            
+            // التحقق من الصحة أثناء الكتابة
+            document.querySelectorAll('input, select, textarea').forEach(field => {
+                field.addEventListener('input', function() {
+                    if (this.value.trim()) {
+                        this.classList.remove('is-invalid');
+                    }
+                });
+            });
+            
+            // حفظ البيانات عند التغيير
+            document.querySelectorAll('#businessName, #location, #businessIdea, #businessType, #businessField, #targetMarket, #initialBudget, #additionalNotes').forEach(field => {
+                field.addEventListener('input', saveData);
+            });
+            
+            // إظهار/إخفاء شريط التقدم عند التمرير
+            window.addEventListener('scroll', toggleProgressBar);
+        }
+
+        // تبديل اختيار الخيار
+        function toggleOption(value, element) {
+            if (selectedOptions.has(value)) {
+                selectedOptions.delete(value);
+                element.classList.remove('selected');
+                element.querySelector('.badge').textContent = 'إضافة';
+                element.querySelector('.badge').className = 'badge bg-light text-dark mt-2';
+            } else {
+                selectedOptions.add(value);
+                element.classList.add('selected');
+                element.querySelector('.badge').textContent = 'محدد ✓';
+                element.querySelector('.badge').className = 'badge bg-primary text-white mt-2';
+            }
+            
+            // إخفاء/إظهار التحذير
+            const warning = document.getElementById('optionsWarning');
+            if (selectedOptions.size === 0) {
+                warning.classList.remove('d-none');
+            } else {
+                warning.classList.add('d-none');
+            }
+            
+            saveData();
+        }
+
+        // إنشاء خطة العمل
+        async function generatePlan() {
+            // التحقق من صحة النموذج
+            if (!validateForm()) return;
+            
+            // جمع البيانات
+            businessData = {
+                businessName: document.getElementById('businessName').value,
+                location: document.getElementById('location').value,
+                businessIdea: document.getElementById('businessIdea').value,
+                businessType: document.getElementById('businessType').value,
+                businessField: document.getElementById('businessField').value,
+                targetMarket: document.getElementById('targetMarket').value,
+                initialBudget: document.getElementById('initialBudget').value,
+                additionalNotes: document.getElementById('additionalNotes').value,
+                selectedOptions: Array.from(selectedOptions),
+                generatedDate: new Date().toLocaleDateString('ar-OM', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                })
+            };
+            
+            // تحديث شريط التقدم
+            currentStep = 3;
+            updateProgress();
+            
+            // عرض قسم التحميل
+            showLoading();
+            
+            // محاكاة طلب الذكاء الاصطناعي (يمكن استبداله بطلب حقيقي)
+            setTimeout(() => {
+                const result = generateMockAIResult(businessData);
+                showResults(result);
+                saveResultToLocalStorage(result);
+            }, 2500);
+        }
+
+        // التحقق من صحة النموذج
+        function validateForm() {
+            let isValid = true;
+            
+            // التحقق من الحقول المطلوبة
+            const requiredFields = ['businessName', 'location', 'businessIdea', 'businessType', 'businessField'];
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (!field.value.trim()) {
+                    field.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    field.classList.remove('is-invalid');
+                }
+            });
+            
+            // التحقق من اختيار خيار واحد على الأقل
+            if (selectedOptions.size === 0) {
+                document.getElementById('optionsWarning').classList.remove('d-none');
+                isValid = false;
+                // تمرير سلس للخيارات
+                document.getElementById('optionsContainer').scrollIntoView({ 
+                    behavior: 'smooth' 
+                });
+            }
+            
+            if (!isValid) {
+                // إظهار رسالة خطأ
+                showNotification('الرجاء ملء جميع الحقول المطلوبة واختيار عنصر واحد على الأقل', 'danger');
+            }
+            
+            return isValid;
+        }
+
+        // توليد نتائج تجريبية محسنة
+        function generateMockAIResult(data) {
+            const results = {
+                businessName: data.businessName,
+                location: data.location,
+                generatedDate: data.generatedDate,
+                executiveSummary: generateExecutiveSummary(data),
+                sections: {}
+            };
+            
+            // توليد كل قسم بناءً على الخيارات المختارة
+            if (data.selectedOptions.includes('logo')) {
+                results.sections.logo = generateLogoIdeas(data);
+            }
+            if (data.selectedOptions.includes('vision')) {
+                results.sections.vision = generateVisionMission(data);
+                results.sections.mission = generateMissionStatement(data);
+                results.sections.goals = generateGoals(data);
+            }
+            if (data.selectedOptions.includes('strategy')) {
+                results.sections.strategy = generateStrategy(data);
+            }
+            if (data.selectedOptions.includes('marketing')) {
+                results.sections.marketing = generateMarketing(data);
+            }
+            if (data.selectedOptions.includes('financial')) {
+                results.sections.financial = generateFinancial(data);
+            }
+            if (data.selectedOptions.includes('competitors')) {
+                results.sections.competitors = generateCompetitors(data);
+            }
+            if (data.selectedOptions.includes('swot')) {
+                results.sections.swot = generateSWOT(data);
+            }
+            if (data.selectedOptions.includes('operations')) {
+                results.sections.operations = generateOperations(data);
+            }
+            if (data.selectedOptions.includes('risks')) {
+                results.sections.risks = generateRisks(data);
+            }
+            
+            results.nextSteps = generateNextSteps(data);
+            
+            return results;
+        }
+
+        // وظائف توليد النتائج التجريبية المحسنة
+        function generateExecutiveSummary(data) {
+            return `مشروع ${data.businessName} هو ${data.businessType} في مجال ${data.businessField} يهدف إلى ${data.businessIdea.substring(0, 150)}... المشروع سيبدأ في ${data.location} بميزانية أولية تقدر بـ ${data.initialBudget} ريال عماني.`;
+        }
+        
+        function generateLogoIdeas(data) {
+            return `## أفكار تصميم الهوية البصرية
+
+### 1. الشعار الرئيسي
+- **الفكرة الأولى**: تصميم يجمع بين الرموز العمانية التقليدية واللمسة العصرية
+- **الفكرة الثانية**: شعار مبسط يعبر عن ${data.businessField}
+- **الفكرة الثالثة**: تصميم متحرك مناسب للوسائط الرقمية
+
+### 2. نظام الألوان
+- **اللون الأساسي**: الأخضر العماني (#008450) - يرمز للخصوبة والنمو
+- **اللون الثانوي**: الأزرق الداكن (#003f5c) - يرمز للثقة والاحترافية
+- **اللون المساعد**: الذهبي (#d4af37) - يرمز للجودة والتميز
+
+### 3. الخطوط المقترحة
+- **العربية**: خطوط عربية أنيقة مثل خط "مصطفى" أو "لطيف"
+- **اللاتينية**: خطوط بسيطة مثل Montserrat أو Open Sans
+
+### 4. التطبيقات
+- بطاقات العمل
+- الوسائط الرقمية (السوشيال ميديا)
+- المواد الترويجية
+- تغليف المنتجات`;
+        }
+        
+        function generateVisionMission(data) {
+            return `## الرؤية المستقبلية
+
+أن نكون الشركة الرائدة في مجال ${data.businessField} في ${data.location} بحلول عام 2028، وذلك من خلال تقديم ${data.businessType} متميزة تلبي احتياجات السوق المحلي وتنافس على المستوى الإقليمي.
+
+## القيم الأساسية
+
+1. **الجودة**: الالتزام بأعلى معايير الجودة في كل ما نقدمه
+2. **الابتكار**: تطوير حلول مبتكرة تلبي احتياجات العملاء
+3. **الاستدامة**: العمل بطريقة تحافظ على البيئة وتدعم المجتمع
+4. **النزاهة**: التعامل بشفافية وأخلاقيات عمل عالية
+5. **الشراكة**: بناء علاقات طويلة المدى مع العملاء والشركاء`;
+        }
+        
+        function generateMissionStatement(data) {
+            return `تتمثل رسالتنا في تقديم ${data.businessType} عالية الجودة في مجال ${data.businessField}، تساهم في تطوير السوق المحلي وتلبي احتياجات ${data.targetMarket || 'العملاء'} في ${data.location}، مع الحفاظ على القيم العمانية الأصيلة والاستدامة البيئية.`;
+        }
+        
+        function generateGoals(data) {
+            return `## الأهداف الاستراتيجية
+
+### الأهداف قصيرة المدى (السنة الأولى)
+1. إطلاق المشروع وتأسيس قاعدة عملاء أولية
+2. تحقيق إيرادات بقيمة ${parseInt(data.initialBudget) * 3} ريال عماني
+3. بناء سمعة جيدة في السوق المحلي
+
+### الأهداف متوسطة المدى (3 سنوات)
+1. التوسع ليشمل محافظات عمانية إضافية
+2. تطوير خط إنتاج جديد
+3. توظيف 5 موظفين إضافيين
+
+### الأهداف طويلة المدى (5 سنوات)
+1. الدخول إلى الأسواق الخليجية
+2. إنشاء فرع ثانٍ في محافظة أخرى
+3. الحصول على شهادات الجودة الدولية`;
+        }
+        
+        function generateStrategy(data) {
+            return `## الخطة الاستراتيجية
+
+### المرحلة الأولى: التأسيس (6 أشهر)
+1. التسجيل الرسمي للمشروع
+2. تجهيز المكان والتجهيزات
+3. تطوير المنتجات الأولية
+4. اختبار السوق
+
+### المرحلة الثانية: النمو (سنة)
+1. توسيع نطاق المنتجات
+2. تعزيز التسويق الرقمي
+3. بناء فريق العمل
+4. تطوير الشراكات
+
+### المرحلة الثالثة: التوسع (3 سنوات)
+1. الدخول إلى أسواق جديدة
+2. تطوير التقنيات المستخدمة
+3. بناء علامة تجارية قوية
+4. زيادة الحصة السوقية`;
+        }
+        
+        function generateMarketing(data) {
+            const budget = parseInt(data.initialBudget);
+            const marketingBudget = budget * 0.3; // 30% للماركتينغ
+            
+            return `## الخطة التسويقية
+
+### 1. التسويق الرقمي (${marketingBudget * 0.6} ر.ع)
+- **وسائل التواصل الاجتماعي**: إنستجرام، فيسبوك، تيك توك
+- **المحتوى التسويقي**: فيديوهات، صور، قصص نجاح
+- **التسويق بالمحتوى**: مدونة، مقالات، نصائح
+- **البريد الإلكتروني**: نشرات إخبارية، عروض حصرية
+
+### 2. التسويق التقليدي (${marketingBudget * 0.3} ر.ع)
+- **المشاركة في المعارض**: معارض محلية وإقليمية
+- **العلاقات العامة**: صحف، مجلات، إذاعة محلية
+- **الهدايا الترويجية**: بطاقات، عينات مجانية
+
+### 3. برامج الولاء (${marketingBudget * 0.1} ر.ع)
+- **بطاقات الولاء**: نقاط لكل عملية شراء
+- **عروض التأسيس**: خصم 20% لأول 100 عميل
+- **برنامج الإحالات**: مكافآت للعملاء الذين يجلبون عملاء جدد
+
+### 4. التسعير
+- **استراتيجية التسعير**: سعر متوسط مع تقديم قيمة مضافة
+- **الحزم والعروض**: حزم عائلية، عروض موسمية
+- **الخصومات**: خصومات للكميات، خصومات موسمية`;
+        }
+        
+        function generateFinancial(data) {
+            const initialBudget = parseInt(data.initialBudget);
+            
+            return `## الدراسة المالية
+
+### 1. التكاليف الأولية (${initialBudget} ر.ع)
+- **التجهيزات والمعدات**: ${initialBudget * 0.4} ر.ع
+- **التراخيص والرسوم**: ${initialBudget * 0.1} ر.ع
+- **التسويق التأسيسي**: ${initialBudget * 0.3} ر.ع
+- **رأس المال العامل**: ${initialBudget * 0.2} ر.ع
+
+### 2. التكاليف الشهرية
+- **الإيجار والمرافق**: 300 ر.ع
+- **الرواتب**: 500 ر.ع
+- **المواد الخام**: 400 ر.ع
+- **التسويق الدوري**: 200 ر.ع
+- **مصاريف إدارية**: 100 ر.ع
+- **الإجمالي**: 1,500 ر.ع
+
+### 3. الإيرادات المتوقعة (السنة الأولى)
+- **الإيرادات الشهرية المتوقعة**: 3,000 ر.ع
+- **الإيرادات السنوية المتوقعة**: 36,000 ر.ع
+- **هامش الربح المتوقع**: 40%
+- **صافي الربح السنوي**: 14,400 ر.ع
+
+### 4. نقطة التعادل
+- **التكاليف الشهرية**: 1,500 ر.ع
+- **متوسط هامش الربح للوحدة**: 40%
+- **مبيعات نقطة التعادل الشهرية**: 3,750 ر.ع
+- **فترة استرداد رأس المال**: 8 أشهر`;
+        }
+        
+        function generateCompetitors(data) {
+            return `## تحليل السوق والمنافسين
+
+### 1. حجم السوق
+- **السوق المحلي في ${data.location}**: سوق متنامٍ بفضل الدعم الحكومي
+- **معدل النمو السنوي**: 8-12% حسب الإحصائيات الرسمية
+- **الحصة السوقية المستهدفة**: 5% في السنة الأولى
+
+### 2. المنافسون الرئيسيون
+- **المنافس الأول**: شركات قائمة بخبرة طويلة ولكن أسعارها مرتفعة
+- **المنافس الثاني**: مشاريع جديدة تفتقر للخبرة ولكنها نشطة تسويقياً
+- **المنافس الثالث**: شركات إقليمية تقدم أسعاراً تنافسية
+
+### 3. الميزة التنافسية
+- **الجودة مقابل السعر**: تقديم جودة عالية بأسعار معقولة
+- **الخدمة الشخصية**: اهتمام فردي بكل عميل
+- **المرونة**: القدرة على التكيف مع احتياجات السوق
+- **الأصالة**: استخدام مواد وتصاميم عمانية أصلية
+
+### 4. الفرص السوقية
+- **النمو السكاني**: زيادة عدد السكان في ${data.location}
+- **الدعم الحكومي**: برامج دعم ريادة الأعمال
+- **الاتجاهات الحديثة**: توجه المستهلكين نحو المنتجات المحلية
+- **التكنولوجيا**: سهولة الوصول للعملاء عبر الإنترنت`;
+        }
+        
+        function generateSWOT(data) {
+            return `## تحليل SWOT
+
+### نقاط القوة (Strengths)
+1. **الخبرة والمعرفة**: ${data.additionalNotes ? 'خبرة في المجال' : 'رغبة قوية في النجاح'}
+2. **الموقع**: ${data.location} موقع استراتيجي
+3. **المنتجات**: ${data.businessType} متميزة
+4. **المرونة**: القدرة على التكيف مع متطلبات السوق
+
+### نقاط الضعف (Weaknesses)
+1. **رأس المال المحدود**: ${data.initialBudget} ر.ع قد تكون غير كافية للتوسع السريع
+2. **العلامة التجارية الجديدة**: تحتاج وقت لبناء السمعة
+3. **قلة الخبرة التسويقية**: تحتاج لاستشارات في البداية
+4. **الاعتماد على موردين محدودين**: في المراحل الأولى
+
+### الفرص (Opportunities)
+1. **النمو السريع للسوق**: زيادة الطلب على ${data.businessField}
+2. **الدعم الحكومي**: تمويل وبرامج تدريبية
+3. **التكنولوجيا**: وسائل تسويق جديدة بتكلفة منخفضة
+4. **الاتجاهات العالمية**: توجه نحو المنتجات المحلية والبيئية
+
+### التهديدات (Threats)
+1. **المنافسة الشديدة**: دخول منافسين جدد للسوق
+2. **التقلبات الاقتصادية**: تأثير الظروف الاقتصادية على الإنفاق
+3. **التغيرات التنظيمية**: تغييرات في القوانين والأنظمة
+4. **تغير أذواق المستهلكين**: حاجة دائمة للتجديد والتطوير`;
+        }
+        
+        function generateOperations(data) {
+            return `## الخطة التشغيلية
+
+### 1. العمليات اليومية
+- **ساعات العمل**: 8 صباحاً - 8 مساءً (يمكن التعديل حسب الموسم)
+- **فريق العمل**: مدير، مندوب مبيعات، مساعد إداري
+- **نظام العمل**: 6 أيام في الأسبوع، يوم عطلة
+
+### 2. إدارة الجودة
+- **مراقبة الجودة**: فحص المنتجات قبل وبعد البيع
+- **تقييم الموردين**: اختيار موردين معتمدين
+- **تدريب العاملين**: دورات منتظمة لرفع الكفاءة
+
+### 3. إدارة المخزون
+- **نظام المخزون**: نظام رقمي للمتابعة
+- **التخزين**: مكان مخصص بمواصفات مناسبة
+- **التزويد**: علاقات مع عدة موردين للتنويع
+
+### 4. خدمة العملاء
+- **قنوات التواصل**: هاتف، واتساب، إيميل، وسائل التواصل
+- **وقت الاستجابة**: أقصى 24 ساعة للرد على الاستفسارات
+- **سياسة الاسترجاع**: 7 أيام لاسترجاع المنتجات`;
+        }
+        
+        function generateRisks(data) {
+            return `## إدارة المخاطر
+
+### المخاطر الرئيسية وخطط الطوارئ
+
+#### 1. المخاطر المالية
+- **الخطر**: انخفاض المبيعات عن المتوقع
+- **الطوارئ**: خطة تسويق مكثفة، عروض ترويجية
+- **الوقاية**: تنويع مصادر الدخل، ميزانية طوارئ
+
+#### 2. المخاطر التشغيلية
+- **الخطر**: توقف الموردين عن التزويد
+- **الطوارئ**: البحث عن موردين بدلاء فوراً
+- **الوقاية**: التعامل مع عدة موردين
+
+#### 3. المخاطر التسويقية
+- **الخطر**: عدم وصول الرسالة التسويقية للجمهور
+- **الطوارئ**: تعديل الحملات، تجربة قنوات جديدة
+- **الوقاية**: دراسة السوق المستمرة، تحليل المنافسين
+
+#### 4. المخاطر القانونية
+- **الخطر**: تغييرات في القوانين التنظيمية
+- **الطوارئ**: الاستعانة بمستشار قانوني
+- **الوقاية**: متابعة التحديثات القانونية باستمرار
+
+### صندوق الطوارئ
+- **المبلغ المخصص**: ${parseInt(data.initialBudget) * 0.2} ر.ع (20% من رأس المال)
+- **الاستخدام**: للطوارئ فقط
+- **الإدارة**: في حساب منفصل`;
+        }
+        
+        function generateNextSteps(data) {
+            return `## الخطوات التالية
+
+### الأسبوع الأول
+1. التسجيل الرسمي للمشروع
+2. افتتاح حساب بنكي
+3. تجهيز المكان الأساسي
+
+### الشهر الأول
+1. تصميم الهوية البصرية
+2. بدء التسويق التمهيدي
+3. تجهيز المنتجات الأولية
+
+### الأشهر 2-3
+1. إطلاق الحملة التسويقية الرئيسية
+2. استقبال أولى الطلبات
+3. جمع التغذية الراجعة من العملاء
+
+### الأشهر 4-6
+1. تقييم الأداء وإجراء التعديلات
+2. التوسع في نطاق المنتجات
+3. بناء قاعدة عملاء دائمة`;
+        }
+
+        // عرض قسم التحميل
+        function showLoading() {
+            document.getElementById('formSection').classList.add('d-none');
+            document.getElementById('resultSection').classList.add('d-none');
+            document.getElementById('loadingSection').classList.remove('d-none');
+            document.getElementById('progressContainer').style.display = 'block';
+        }
+
+        // عرض النتائج
+        function showResults(result) {
+            document.getElementById('loadingSection').classList.add('d-none');
+            
+            const resultSection = document.getElementById('resultSection');
+            resultSection.classList.remove('d-none');
+            resultSection.innerHTML = '';
+            
+            // بناء واجهة النتائج
+            let html = `
+                <!-- الهيدر -->
+                <div class="ai-header mb-4" style="border-radius: 15px;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h2 class="mb-2"><i class="fas fa-chart-bar me-2"></i>خطة عمل: ${result.businessName}</h2>
+                            <p class="mb-0">${result.location} | تم الإنشاء: ${result.generatedDate}</p>
+                        </div>
+                        <div class="d-flex gap-2 no-print">
+                            <button class="btn btn-light" id="printReport">
+                                <i class="fas fa-print me-1"></i>طباعة
+                            </button>
+                            <button class="btn btn-success" id="savePlan">
+                                <i class="fas fa-save me-1"></i>حفظ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- الملخص التنفيذي -->
+                <div class="result-section">
+                    <h3 class="text-primary mb-3"><i class="fas fa-file-alt me-2"></i>الملخص التنفيذي</h3>
+                    <div class="p-4 bg-light rounded" style="white-space: pre-line;">${result.executiveSummary}</div>
+                </div>
+            `;
+            
+            // إضافة الأقسام المختارة
+            const sections = {
+                'logo': { title: '🎨 الهوية البصرية والتصميم', icon: 'fa-palette' },
+                'vision': { title: '👁️ الرؤية والرسالة والأهداف', icon: 'fa-eye' },
+                'mission': { title: '📜 بيان المهمة', icon: 'fa-bullseye' },
+                'goals': { title: '🎯 الأهداف الاستراتيجية', icon: 'fa-flag' },
+                'strategy': { title: '📈 الخطة الاستراتيجية', icon: 'fa-chart-line' },
+                'marketing': { title: '📢 الخطة التسويقية', icon: 'fa-bullhorn' },
+                'financial': { title: '💰 الدراسة المالية', icon: 'fa-chart-pie' },
+                'competitors': { title: '🔍 تحليل السوق والمنافسين', icon: 'fa-users' },
+                'swot': { title: '📊 تحليل SWOT', icon: 'fa-balance-scale' },
+                'operations': { title: '⚙️ الخطة التشغيلية', icon: 'fa-cogs' },
+                'risks': { title: '⚠️ إدارة المخاطر', icon: 'fa-exclamation-triangle' }
+            };
+            
+            Object.entries(sections).forEach(([key, section]) => {
+                if (result.sections[key]) {
+                    html += `
+                        <div class="result-section">
+                            <h3 class="text-primary mb-3"><i class="fas ${section.icon} me-2"></i>${section.title}</h3>
+                            <div class="p-4 bg-light rounded" style="white-space: pre-line;">${result.sections[key]}</div>
+                        </div>
+                    `;
+                }
+            });
+            
+            // الخطوات التالية
+            if (result.nextSteps) {
+                html += `
+                    <div class="result-section">
+                        <h3 class="text-primary mb-3"><i class="fas fa-list-check me-2"></i>الخطوات التالية والجدول الزمني</h3>
+                        <div class="p-4 bg-light rounded" style="white-space: pre-line;">${result.nextSteps}</div>
+                    </div>
+                `;
+            }
+            
+            // أزرار الإجراءات
+            html += `
+                <div class="text-center mt-5 no-print">
+                    <button class="btn btn-primary btn-lg px-5 me-3" id="newPlan">
+                        <i class="fas fa-plus me-2"></i>إنشاء خطة جديدة
+                    </button>
+                    <a href="entrepreneur-dashboard.html" class="btn btn-success btn-lg px-5 me-3">
+                        <i class="fas fa-tachometer-alt me-2"></i>لوحة التحكم
+                    </a>
+                    <a href="ai-platform.html" class="btn btn-info btn-lg px-5">
+                        <i class="fas fa-robot me-2"></i>منصة الذكاء الاصطناعي
+                    </a>
+                </div>
+                
+                <!-- زر الطباعة الثابت -->
+                <button class="btn btn-primary print-button no-print" id="printReportFixed">
+                    <i class="fas fa-print me-1"></i>طباعة التقرير
+                </button>
+            `;
+            
+            resultSection.innerHTML = html;
+            
+            // إضافة مستمعي الأحداث للعناصر الجديدة
+            document.querySelectorAll('#printReport, #printReportFixed').forEach(btn => {
+                btn.addEventListener('click', () => window.print());
+            });
+            document.getElementById('newPlan').addEventListener('click', showForm);
+            document.getElementById('savePlan').addEventListener('click', () => {
+                saveResultToLocalStorage(result);
+                showNotification('تم حفظ خطة العمل بنجاح', 'success');
+            });
+            
+            // تحديث شريط التقدم
+            currentStep = 3;
+            updateProgress();
+        }
+
+        // إعادة تعيين النموذج
+        function resetForm() {
+            // إعادة تعيين الحقول
+            document.querySelectorAll('input, select, textarea').forEach(field => {
+                field.value = '';
+                field.classList.remove('is-invalid');
+            });
+            
+            // إعادة تعيين الخيارات
+            selectedOptions.clear();
+            document.querySelectorAll('.option-card').forEach(card => {
+                card.classList.remove('selected');
+                card.querySelector('.badge').textContent = 'إضافة';
+                card.querySelector('.badge').className = 'badge bg-light text-dark mt-2';
+            });
+            
+            // إخفاء التحذيرات
+            document.getElementById('optionsWarning').classList.add('d-none');
+            
+            // إظهار النموذج
+            showForm();
+            
+            // مسح البيانات المحفوظة
+            localStorage.removeItem('businessPlanData');
+            localStorage.removeItem('businessPlanResult');
+            
+            // تحديث شريط التقدم
+            currentStep = 1;
+            updateProgress();
+            
+            showNotification('تم إعادة تعيين النموذج', 'info');
+        }
+
+        // إظهار النموذج
+        function showForm() {
+            document.getElementById('formSection').classList.remove('d-none');
+            document.getElementById('resultSection').classList.add('d-none');
+            document.getElementById('loadingSection').classList.add('d-none');
+            
+            // تحديث شريط التقدم
+            currentStep = 1;
+            updateProgress();
+        }
+
+        // حفظ البيانات
+        function saveData() {
+            const data = {
+                businessName: document.getElementById('businessName').value,
+                location: document.getElementById('location').value,
+                businessIdea: document.getElementById('businessIdea').value,
+                businessType: document.getElementById('businessType').value,
+                businessField: document.getElementById('businessField').value,
+                targetMarket: document.getElementById('targetMarket').value,
+                initialBudget: document.getElementById('initialBudget').value,
+                additionalNotes: document.getElementById('additionalNotes').value,
+                selectedOptions: Array.from(selectedOptions)
+            };
+            
+            localStorage.setItem('businessPlanData', JSON.stringify(data));
+            
+            // تحديث شريط التقدم
+            currentStep = 2;
+            updateProgress();
+        }
+
+        // تحميل البيانات المحفوظة
+        function loadSavedData() {
+            const savedData = localStorage.getItem('businessPlanData');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                
+                document.getElementById('businessName').value = data.businessName || '';
+                document.getElementById('location').value = data.location || '';
+                document.getElementById('businessIdea').value = data.businessIdea || '';
+                document.getElementById('businessType').value = data.businessType || '';
+                document.getElementById('businessField').value = data.businessField || '';
+                document.getElementById('targetMarket').value = data.targetMarket || '';
+                document.getElementById('initialBudget').value = data.initialBudget || '1000';
+                document.getElementById('additionalNotes').value = data.additionalNotes || '';
+                
+                if (data.selectedOptions && data.selectedOptions.length > 0) {
+                    data.selectedOptions.forEach(value => {
+                        selectedOptions.add(value);
+                        const card = document.querySelector(`.option-card[data-value="${value}"]`);
+                        if (card) {
+                            card.classList.add('selected');
+                            card.querySelector('.badge').textContent = 'محدد ✓';
+                            card.querySelector('.badge').className = 'badge bg-primary text-white mt-2';
+                        }
+                    });
+                    
+                    document.getElementById('optionsWarning').classList.add('d-none');
+                    currentStep = 2;
+                }
+                
+                updateProgress();
+            }
+        }
+
+        // حفظ النتائج
+        function saveResultToLocalStorage(result) {
+            localStorage.setItem('businessPlanResult', JSON.stringify(result));
+        }
+
+        // تحديث شريط التقدم
+        function updateProgress() {
+            const steps = ['step1', 'step2', 'step3'];
+            steps.forEach((step, index) => {
+                const stepElement = document.getElementById(step);
+                if (stepElement) {
+                    if (index + 1 <= currentStep) {
+                        stepElement.classList.add('active');
+                    } else {
+                        stepElement.classList.remove('active');
+                    }
+                }
+            });
+            
+            const progressText = document.getElementById('progressText');
+            if (progressText) {
+                const texts = {
+                    1: 'أدخل معلومات المشروع',
+                    2: 'اختر عناصر الخطة',
+                    3: 'عرض النتائج'
+                };
+                progressText.textContent = texts[currentStep] || '';
+            }
+        }
+
+        // إظهار/إخفاء شريط التقدم
+        function toggleProgressBar() {
+            const progressContainer = document.getElementById('progressContainer');
+            if (window.scrollY > 100) {
+                progressContainer.style.display = 'block';
+            } else {
+                progressContainer.style.display = 'none';
+            }
+        }
+
+        // إظهار الإشعارات
+        function showNotification(message, type) {
+            // إزالة أي إشعارات سابقة
+            const existingAlert = document.querySelector('.alert-notification');
+            if (existingAlert) {
+                existingAlert.remove();
+            }
+            
+            // إنشاء الإشعار الجديد
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} alert-notification position-fixed`;
+            alert.style.cssText = `
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 9999;
+                min-width: 300px;
+                max-width: 500px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                border-radius: 10px;
+                text-align: center;
+            `;
+            alert.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'danger' ? 'fa-exclamation-circle' : 'fa-info-circle'} me-2"></i>
+                ${message}
+                <button type="button" class="btn-close btn-close-white ms-2" onclick="this.parentElement.remove()"></button>
+            `;
+            
+            document.body.appendChild(alert);
+            
+            // إزالة الإشعار بعد 5 ثواني
+            setTimeout(() => {
+                if (alert.parentElement) {
+                    alert.remove();
+                }
+            }, 5000);
+        }
+
+        // جعل showNotification متاحاً عالمياً
+        window.showNotification = showNotification;
+    </script>
+</body>
+</html>

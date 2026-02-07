@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدورات التدريبية | منتجي</title>
+    <!-- Bootstrap RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary: #28a745;
+            --secondary: #20c997;
+            --training: #ff6b35;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+        }
+        
+        /* شريط التنقل */
+        .navbar {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* الهيرو */
+        .courses-hero {
+            background: linear-gradient(135deg, var(--training) 0%, #ff8c42 100%);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .courses-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.2;
+        }
+        
+        /* بطاقات الدورات */
+        .course-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            height: 100%;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .course-img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .course-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            z-index: 1;
+        }
+        
+        .badge-free {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .badge-paid {
+            background: var(--training);
+            color: white;
+        }
+        
+        .badge-popular {
+            background: #ffc107;
+            color: var(--dark);
+        }
+        
+        .course-level {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .level-beginner {
+            background: rgba(40, 167, 69, 0.1);
+            color: var(--primary);
+        }
+        
+        .level-intermediate {
+            background: rgba(255, 193, 7, 0.1);
+            color: #ffc107;
+        }
+        
+        .level-advanced {
+            background: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+        }
+        
+        .course-rating {
+            color: #ffc107;
+            font-size: 0.9rem;
+        }
+        
+        /* الفلاتر */
+        .filter-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+        }
+        
+        .filter-btn {
+            padding: 10px 25px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            background: white;
+            color: #666;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--training);
+            color: white;
+            border-color: var(--training);
+        }
+        
+        /* قسم الميزات */
+        .features-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 40px 30px;
+            border-radius: 20px;
+            background: #f8f9fa;
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--training) 0%, #ff8c42 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            margin: 0 auto 25px;
+        }
+        
+        /* قسم المدربين */
+        .instructors-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        
+        .instructor-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+        
+        .instructor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .instructor-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 5px solid #f8f9fa;
+        }
+        
+        .instructor-social {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .instructor-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            transition: all 0.3s;
+        }
+        
+        .instructor-social a:hover {
+            background: var(--training);
+            color: white;
+        }
+        
+        /* قسم الشهادات */
+        .certificates-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .certificate-card {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            border: 2px dashed #e0e0e0;
+            transition: all 0.3s;
+        }
+        
+        .certificate-card:hover {
+            border-color: var(--training);
+            background: white;
+        }
+        
+        .certificate-icon {
+            font-size: 3rem;
+            color: var(--training);
+            margin-bottom: 20px;
+        }
+        
+        /* صفحة الدورة التفصيلية */
+        .course-details-section {
+            display: none;
+            padding: 50px 0;
+        }
+        
+        .course-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .curriculum-item {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .curriculum-item:last-child {
+            border-bottom: none;
+        }
+        
+        .enrollment-form {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 30px;
+            position: sticky;
+            top: 100px;
+        }
+        
+        @media (max-width: 768px) {
+            .courses-hero {
+                padding: 80px 0;
+            }
+            
+            .filter-section {
+                padding: 20px;
+            }
+            
+            .filter-btn {
+                margin-bottom: 10px;
+                width: 100%;
+            }
+            
+            .enrollment-form {
+                margin-top: 30px;
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-store-alt me-2"></i>منتجي
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCourses">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCourses">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">عن منتجي</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="success-stories.html">قصص النجاح</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="training-courses.html">الدورات التدريبية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">اتصل بنا</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="login.html" class="btn btn-outline-primary me-2">تسجيل الدخول</a>
+                    <a href="register-entrepreneur.html" class="btn btn-primary">سجل كرائد أعمال</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- الهيرو -->
+    <section class="courses-hero">
+        <div class="container position-relative">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-3 fw-bold mb-4 animate__animated animate__fadeInDown">
+                        <i class="fas fa-graduation-cap me-3"></i>التدريب والتمكين
+                    </h1>
+                    <p class="lead mb-4 animate__animated animate__fadeInUp">
+                        برامج تدريبية متخصصة لرواد الأعمال. من الأساسيات إلى الاحتراف، 
+                        نوفر لك المعرفة والمهارات اللازمة لنجاح مشروعك.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 animate__animated animate__fadeIn">
+                        <a href="#courses" class="btn btn-light btn-lg px-4">
+                            <i class="fas fa-book me-2"></i>استعرض الدورات
+                        </a>
+                        <a href="#features" class="btn btn-outline-light btn-lg px-4">
+                            <i class="fas fa-star me-2"></i>مميزات التدريب
+                        </a>
+                        <a href="#instructors" class="btn btn-outline-light btn-lg px-4">
+                            <i class="fas fa-users me-2"></i>المدربون
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center animate__animated animate__fadeIn">
+                    <div class="bg-white rounded-circle p-5 d-inline-block shadow-lg">
+                        <i class="fas fa-chalkboard-teacher fa-6x text-warning"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفلاتر -->
+    <section class="py-5">
+        <div class="container">
+            <div class="filter-section">
+                <div class="text-center mb-4">
+                    <h3 class="mb-3">اختر ما يناسبك</h3>
+                    <p class="text-muted">تصفح الدورات حسب التخصص والمستوى</p>
+                </div>
+                
+                <div class="row">
+                    <div class="col-12">
+                        <div class="text-center mb-4">
+                            <h5 class="mb-3">التخصصات</h5>
+                            <div class="d-flex flex-wrap gap-2 justify-content-center mb-4">
+                                <button class="filter-btn active" data-filter="all">الكل</button>
+                                <button class="filter-btn" data-filter="entrepreneurship">ريادة الأعمال</button>
+                                <button class="filter-btn" data-filter="marketing">التسويق الرقمي</button>
+                                <button class="filter-btn" data-filter="finance">الماليات</button>
+                                <button class="filter-btn" data-filter="management">الإدارة</button>
+                                <button class="filter-btn" data-filter="ecommerce">التجارة الإلكترونية</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <h5 class="mb-3">المستوى</h5>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button class="filter-btn" data-level="all">الكل</button>
+                            <button class="filter-btn" data-level="beginner">مبتدئ</button>
+                            <button class="filter-btn" data-level="intermediate">متوسط</button>
+                            <button class="filter-btn" data-level="advanced">متقدم</button>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <h5 class="mb-3">نوع الدورة</h5>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button class="filter-btn" data-type="all">الكل</button>
+                            <button class="filter-btn" data-type="free">مجاني</button>
+                            <button class="filter-btn" data-type="paid">مدفوع</button>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12">
+                        <div class="input-group mt-3">
+                            <input type="text" class="form-control" placeholder="ابحث عن دورة تدريبية..." id="courseSearch">
+                            <button class="btn btn-warning">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الدورات -->
+    <section id="courses" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="mb-3">أحدث الدورات</h2>
+                <p class="lead text-muted">اختر من بين أكثر من 50 دورة تدريبية متخصصة</p>
+            </div>
+            
+            <div class="row" id="coursesContainer">
+                <!-- دورة 1 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-category="entrepreneurship" data-level="beginner" data-type="free">
+                    <div class="course-card">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                                 class="course-img" alt="مقدمة في ريادة الأعمال">
+                            <span class="course-badge badge-free">مجاني</span>
+                        </div>
+                        <div class="p-4">
+                            <span class="course-level level-beginner">مبتدئ</span>
+                            <h4 class="mb-3">مقدمة في ريادة الأعمال</h4>
+                            <p class="text-muted mb-3">
+                                دورة تأسيسية تغطي أساسيات ريادة الأعمال، كيفية تحديد الفرص، 
+                                وتحويل الأفكار إلى مشاريع قابلة للتنفيذ.
+                            </p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="course-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span class="text-muted ms-1">(4.8)</span>
+                                </div>
+                                <div class="text-muted">
+                                    <i class="fas fa-users me-1"></i> 2,450
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-clock me-1"></i>
+                                    <span>8 ساعات</span>
+                                </div>
+                                <div>
+                                    <i class="fas fa-video me-1"></i>
+                                    <span>12 محاضرة</span>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-warning w-100 mt-3 view-course-btn" data-course="1">
+                                <i class="fas fa-eye me-2"></i>عرض التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- دورة 2 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-category="marketing" data-level="intermediate" data-type="paid">
+                    <div class="course-card">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                                 class="course-img" alt="التسويق الرقمي للمشاريع">
+                            <span class="course-badge badge-popular">الأكثر طلباً</span>
+                        </div>
+                        <div class="p-4">
+                            <span class="course-level level-intermediate">متوسط</span>
+                            <h4 class="mb-3">التسويق الرقمي للمشاريع الناشئة</h4>
+                            <p class="text-muted mb-3">
+                                تعلم استراتيجيات التسويق الرقمي الفعالة للمشاريع الناشئة 
+                                بميزانية محدودة وكيفية الوصول للجمهور المستهدف.
+                            </p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="course-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span class="text-muted ms-1">(5.0)</span>
+                                </div>
+                                <div class="text-muted">
+                                    <i class="fas fa-users me-1"></i> 1,850
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-clock me-1"></i>
+                                    <span>16 ساعة</span>
+                                </div>
+                                <div>
+                                    <i class="fas fa-video me-1"></i>
+                                    <span>24 محاضرة</span>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div class="h4 text-warning mb-0">75 ر.ع</div>
+                                <button class="btn btn-warning view-course-btn" data-course="2">
+                                    <i class="fas fa-shopping-cart me-2"></i>اشترك الآن
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- دورة 3 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-category="finance" data-level="beginner" data-type="free">
+                    <div class="course-card">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                                 class="course-img" alt="إدارة الماليات">
+                            <span class="course-badge badge-free">مجاني</span>
+                        </div>
+                        <div class="p-4">
+                            <span class="course-level level-beginner">مبتدئ</span>
+                            <h4 class="mb-3">إدارة الماليات للمشاريع الصغيرة</h4>
+                            <p class="text-muted mb-3">
+                                أساسيات إدارة الماليات، كيفية إعداد الميزانية، 
+                                حساب التكاليف، وتحليل الربحية للمشاريع الصغيرة.
+                            </p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="course-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <span class="text-muted ms-1">(4.2)</span>
+                                </div>
+                                <div class="text-muted">
+                                    <i class="fas fa-users me-1"></i> 3,120
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-clock me-1"></i>
+                                    <span>10 ساعات</span>
+                                </div>
+                                <div>
+                                    <i class="fas fa-video me-1"></i>
+                                    <span>18 محاضرة</span>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-warning w-100 mt-3 view-course-btn" data-course="3">
+                                <i class="fas fa-eye me-2"></i>عرض التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- دورة 4 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-category="ecommerce" data-level="intermediate" data-type="paid">
+                    <div class="course-card">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                                 class="course-img" alt="التجارة الإلكترونية">
+                            <span class="course-badge badge-paid">مدفوع</span>
+                        </div>
+                        <div class="p-4">
+                            <span class="course-level level-intermediate">متوسط</span>
+                            <h4 class="mb-3">بناء متجر إلكتروني ناجح</h4>
+                            <p class="text-muted mb-3">
+                                خطوة بخطوة لإنشاء وإدارة متجر إلكتروني، من اختيار المنتجات 
+                                إلى التسويق وإدارة الشحن والخدمات اللوجستية.
+                            </p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="course-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span class="text-muted ms-1">(4.6)</span>
+                                </div>
+                                <div class="text-muted">
+                                    <i class="fas fa-users me-1"></i> 2,300
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-clock me-1"></i>
+                                    <span>20 ساعة</span>
+                                </div>
+                                <div>
+                                    <i class="fas fa-video me-1"></i>
+                                    <span>30 محاضرة</span>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div class="h4 text-warning mb-0">120 ر.ع</div>
+                                <button class="btn btn-warning view-course-btn" data-course="4">
+                                    <i class="fas fa-shopping-cart me-2"></i>اشترك الآن
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- دورة 5 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-category="management" data-level="advanced" data-type="paid">
+                    <div class="course-card">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                                 class="course-img" alt="قيادة الفرق">
+                            <span class="course-badge badge-paid">مدفوع</span>
+                        </div>
+                        <div class="p-4">
+                            <span class="course-level level-advanced">متقدم</span>
+                            <h4 class="mb-3">قيادة وإدارة الفرق الريادية</h4>
+                            <p class="text-muted mb-3">
+                                مهارات القيادة الفعالة، كيفية بناء وإدارة فريق ناجح، 
+                                وتحفيز الموظفين لتحقيق الأهداف الاستراتيجية.
+                            </p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="course-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span class="text-muted ms-1">(5.0)</span>
+                                </div>
+                                <div class="text-muted">
+                                    <i class="fas fa-users me-1"></i> 980
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-clock me-1"></i>
+                                    <span>15 ساعة</span>
+                                </div>
+                                <div>
+                                    <i class="fas fa-video me-1"></i>
+                                    <span>22 محاضرة</span>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div class="h4 text-warning mb-0">150 ر.ع</div>
+                                <button class="btn btn-warning view-course-btn" data-course="5">
+                                    <i class="fas fa-shopping-cart me-2"></i>اشترك الآن
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- دورة 6 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-category="marketing" data-level="beginner" data-type="free">
+                    <div class="course-card">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                                 class="course-img" alt="وسائل التواصل الاجتماعي">
+                            <span class="course-badge badge-free">مجاني</span>
+                        </div>
+                        <div class="p-4">
+                            <span class="course-level level-beginner">مبتدئ</span>
+                            <h4 class="mb-3">التسويق عبر وسائل التواصل الاجتماعي</h4>
+                            <p class="text-muted mb-3">
+                                كيفية استخدام وسائل التواصل الاجتماعي بشكل فعال للتسويق، 
+                                بناء علامة تجارية قوية، وجذب العملاء عبر المنصات الرقمية.
+                            </p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="course-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <span class="text-muted ms-1">(4.0)</span>
+                                </div>
+                                <div class="text-muted">
+                                    <i class="fas fa-users me-1"></i> 4,200
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-clock me-1"></i>
+                                    <span>12 ساعة</span>
+                                </div>
+                                <div>
+                                    <i class="fas fa-video me-1"></i>
+                                    <span>20 محاضرة</span>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-warning w-100 mt-3 view-course-btn" data-course="6">
+                                <i class="fas fa-eye me-2"></i>عرض التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ترقيم الصفحات -->
+            <nav aria-label="ترقيم الصفحات" class="mt-5">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1">
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </section>
+
+    <!-- الميزات -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="mb-3">لماذا تختار دورات منتجي؟</h2>
+                <p class="lead text-muted">نوفر تجربة تعلم فريدة ومتكاملة</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h5 class="mb-3">مدربون خبراء</h5>
+                        <p class="text-muted mb-0">
+                            دورات يقدمها خبراء وممارسون في مجال ريادة الأعمال
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h5 class="mb-3">تعلم عملي</h5>
+                        <p class="text-muted mb-0">
+                            تمارين عملية وحالات دراسية من واقع الأعمال
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h5 class="mb-3">شهادات معتمدة</h5>
+                        <p class="text-muted mb-0">
+                            شهادات إتمام معتمدة من منصة منتجي
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h5 class="mb-3">دعم مباشر</h5>
+                        <p class="text-muted mb-0">
+                            دعم فني وإجابة على الاستفسارات خلال الدورة
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- الشهادات -->
+    <section class="certificates-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="mb-3">شهاداتنا المعتمدة</h2>
+                <p class="lead text-muted">شهادات إتمام معترف بها في سوق العمل</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="certificate-card">
+                        <div class="certificate-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h5 class="mb-3">شهادة إتمام الدورة</h5>
+                        <p class="text-muted mb-3">
+                            شهادة رقمية معتمدة تثبت إتمامك للدورة التدريبية 
+                            بنجاح بعد اجتياز الاختبارات والتطبيقات العملية.
+                        </p>
+                        <a href="#" class="btn btn-outline-warning">عرض نموذج الشهادة</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="certificate-card">
+                        <div class="certificate-icon">
+                            <i class="fas fa-badge-check"></i>
+                        </div>
+                        <h5 class="mb-3">شهادة التميز</h5>
+                        <p class="text-muted mb-3">
+                            شهادة خاصة للمتميزين الذين يحققون نتائج استثنائية 
+                            في الاختبارات والتطبيقات العملية.
+                        </p>
+                        <a href="#" class="btn btn-outline-warning">عرض شروط التميز</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="certificate-card">
+                        <div class="certificate-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h5 class="mb-3">شهادة المهارات المتخصصة</h5>
+                        <p class="text-muted mb-3">
+                            شهادة متقدمة للمشاركين الذين يكملون سلسلة دورات 
+                            في تخصص معين ويجتازون المشروع النهائي.
+                        </p>
+                        <a href="#" class="btn btn-outline-warning">عرض التخصصات</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- دعوة للعمل -->
+    <section class="py-5 text-center bg-white">
+        <div class="container">
+            <h2 class="mb-4">ابدأ رحلتك التدريبية اليوم</h2>
+            <p class="lead mb-4" style="max-width: 600px; margin: 0 auto;">
+                انضم إلى آلاف رواد الأعمال الذين طوروا مهاراتهم وحققوا نجاحات أكبر 
+                من خلال برامجنا التدريبية المتخصصة.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="#courses" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="fas fa-book me-2"></i>استعرض جميع الدورات
+                </a>
+                <a href="register-entrepreneur.html" class="btn btn-primary btn-lg px-5 py-3">
+                    <i class="fas fa-user-plus me-2"></i>سجل كرائد أعمال
+                </a>
+                <a href="contact.html" class="btn btn-outline-primary btn-lg px-5 py-3">
+                    <i class="fas fa-question-circle me-2"></i>استفسر عن الدورة المناسبة لك
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-4">
+                        <i class="fas fa-store-alt me-2"></i>منتجي
+                    </h4>
+                    <p class="text-white-50">منصة عمانية متكاملة لدعم ريادة الأعمال والمشاريع الصغيرة والمتوسطة.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-linkedin-in fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-youtube fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-4">التدريب</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#courses" class="text-white-50 text-decoration-none">جميع الدورات</a></li>
+                        <li class="mb-2"><a href="#features" class="text-white-50 text-decoration-none">مميزات التدريب</a></li>
+                        <li class="mb-2"><a href="#instructors" class="text-white-50 text-decoration-none">المدربون</a></li>
+                        <li><a href="#certificates" class="text-white-50 text-decoration-none">الشهادات</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-4">الخدمات</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="entrepreneur-dashboard.html" class="text-white-50 text-decoration-none">لوحة رائد الأعمال</a></li>
+                        <li class="mb-2"><a href="ai-platform.html" class="text-white-50 text-decoration-none">الذكاء الاصطناعي</a></li>
+                        <li class="mb-2"><a href="marketplace.html" class="text-white-50 text-decoration-none">السوق الموحد</a></li>
+                        <li><a href="success-stories.html" class="text-white-50 text-decoration-none">قصص النجاح</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5 class="mb-4">اشترك في نشرتنا التدريبية</h5>
+                    <p class="text-white-50 mb-3">كن أول من يعرف عن الدورات الجديدة والعروض الخاصة</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="بريدك الإلكتروني">
+                        <button class="btn btn-warning" type="button">اشترك</button>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-white-50 small">
+                            <i class="fas fa-headset me-2"></i>دعم التدريب: training@montaji.com<br>
+                            <i class="fas fa-phone me-2"></i>+968 1234 5678
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light opacity-25">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0 text-white-50">&copy; 2023 منتجي. جميع الحقوق محفوظة.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="privacy-policy.html" class="text-white-50 text-decoration-none me-3">سياسة الخصوصية</a>
+                    <a href="terms.html" class="text-white-50 text-decoration-none">شروط الاستخدام</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // فلترة الدورات
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const coursesContainer = document.getElementById('coursesContainer');
+            const courses = Array.from(coursesContainer.children);
+            let currentFilter = 'all';
+            let currentLevel = 'all';
+            let currentType = 'all';
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // إزالة النشاط من جميع الأزرار
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    
+                    // إضافة النشاط للزر المحدد
+                    this.classList.add('active');
+                    
+                    // تحديد نوع الفلتر
+                    if (this.hasAttribute('data-filter')) {
+                        currentFilter = this.getAttribute('data-filter');
+                    } else if (this.hasAttribute('data-level')) {
+                        currentLevel = this.getAttribute('data-level');
+                    } else if (this.hasAttribute('data-type')) {
+                        currentType = this.getAttribute('data-type');
+                    }
+                    
+                    // تطبيق الفلتر
+                    filterCourses();
+                });
+            });
+
+            function filterCourses() {
+                courses.forEach(course => {
+                    const category = course.getAttribute('data-category');
+                    const level = course.getAttribute('data-level');
+                    const type = course.getAttribute('data-type');
+                    
+                    let showCourse = true;
+                    
+                    if (currentFilter !== 'all' && category !== currentFilter) {
+                        showCourse = false;
+                    }
+                    
+                    if (currentLevel !== 'all' && level !== currentLevel) {
+                        showCourse = false;
+                    }
+                    
+                    if (currentType !== 'all' && type !== currentType) {
+                        showCourse = false;
+                    }
+                    
+                    if (showCourse) {
+                        course.style.display = 'block';
+                        course.classList.add('animate__animated', 'animate__fadeIn');
+                    } else {
+                        course.style.display = 'none';
+                    }
+                });
+            }
+
+            // بحث الدورات
+            const searchInput = document.getElementById('courseSearch');
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                courses.forEach(course => {
+                    const title = course.querySelector('h4').textContent.toLowerCase();
+                    const description = course.querySelector('p').textContent.toLowerCase();
+                    
+                    if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                        course.style.display = 'block';
+                    } else {
+                        course.style.display = 'none';
+                    }
+                });
+            });
+
+            // عرض تفاصيل الدورة
+            const viewCourseBtns = document.querySelectorAll('.view-course-btn');
+            
+            viewCourseBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const courseId = this.getAttribute('data-course');
+                    showCourseDetails(courseId);
+                });
+            });
+
+            function showCourseDetails(courseId) {
+                // إخفاء قائمة الدورات
+                document.getElementById('courses').style.display = 'none';
+                
+                // إظهار تفاصيل الدورة
+                document.getElementById('courseDetailsSection').style.display = 'block';
+                
+                // تحميل بيانات الدورة (محاكاة)
+                const courseData = getCourseData(courseId);
+                displayCourseDetails(courseData);
+                
+                // التمرير لأعلى
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function getCourseData(id) {
+                const coursesData = {
+                    1: {
+                        title: "مقدمة في ريادة الأعمال",
+                        description: "دورة تأسيسية تغطي أساسيات ريادة الأعمال، كيفية تحديد الفرص، وتحويل الأفكار إلى مشاريع قابلة للتنفيذ.",
+                        instructor: "د. سالم البلوشي",
+                        duration: "8 ساعات",
+                        lectures: "12 محاضرة",
+                        level: "مبتدئ",
+                        price: "مجاني",
+                        rating: 4.8,
+                        students: 2450,
+                        curriculum: [
+                            { title: "مقدمة إلى ريادة الأعمال", duration: "45 دقيقة", type: "video" },
+                            { title: "كيفية تحديد الفرص السوقية", duration: "60 دقيقة", type: "video" },
+                            { title: "تحويل الفكرة إلى نموذج عمل", duration: "75 دقيقة", type: "video" },
+                            { title: "ورشة عمل: تطوير فكرة مشروعك", duration: "90 دقيقة", type: "workshop" },
+                            { title: "اختبار الفصل الأول", duration: "30 دقيقة", type: "quiz" }
+                        ]
+                    },
+                    // يمكن إضافة بيانات دورات أخرى هنا
+                };
+                
+                return coursesData[id] || coursesData[1];
+            }
+
+            function displayCourseDetails(course) {
+                const detailsSection = document.getElementById('courseDetailsSection');
+                
+                detailsSection.innerHTML = `
+                    <div class="container">
+                        <button class="btn btn-outline-secondary mb-4" onclick="backToCourses()">
+                            <i class="fas fa-arrow-right me-2"></i>العودة للدورات
+                        </button>
+                        
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <div class="course-content">
+                                    <div class="row mb-4">
+                                        <div class="col-md-8">
+                                            <h2>${course.title}</h2>
+                                            <p class="lead">${course.description}</p>
+                                        </div>
+                                        <div class="col-md-4 text-md-end">
+                                            <div class="h1 text-warning mb-0">${course.price}</div>
+                                            ${course.price === 'مجاني' ? 
+                                                '<span class="badge bg-success">مجاني</span>' : 
+                                                '<span class="badge bg-warning text-dark">مدفوع</span>'}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row mb-4">
+                                        <div class="col-md-3">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <i class="fas fa-user-tie me-2 text-primary"></i>
+                                                <span>${course.instructor}</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <i class="fas fa-clock me-2 text-primary"></i>
+                                                <span>${course.duration}</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <i class="fas fa-video me-2 text-primary"></i>
+                                                <span>${course.lectures}</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <i class="fas fa-signal me-2 text-primary"></i>
+                                                <span>${course.level}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <h4 class="mb-3">المحتوى التعليمي</h4>
+                                        <div class="curriculum">
+                                            ${course.curriculum.map((item, index) => `
+                                                <div class="curriculum-item">
+                                                    <div>
+                                                        <span class="me-3">${index + 1}</span>
+                                                        <span>${item.title}</span>
+                                                        <span class="badge bg-light text-dark ms-2">${item.type === 'video' ? 'فيديو' : item.type === 'quiz' ? 'اختبار' : 'ورشة عمل'}</span>
+                                                    </div>
+                                                    <span class="text-muted">${item.duration}</span>
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <h4 class="mb-3">متطلبات الدورة</h4>
+                                        <ul>
+                                            <li>مستوى مبتدئ - لا تحتاج إلى خبرة سابقة</li>
+                                            <li>جهاز كمبيوتر مع اتصال إنترنت</li>
+                                            <li>رغبة في التعلم والتطوير</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-4">
+                                <div class="enrollment-form">
+                                    <h4 class="mb-4">سجل في الدورة الآن</h4>
+                                    
+                                    ${course.price === 'مجاني' ? 
+                                        `<button class="btn btn-warning w-100 mb-3">
+                                            <i class="fas fa-user-plus me-2"></i>سجل مجاناً
+                                        </button>` :
+                                        `<div class="mb-4">
+                                            <div class="h2 text-center text-warning mb-3">${course.price}</div>
+                                            <button class="btn btn-warning w-100 mb-2">
+                                                <i class="fas fa-shopping-cart me-2"></i>اشترك الآن
+                                            </button>
+                                            <button class="btn btn-outline-warning w-100">
+                                                <i class="fas fa-credit-card me-2"></i>اقساط شهرية
+                                            </button>
+                                        </div>`
+                                    }
+                                    
+                                    <div class="alert alert-info">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        <small>بعد التسجيل، ستتمكن من:</small>
+                                        <ul class="mb-0 mt-2 small">
+                                            <li>الوصول الدائم للمحتوى</li>
+                                            <li>الحصول على شهادة إتمام</li>
+                                            <li>التواصل مع المدرب</li>
+                                            <li>الانضمام لمجتمع المتدربين</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="mt-4">
+                                        <h6 class="mb-3">تقييمات المتدربين</h6>
+                                        <div class="d-flex align-items-center mb-2">
+                                            <div class="course-rating me-3">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star-half-alt"></i>
+                                            </div>
+                                            <span>${course.rating} (${course.students} متدرب)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // جعل دالة العودة متاحة عالمياً
+            window.backToCourses = function() {
+                document.getElementById('courses').style.display = 'block';
+                document.getElementById('courseDetailsSection').style.display = 'none';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            // إنشاء قسم تفاصيل الدورة
+            const detailsSection = document.createElement('div');
+            detailsSection.id = 'courseDetailsSection';
+            detailsSection.className = 'course-details-section';
+            document.querySelector('main').appendChild(detailsSection);
+
+            // تأثيرات التمرير
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                    }
+                });
+            }, observerOptions);
+            
+            // مراقبة العناصر
+            document.querySelectorAll('.course-card, .feature-card, .instructor-card, .certificate-card').forEach(element => {
+                observer.observe(element);
+            });
+
+            // تأثير التمرير السلس
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اتصل بنا | منتجي</title>
+    <!-- Bootstrap RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary: #28a745;
+            --secondary: #20c997;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+        }
+        
+        /* شريط التنقل */
+        .navbar {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* الهيرو */
+        .contact-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #20c997 100%);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.2;
+        }
+        
+        /* بطاقات المعلومات */
+        .contact-info-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            height: 100%;
+            border-top: 5px solid var(--primary);
+        }
+        
+        .contact-info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, #20c997 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin: 0 auto 30px;
+        }
+        
+        /* نموذج الاتصال */
+        .contact-form-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .contact-form {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .form-group-custom {
+            margin-bottom: 25px;
+        }
+        
+        .form-control-custom {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 15px 20px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-control-custom:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(40, 167, 69, 0.25);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(40, 167, 69, 0.3);
+        }
+        
+        /* قسم الأسئلة الشائعة */
+        .faq-section {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+        
+        .accordion-custom .accordion-item {
+            border: none;
+            margin-bottom: 15px;
+            border-radius: 12px !important;
+            overflow: hidden;
+        }
+        
+        .accordion-custom .accordion-button {
+            background: white;
+            border: none;
+            border-radius: 12px !important;
+            padding: 20px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .accordion-custom .accordion-button:not(.collapsed) {
+            background: linear-gradient(135deg, var(--primary) 0%, #20c997 100%);
+            color: white;
+            box-shadow: none;
+        }
+        
+        .accordion-custom .accordion-button::after {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23212529'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+            transform: rotate(-90deg);
+        }
+        
+        .accordion-custom .accordion-button:not(.collapsed)::after {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+            transform: rotate(0deg);
+        }
+        
+        /* خريطة */
+        .map-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            height: 400px;
+        }
+        
+        /* أوقات العمل */
+        .working-hours {
+            background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 40px;
+        }
+        
+        .hours-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .hours-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .hours-list .day {
+            font-weight: 600;
+        }
+        
+        .hours-list .time {
+            float: left;
+        }
+        
+        /* الفوتر */
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-hero {
+                padding: 80px 0;
+            }
+            
+            .contact-form {
+                padding: 30px 20px;
+            }
+            
+            .working-hours {
+                margin-top: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-store-alt me-2"></i>منتجي
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContact">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContact">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">عن منتجي</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="success-stories.html">قصص النجاح</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="training-courses.html">الدورات التدريبية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="contact.html">اتصل بنا</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="login.html" class="btn btn-outline-primary me-2">تسجيل الدخول</a>
+                    <a href="register-entrepreneur.html" class="btn btn-primary">سجل كرائد أعمال</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- الهيرو -->
+    <section class="contact-hero">
+        <div class="container position-relative">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-3 fw-bold mb-4 animate__animated animate__fadeInDown">
+                        <i class="fas fa-headset me-3"></i>نحن هنا لمساعدتك
+                    </h1>
+                    <p class="lead mb-4 animate__animated animate__fadeInUp">
+                        فريق دعم "منتجي" متاح دائماً للإجابة على استفساراتك وتقديم المساعدة.
+                        سواء كنت رائد أعمال، عميل، أو مهتم بمعرفة المزيد عن خدماتنا.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 animate__animated animate__fadeIn">
+                        <a href="#contact-form" class="btn btn-light btn-lg px-4">
+                            <i class="fas fa-envelope me-2"></i>أرسل رسالة
+                        </a>
+                        <a href="#faq" class="btn btn-outline-light btn-lg px-4">
+                            <i class="fas fa-question-circle me-2"></i>الأسئلة الشائعة
+                        </a>
+                        <a href="tel:+96812345678" class="btn btn-outline-light btn-lg px-4">
+                            <i class="fas fa-phone me-2"></i>اتصل بنا الآن
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center animate__animated animate__fadeIn">
+                    <div class="bg-white rounded-circle p-5 d-inline-block shadow-lg">
+                        <i class="fas fa-comments fa-6x text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- معلومات الاتصال -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-info-card animate__animated animate__fadeInUp">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h4 class="mb-3">عنواننا</h4>
+                        <p class="text-muted mb-3">
+                            مبنى الأعمال الرقمية، شارع السلطان قابوس<br>
+                            مسقط، سلطنة عمان
+                        </p>
+                        <a href="#map" class="btn btn-outline-primary">
+                            <i class="fas fa-directions me-2"></i>احصل على الاتجاهات
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-info-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h4 class="mb-3">هاتفنا</h4>
+                        <p class="text-muted mb-3">
+                            الدعم الفني: <a href="tel:+96812345678" class="text-decoration-none">+968 1234 5678</a><br>
+                            المبيعات: <a href="tel:+96898765432" class="text-decoration-none">+968 9876 5432</a>
+                        </p>
+                        <a href="tel:+96812345678" class="btn btn-outline-primary">
+                            <i class="fas fa-phone me-2"></i>اتصل الآن
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-info-card animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4 class="mb-3">البريد الإلكتروني</h4>
+                        <p class="text-muted mb-3">
+                            الدعم: <a href="mailto:support@montaji.com" class="text-decoration-none">support@montaji.com</a><br>
+                            المبيعات: <a href="mailto:sales@montaji.com" class="text-decoration-none">sales@montaji.com</a>
+                        </p>
+                        <a href="mailto:support@montaji.com" class="btn btn-outline-primary">
+                            <i class="fas fa-envelope me-2"></i>أرسل بريد
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نموذج الاتصال -->
+    <section id="contact-form" class="contact-form-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="text-center mb-5">
+                        <h2 class="mb-3">أرسل لنا رسالة</h2>
+                        <p class="lead text-muted">
+                            سنرد عليك خلال 24 ساعة عمل. نعدك بسرعة الرد وجودة الخدمة.
+                        </p>
+                    </div>
+                    
+                    <form class="contact-form" id="contactForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group-custom">
+                                    <label for="name" class="form-label fw-bold">الاسم الكامل</label>
+                                    <input type="text" class="form-control form-control-custom" 
+                                           id="name" placeholder="أدخل اسمك الكامل" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group-custom">
+                                    <label for="email" class="form-label fw-bold">البريد الإلكتروني</label>
+                                    <input type="email" class="form-control form-control-custom" 
+                                           id="email" placeholder="example@email.com" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group-custom">
+                                    <label for="phone" class="form-label fw-bold">رقم الهاتف</label>
+                                    <input type="tel" class="form-control form-control-custom" 
+                                           id="phone" placeholder="+968 XXXXXXXX">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group-custom">
+                                    <label for="subject" class="form-label fw-bold">نوع الاستفسار</label>
+                                    <select class="form-select form-control-custom" id="subject" required>
+                                        <option value="">اختر نوع الاستفسار</option>
+                                        <option value="technical">دعم فني</option>
+                                        <option value="sales">مبيعات وتسعير</option>
+                                        <option value="account">مشاكل في الحساب</option>
+                                        <option value="partnership">شراكة وتعاون</option>
+                                        <option value="feedback">ملاحظات ومقترحات</option>
+                                        <option value="other">استفسارات أخرى</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group-custom">
+                                    <label for="message" class="form-label fw-bold">الرسالة</label>
+                                    <textarea class="form-control form-control-custom" id="message" 
+                                              rows="6" placeholder="اكتب رسالتك هنا..." required></textarea>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group-custom">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="subscribe" checked>
+                                        <label class="form-check-label" for="subscribe">
+                                            أريد تلقي التحديثات والعروض عبر البريد الإلكتروني
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 text-center">
+                                <button type="submit" class="submit-btn px-5">
+                                    <i class="fas fa-paper-plane me-2"></i>إرسال الرسالة
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الأسئلة الشائعة -->
+    <section id="faq" class="faq-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="mb-3">الأسئلة الشائعة</h2>
+                <p class="lead text-muted">
+                    أجوبة على أكثر الأسئلة شيوعاً من عملائنا
+                </p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="accordion accordion-custom" id="faqAccordion">
+                        <!-- سؤال 1 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" 
+                                        data-bs-target="#faq1">
+                                    كيف يمكنني التسجيل كرائد أعمال؟
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>يمكنك التسجيل كمستخدم جديد من خلال زيارة صفحة <a href="register-entrepreneur.html">تسجيل رائد أعمال</a> وإكمال النموذج. ستحتاج إلى:</p>
+                                    <ul>
+                                        <li>معلومات شخصية (الاسم، البريد الإلكتروني، رقم الهاتف)</li>
+                                        <li>معلومات المشروع (الاسم، النوع، المجال)</li>
+                                        <li>مستندات الهوية (البطاقة الشخصية، السجل التجاري إن وجد)</li>
+                                    </ul>
+                                    <p>سيتم مراجعة طلبك خلال 24 ساعة عمل.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- سؤال 2 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                        data-bs-target="#faq2">
+                                    ما هي تكلفة استخدام منصة "منتجي"؟
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>تقدم "منتجي" خططاً متنوعة تناسب مختلف احتياجات رواد الأعمال:</p>
+                                    <ul>
+                                        <li><strong>الخطة الأساسية:</strong> مجانية - تشمل إنشاء حساب، 5 منتجات، إحصائيات أساسية</li>
+                                        <li><strong>الخطة المتوسطة:</strong> 50 ريال/شهر - تشمل 50 منتج، منصة الذكاء الاصطناعي، دعم فني</li>
+                                        <li><strong>الخطة المتقدمة:</strong> 150 ريال/شهر - منتجات غير محدودة، تقارير متقدمة، تسويق مدمج</li>
+                                    </ul>
+                                    <p>جميع الخطط تشمل وصولاً كاملاً إلى السوق الموحد.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- سؤال 3 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                        data-bs-target="#faq3">
+                                    كيف يتم الدفع والشحن في السوق الموحد؟
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>نوفر عدة خيارات للدفع والشحن:</p>
+                                    
+                                    <h6 class="mt-3">طرق الدفع:</h6>
+                                    <ul>
+                                        <li>بطاقات الائتمان والخصم</li>
+                                        <li>حساب بنكي</li>
+                                        <li>فوري للدفع النقدي</li>
+                                    </ul>
+                                    
+                                    <h6 class="mt-3">خيارات الشحن:</h6>
+                                    <ul>
+                                        <li><strong>التوصيل السريع:</strong> 2-3 أيام عمل (5 ريالات)</li>
+                                        <li><strong>التوصيل القياسي:</strong> 3-5 أيام عمل (3 ريالات)</li>
+                                        <li><strong>التوصيل المجاني:</strong> للطلبات فوق 30 ريال</li>
+                                        <li><strong>الاستلام من نقطة التجميع:</strong> مجاناً</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- سؤال 4 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                        data-bs-target="#faq4">
+                                    هل تقدمون تدريباً لرواد الأعمال؟
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>نعم، نوفر برامج تدريبية شاملة لرواد الأعمال:</p>
+                                    
+                                    <h6 class="mt-3">الدورات المجانية:</h6>
+                                    <ul>
+                                        <li>مقدمة في ريادة الأعمال</li>
+                                        <li>كيفية إنشاء متجر إلكتروني</li>
+                                        <li>أساسيات التسويق الرقمي</li>
+                                        <li>إدارة الماليات للمشاريع الصغيرة</li>
+                                    </ul>
+                                    
+                                    <h6 class="mt-3">الدورات المتقدمة (مدفوعة):</h6>
+                                    <ul>
+                                        <li>استراتيجيات النمو والتوسع</li>
+                                        <li>تحليل البيانات لرواد الأعمال</li>
+                                        <li>التمويل وجذب المستثمرين</li>
+                                        <li>إدارة فريق العمل</li>
+                                    </ul>
+                                    
+                                    <p>يمكنك الاطلاع على جميع الدورات في صفحة <a href="training-courses.html">الدورات التدريبية</a>.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- سؤال 5 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                        data-bs-target="#faq5">
+                                    ما هو وقت الاستجابة للدعم الفني؟
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>نحن نلتزم بأوقات استجابة سريعة:</p>
+                                    
+                                    <h6 class="mt-3">الدعم الفني:</h6>
+                                    <ul>
+                                        <li><strong>الدردشة المباشرة:</strong> 5 دقائق</li>
+                                        <li><strong>البريد الإلكتروني:</strong> 4 ساعات عمل</li>
+                                        <li><strong>الهاتف:</strong> مباشر خلال أوقات العمل</li>
+                                    </ul>
+                                    
+                                    <h6 class="mt-3">المبيعات والاستفسارات العامة:</h6>
+                                    <ul>
+                                        <li><strong>البريد الإلكتروني:</strong> 24 ساعة</li>
+                                        <li><strong>وسائل التواصل الاجتماعي:</strong> 12 ساعة</li>
+                                    </ul>
+                                    
+                                    <p>نعمل من الأحد إلى الخميس، من 8 صباحاً إلى 6 مساءً (بتوقيت عمان).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الخريطة وأوقات العمل -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="map-section">
+                        <h3 class="mb-4">موقعنا على الخريطة</h3>
+                        <div class="map-container">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3742.33488839795!2d58.38553047460594!3d23.588046478692027!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e91f7b8f8f8f8f9%3A0x9c8b8f8f8f8f8f8f!2sMuscat%2C%20Oman!5e0!3m2!1sen!2s!4v1700278400000!5m2!1sen!2s" 
+                                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" 
+                                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="working-hours">
+                        <h3 class="mb-4">
+                            <i class="fas fa-clock me-2"></i>أوقات العمل
+                        </h3>
+                        <ul class="hours-list">
+                            <li>
+                                <span class="day">الأحد - الخميس</span>
+                                <span class="time">8:00 صباحاً - 6:00 مساءً</span>
+                            </li>
+                            <li>
+                                <span class="day">الجمعة</span>
+                                <span class="time">9:00 صباحاً - 1:00 ظهراً</span>
+                            </li>
+                            <li>
+                                <span class="day">السبت</span>
+                                <span class="time">إجازة</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="mt-5">
+                            <h5 class="mb-3">الدعم خلال العطلات</h5>
+                            <p class="text-white-50 small">
+                                خلال العطلات الرسمية، يتوفر الدعم عبر البريد الإلكتروني فقط.
+                                يرجى توقع تأخير في الرد خلال هذه الفترات.
+                            </p>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h5 class="mb-3">تواصل معنا على:</h5>
+                            <div class="d-flex gap-3">
+                                <a href="#" class="btn btn-outline-light btn-sm">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                                <a href="#" class="btn btn-outline-light btn-sm">
+                                    <i class="fab fa-telegram"></i>
+                                </a>
+                                <a href="#" class="btn btn-outline-light btn-sm">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- دعوة للعمل -->
+    <section class="py-5 text-center bg-white">
+        <div class="container">
+            <h2 class="mb-4">لم تجد إجابة لسؤالك؟</h2>
+            <p class="lead mb-4" style="max-width: 600px; margin: 0 auto;">
+                تواصل مع فريق الدعم مباشرة وسنكون سعداء بمساعدتك في أي استفسار.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="#contact-form" class="btn btn-primary btn-lg px-5 py-3">
+                    <i class="fas fa-envelope me-2"></i>أرسل رسالة
+                </a>
+                <a href="tel:+96812345678" class="btn btn-success btn-lg px-5 py-3">
+                    <i class="fas fa-phone me-2"></i>اتصل بنا
+                </a>
+                <a href="https://wa.me/96812345678" target="_blank" class="btn btn-success btn-lg px-5 py-3" style="background-color: #25D366; border-color: #25D366;">
+                    <i class="fab fa-whatsapp me-2"></i>واتساب
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-4">
+                        <i class="fas fa-store-alt me-2"></i>منتجي
+                    </h4>
+                    <p class="text-white-50">منصة عمانية متكاملة لدعم ريادة الأعمال والمشاريع الصغيرة والمتوسطة.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-linkedin-in fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-youtube fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-4">روابط سريعة</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="footer-links">الرئيسية</a></li>
+                        <li class="mb-2"><a href="about.html" class="footer-links">عن منتجي</a></li>
+                        <li class="mb-2"><a href="success-stories.html" class="footer-links">قصص النجاح</a></li>
+                        <li><a href="training-courses.html" class="footer-links">التدريب</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-4">المساعدة</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#faq" class="footer-links">الأسئلة الشائعة</a></li>
+                        <li class="mb-2"><a href="privacy-policy.html" class="footer-links">سياسة الخصوصية</a></li>
+                        <li class="mb-2"><a href="terms.html" class="footer-links">شروط الاستخدام</a></li>
+                        <li><a href="contact.html" class="footer-links">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5 class="mb-4">اشترك في نشرتنا</h5>
+                    <p class="text-white-50 mb-3">ابقَ على اطلاع بآخر التحديثات والعروض</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="بريدك الإلكتروني">
+                        <button class="btn btn-primary" type="button">اشترك</button>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-white-50 small">
+                            <i class="fas fa-phone me-2"></i>+968 1234 5678<br>
+                            <i class="fas fa-envelope me-2"></i>support@montaji.com
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light opacity-25">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0 text-white-50">&copy; 2023 منتجي. جميع الحقوق محفوظة.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <span class="text-white-50">تصميم وتطوير فريق منتجي</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // إرسال نموذج الاتصال
+            const contactForm = document.getElementById('contactForm');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // جمع البيانات
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    subject: document.getElementById('subject').value,
+                    message: document.getElementById('message').value,
+                    subscribe: document.getElementById('subscribe').checked
+                };
+                
+                // التحقق من صحة البيانات
+                if (!formData.name || !formData.email || !formData.subject || !formData.message) {
+                    showNotification('الرجاء ملء جميع الحقول المطلوبة', 'danger');
+                    return;
+                }
+                
+                // التحقق من صحة البريد الإلكتروني
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(formData.email)) {
+                    showNotification('الرجاء إدخال بريد إلكتروني صحيح', 'danger');
+                    return;
+                }
+                
+                // محاكاة إرسال الرسالة
+                showLoading();
+                
+                setTimeout(() => {
+                    hideLoading();
+                    
+                    // إعادة تعيين النموذج
+                    contactForm.reset();
+                    
+                    // إظهار رسالة النجاح
+                    showNotification('تم إرسال رسالتك بنجاح! سنرد عليك خلال 24 ساعة عمل.', 'success');
+                    
+                    // حفظ في localStorage (للتجربة)
+                    const messages = JSON.parse(localStorage.getItem('contactMessages')) || [];
+                    messages.push({
+                        ...formData,
+                        date: new Date().toISOString(),
+                        status: 'unread'
+                    });
+                    localStorage.setItem('contactMessages', JSON.stringify(messages));
+                }, 1500);
+            });
+            
+            // تأثيرات التمرير
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                    }
+                });
+            }, observerOptions);
+            
+            // مراقبة العناصر
+            document.querySelectorAll('.contact-info-card, .accordion-item').forEach(element => {
+                observer.observe(element);
+            });
+            
+            // وظائف المساعدة
+            function showNotification(message, type) {
+                const notification = document.createElement('div');
+                notification.className = `alert alert-${type} position-fixed`;
+                notification.style.cssText = `
+                    top: 20px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    z-index: 9999;
+                    min-width: 300px;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                    border-radius: 10px;
+                    text-align: center;
+                `;
+                notification.innerHTML = `
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'} me-2"></i>
+                    ${message}
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            }
+            
+            function showLoading() {
+                const loadingDiv = document.createElement('div');
+                loadingDiv.className = 'loading-overlay';
+                loadingDiv.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: rgba(255,255,255,0.9);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 9999;
+                `;
+                loadingDiv.innerHTML = `
+                    <div class="text-center">
+                        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                            <span class="visually-hidden">جاري التحميل...</span>
+                        </div>
+                        <p class="mt-3 text-primary">جاري إرسال رسالتك...</p>
+                    </div>
+                `;
+                
+                document.body.appendChild(loadingDiv);
+            }
+            
+            function hideLoading() {
+                const loadingDiv = document.querySelector('.loading-overlay');
+                if (loadingDiv) {
+                    loadingDiv.remove();
+                }
+            }
+            
+            // تأثير التمرير السلس
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

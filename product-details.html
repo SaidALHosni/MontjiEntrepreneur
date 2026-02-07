@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وجبة عمانية تقليدية | منتجي</title>
+    <!-- Bootstrap RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+    <style>
+        :root {
+            --primary: #28a745;
+            --secondary: #20c997;
+            --marketplace: #ff6b35;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+        }
+        
+        /* شريط التنقل */
+        .navbar {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* مسار التنقل */
+        .breadcrumb-nav {
+            background: white;
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        /* قسم تفاصيل المنتج */
+        .product-details-section {
+            padding: 50px 0;
+            background: white;
+        }
+        
+        /* معرض الصور */
+        .product-gallery {
+            position: relative;
+        }
+        
+        .main-image {
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .main-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        .thumbnails {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: var(--marketplace);
+        }
+        
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* تفاصيل المنتج */
+        .product-info {
+            padding-right: 30px;
+        }
+        
+        .product-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .stars {
+            color: #ffc107;
+            margin-left: 10px;
+        }
+        
+        .rating-count {
+            color: #666;
+            margin-right: 10px;
+        }
+        
+        .product-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--marketplace);
+            margin-bottom: 20px;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1.5rem;
+            margin-left: 15px;
+        }
+        
+        .product-description {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        /* خيارات الطلب */
+        .order-options {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .quantity-btn:hover {
+            border-color: var(--marketplace);
+            color: var(--marketplace);
+        }
+        
+        .quantity-input {
+            width: 60px;
+            height: 40px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            margin: 0 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        /* أزرار الإجراء */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .add-to-cart-btn {
+            flex: 2;
+            background: linear-gradient(135deg, var(--marketplace) 0%, #ff8c42 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .add-to-cart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+        }
+        
+        .wishlist-btn {
+            flex: 1;
+            background: white;
+            border: 2px solid #e0e0e0;
+            color: #666;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .wishlist-btn:hover {
+            border-color: var(--marketplace);
+            color: var(--marketplace);
+        }
+        
+        /* معلومات التسليم */
+        .delivery-info {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .delivery-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .delivery-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .delivery-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--marketplace);
+            font-size: 1.2rem;
+            margin-left: 15px;
+        }
+        
+        /* قسم التقييمات */
+        .reviews-section {
+            padding: 50px 0;
+            background: white;
+        }
+        
+        .review-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .reviewer-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 15px;
+        }
+        
+        /* قسم المنتجات ذات الصلة */
+        .related-products {
+            padding: 50px 0;
+            background: #f8f9fa;
+        }
+        
+        .related-product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+        
+        .related-product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* المعلومات الإضافية */
+        .product-tabs {
+            margin-top: 50px;
+        }
+        
+        .nav-tabs-custom {
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .nav-tabs-custom .nav-link {
+            border: none;
+            color: #666;
+            font-weight: 600;
+            padding: 15px 30px;
+            border-radius: 10px 10px 0 0;
+            margin-left: 5px;
+        }
+        
+        .nav-tabs-custom .nav-link.active {
+            background: linear-gradient(135deg, var(--marketplace) 0%, #ff8c42 100%);
+            color: white;
+        }
+        
+        .tab-content {
+            background: white;
+            border-radius: 0 15px 15px 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* قسم رائد الأعمال */
+        .seller-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+        
+        .seller-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .seller-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 20px;
+        }
+        
+        .seller-rating {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        /* فوتر */
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .product-title {
+                font-size: 1.5rem;
+            }
+            
+            .product-price {
+                font-size: 2rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .thumbnails {
+                justify-content: center;
+            }
+            
+            .seller-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .seller-avatar {
+                margin-left: 0;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-store-alt me-2"></i>منتجي
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarProduct">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarProduct">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="marketplace.html">السوق الموحد</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">عن منتجي</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="cart.html" class="btn btn-outline-warning position-relative me-3">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="position-absolute top-0 start-0 translate-middle badge rounded-pill bg-danger">
+                            3
+                        </span>
+                    </a>
+                    <a href="login.html" class="btn btn-outline-primary me-2">تسجيل الدخول</a>
+                    <a href="register-entrepreneur.html" class="btn btn-primary">سجل كرائد أعمال</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- مسار التنقل -->
+    <div class="breadcrumb-nav">
+        <div class="container">
+            <nav aria-label="مسار التنقل">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="index.html">الرئيسية</a></li>
+                    <li class="breadcrumb-item"><a href="marketplace.html">السوق الموحد</a></li>
+                    <li class="breadcrumb-item"><a href="marketplace.html?category=food">الأطعمة</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">وجبة عمانية تقليدية</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- تفاصيل المنتج -->
+    <section class="product-details-section">
+        <div class="container">
+            <div class="row">
+                <!-- معرض الصور -->
+                <div class="col-lg-6">
+                    <div class="product-gallery">
+                        <!-- الصورة الرئيسية -->
+                        <div class="main-image">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                                 alt="وجبة عمانية تقليدية" id="mainImage">
+                        </div>
+                        
+                        <!-- الصور المصغرة -->
+                        <div class="thumbnails">
+                            <div class="thumbnail active" data-image="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80">
+                                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" 
+                                     alt="وجبة عمانية تقليدية">
+                            </div>
+                            <div class="thumbnail" data-image="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80">
+                                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" 
+                                     alt="الوجبة من زاوية أخرى">
+                            </div>
+                            <div class="thumbnail" data-image="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80">
+                                <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" 
+                                     alt="مقربة على المكونات">
+                            </div>
+                            <div class="thumbnail" data-image="https://images.unsplash.com/photo-1563379091339-03246963d9d6?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80">
+                                <img src="https://images.unsplash.com/photo-1563379091339-03246963d9d6?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" 
+                                     alt="التغليف والتقديم">
+                            </div>
+                        </div>
+                        
+                        <!-- العلامات -->
+                        <div class="mt-4">
+                            <span class="badge bg-success p-2 me-2">
+                                <i class="fas fa-leaf me-1"></i> طبيعي 100%
+                            </span>
+                            <span class="badge bg-primary p-2 me-2">
+                                <i class="fas fa-star me-1"></i> منتج مميز
+                            </span>
+                            <span class="badge bg-warning text-dark p-2">
+                                <i class="fas fa-shipping-fast me-1"></i> توصيل سريع
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- معلومات المنتج -->
+                <div class="col-lg-6">
+                    <div class="product-info">
+                        <!-- العنوان والتقييم -->
+                        <h1 class="product-title">وجبة عمانية تقليدية كاملة</h1>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating-count">(4.8) - 48 تقييم</span>
+                            <span class="text-muted">|</span>
+                            <span class="text-success">
+                                <i class="fas fa-check-circle me-1"></i> 24 طلب ناجح
+                            </span>
+                        </div>
+                        
+                        <!-- السعر -->
+                        <div class="product-price">
+                            5.00 ر.ع
+                            <span class="original-price">6.50 ر.ع</span>
+                            <span class="badge bg-danger p-2" style="font-size: 1rem;">وفر 23%</span>
+                        </div>
+                        
+                        <!-- الوصف -->
+                        <div class="product-description">
+                            <p>
+                                وجبة عمانية تقليدية كاملة تحضر يدوياً باستخدام أفضل المكونات الطازجة والتوابل العمانية الأصيلة. 
+                                تتكون الوجبة من أرز بسمتي مع لحم ضأن مطهو ببطء مع الخضار الموسمية وصلصة الطماطم الخاصة.
+                            </p>
+                            <p>
+                                <strong>المكونات:</strong> أرز بسمتي، لحم ضأن، بصل، طماطم، فلفل حلو، بهارات عمانية خاصة، زيت زيتون، ملح، فلفل أسود.
+                            </p>
+                            <p>
+                                <strong>الوزن:</strong> 1.2 كجم (تكفي لـ 2-3 أشخاص)
+                            </p>
+                        </div>
+                        
+                        <!-- خيارات الطلب -->
+                        <div class="order-options">
+                            <h5 class="mb-3">خيارات الطلب</h5>
+                            <div class="quantity-selector">
+                                <span class="me-3">الكمية:</span>
+                                <button class="quantity-btn minus">-</button>
+                                <input type="number" class="quantity-input" value="1" min="1" max="10">
+                                <button class="quantity-btn plus">+</button>
+                                <span class="text-muted me-3">المتبقي: 24</span>
+                            </div>
+                        </div>
+                        
+                        <!-- أزرار الإجراء -->
+                        <div class="action-buttons">
+                            <button class="add-to-cart-btn">
+                                <i class="fas fa-cart-plus me-2"></i>أضف إلى سلة التسوق
+                            </button>
+                            <button class="wishlist-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- معلومات التسليم -->
+                        <div class="delivery-info">
+                            <h5 class="mb-3">
+                                <i class="fas fa-shipping-fast me-2"></i>معلومات التسليم
+                            </h5>
+                            <div class="delivery-item">
+                                <div class="delivery-icon">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold">توصيل مجاني</div>
+                                    <small class="text-muted">لجميع أنحاء مسقط للطلبات فوق 15 ريال</small>
+                                </div>
+                            </div>
+                            <div class="delivery-item">
+                                <div class="delivery-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold">التوصيل خلال 24-48 ساعة</div>
+                                    <small class="text-muted">يتم تجهيز الطلبات يومياً الساعة 4 عصراً</small>
+                                </div>
+                            </div>
+                            <div class="delivery-item">
+                                <div class="delivery-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold">ضمان الاسترجاع</div>
+                                    <small class="text-muted">يمكنك إرجاع المنتج خلال 7 أيام إذا لم يعجبك</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- معلومات رائد الأعمال -->
+            <div class="seller-section">
+                <div class="seller-header">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" 
+                         class="seller-avatar" alt="سالم البلوشي">
+                    <div>
+                        <h4 class="mb-1">سالم البلوشي</h4>
+                        <p class="text-muted mb-1">
+                            <i class="fas fa-map-marker-alt me-1"></i> مسقط، سلطنة عمان
+                        </p>
+                        <div class="seller-rating">
+                            <div class="stars me-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="text-muted">(4.7) - 128 تقييم</span>
+                            <span class="badge bg-success me-2">
+                                <i class="fas fa-check-circle me-1"></i> موثوق
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <p class="mb-3">
+                    طباخ محترف متخصص في الأطباق العمانية التقليدية. لدي خبرة أكثر من 10 سنوات في تحضير 
+                    الوجبات التقليدية باستخدام وصفات عائلية أصلية. جميع المكونات طازجة وتتم معالجتها يومياً.
+                </p>
+                <div class="row">
+                    <div class="col-md-3 mb-2">
+                        <div class="text-center p-3 bg-light rounded">
+                            <div class="fw-bold text-primary">98%</div>
+                            <small class="text-muted">رضا العملاء</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <div class="text-center p-3 bg-light rounded">
+                            <div class="fw-bold text-primary">24 ساعة</div>
+                            <small class="text-muted">متوسط وقت التوصيل</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <div class="text-center p-3 bg-light rounded">
+                            <div class="fw-bold text-primary">128</div>
+                            <small class="text-muted">طلب منجز</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <div class="text-center p-3 bg-light rounded">
+                            <div class="fw-bold text-primary">2 سنة</div>
+                            <small class="text-muted">عضو منذ</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <button class="btn btn-outline-primary me-2">
+                        <i class="fas fa-store me-1"></i> زيارة المتجر
+                    </button>
+                    <button class="btn btn-outline-secondary">
+                        <i class="fas fa-envelope me-1"></i> مراسلة البائع
+                    </button>
+                </div>
+            </div>
+            
+            <!-- التبويبات -->
+            <div class="product-tabs">
+                <ul class="nav nav-tabs nav-tabs-custom" id="productTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="details-tab" data-bs-toggle="tab" 
+                                data-bs-target="#details" type="button">
+                            <i class="fas fa-info-circle me-2"></i>تفاصيل المنتج
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="nutrition-tab" data-bs-toggle="tab" 
+                                data-bs-target="#nutrition" type="button">
+                            <i class="fas fa-apple-alt me-2"></i>القيمة الغذائية
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="preparation-tab" data-bs-toggle="tab" 
+                                data-bs-target="#preparation" type="button">
+                            <i class="fas fa-utensils me-2"></i>طريقة التحضير
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" 
+                                data-bs-target="#reviews" type="button">
+                            <i class="fas fa-star me-2"></i>التقييمات (48)
+                        </button>
+                    </li>
+                </ul>
+                <div class="tab-content" id="productTabsContent">
+                    <!-- تفاصيل المنتج -->
+                    <div class="tab-pane fade show active" id="details" role="tabpanel">
+                        <h4 class="mb-4">تفاصيل المنتج</h4>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <ul class="list-unstyled">
+                                    <li class="mb-3">
+                                        <strong><i class="fas fa-check text-success me-2"></i>النوع:</strong> وجبة كاملة
+                                    </li>
+                                    <li class="mb-3">
+                                        <strong><i class="fas fa-check text-success me-2"></i>الفئة:</strong> أطعمة عمانية تقليدية
+                                    </li>
+                                    <li class="mb-3">
+                                        <strong><i class="fas fa-check text-success me-2"></i>الوزن:</strong> 1.2 كجم
+                                    </li>
+                                    <li class="mb-3">
+                                        <strong><i class="fas fa-check text-success me-2"></i>عدد الأشخاص:</strong> 2-3 أشخاص
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="list-unstyled">
+                                    <li class="mb-3">
+                                        <strong><i class="fas fa-check text-success me-2"></i>طريقة التحضير:</strong> يدوي
+                                    </li>
+                                    <li class="mb-3">
+                                        <strong><i class="fas fa-check text-success me-2"></i>مدة الصلاحية:</strong> 3 أيام مبردة
+                                    </li>
+                                    <li class="mb-3">
+                                        <strong><i class="fas fa-check text-success me-2"></i>التخزين:</strong> الثلاجة (0-4°C)
+                                    </li>
+                                    <li class="mb-3">
+                                        <strong><i class="fas fa-check text-success me-2"></i>التحضير:</strong> جاهز للأكل بعد التسخين
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <h5>وصف تفصيلي:</h5>
+                            <p>
+                                هذه الوجبة تحضر يومياً باستخدام مكونات طازجة من السوق المحلي. 
+                                اللحم يطهى ببطء لمدة 4 ساعات مع التوابل العمانية الخاصة التي تمنحه نكهة فريدة.
+                                الأرز يحضر بطريقة تقليدية عمانية مع الزعفران والبهارات.
+                            </p>
+                            <p>
+                                الوجبة تأتي في علب قابلة لإعادة التسخين في الميكروويف أو الفرن. 
+                                يفضل استهلاكها خلال 48 ساعة للحصول على أفضل طعم.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- القيمة الغذائية -->
+                    <div class="tab-pane fade" id="nutrition" role="tabpanel">
+                        <h4 class="mb-4">القيمة الغذائية (لكل 100 جرام)</h4>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>المكون</th>
+                                        <th>الكمية</th>
+                                        <th>النسبة المئوية</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>الطاقة</td>
+                                        <td>220 سعرة</td>
+                                        <td>11%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>البروتين</td>
+                                        <td>15 جم</td>
+                                        <td>30%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>الكربوهيدرات</td>
+                                        <td>25 جم</td>
+                                        <td>8%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>الدهون</td>
+                                        <td>8 جم</td>
+                                        <td>12%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>الألياف</td>
+                                        <td>3 جم</td>
+                                        <td>12%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>الصوديوم</td>
+                                        <td>450 ملجم</td>
+                                        <td>19%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="alert alert-info mt-3">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>ملاحظة:</strong> النسب المئوية مبنية على نظام غذائي يحتوي على 2000 سعرة حرارية يومياً.
+                            القيم قد تختلف حسب المكونات الفعلية المستخدمة.
+                        </div>
+                    </div>
+                    
+                    <!-- طريقة التحضير -->
+                    <div class="tab-pane fade" id="preparation" role="tabpanel">
+                        <h4 class="mb-4">طريقة التحضير والتقديم</h4>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5>طريقة التسخين:</h5>
+                                <ol>
+                                    <li class="mb-2">أخرج الوجبة من الثلاجة واتركها في درجة حرارة الغرفة لمدة 15 دقيقة</li>
+                                    <li class="mb-2">انزع الغطاء وضع الوجبة في الميكروويف لمدة 3-4 دقائق</li>
+                                    <li class="mb-2">أو سخن في الفرن على درجة حرارة 180°C لمدة 15 دقيقة</li>
+                                    <li class="mb-2">اخلط المكونات جيداً بعد التسخين</li>
+                                    <li>قدم مباشرة وهي ساخنة</li>
+                                </ol>
+                            </div>
+                            <div class="col-md-6">
+                                <h5>نصائح التقديم:</h5>
+                                <ul>
+                                    <li class="mb-2">يمكن تقديمها مع سلطة خضراء طازجة</li>
+                                    <li class="mb-2">تقدم تقليدياً مع لبن أو صلصة الطحينة</li>
+                                    <li class="mb-2">يمكن إضافة الليمون الطازج حسب الرغبة</li>
+                                    <li>تقدم مع الخبز العربي الدافئ</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="alert alert-warning mt-3">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <strong>تنبيه:</strong> لا تعيد تجميد الوجبة بعد إذابتها. احفظ في الثلاجة واستهلك خلال 3 أيام.
+                        </div>
+                    </div>
+                    
+                    <!-- التقييمات -->
+                    <div class="tab-pane fade" id="reviews" role="tabpanel">
+                        <h4 class="mb-4">تقييمات العملاء (4.8 من 5)</h4>
+                        
+                        <!-- إحصاءات التقييمات -->
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <div class="text-center p-4 bg-light rounded">
+                                    <div class="display-4 fw-bold text-warning mb-2">4.8</div>
+                                    <div class="stars mb-2">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                    <small class="text-muted">من 48 تقييم</small>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="rating-bars">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <span class="me-2">5 نجوم</span>
+                                        <div class="progress flex-grow-1" style="height: 10px;">
+                                            <div class="progress-bar bg-warning" style="width: 70%"></div>
+                                        </div>
+                                        <span class="ms-2">34</span>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-2">
+                                        <span class="me-2">4 نجوم</span>
+                                        <div class="progress flex-grow-1" style="height: 10px;">
+                                            <div class="progress-bar bg-warning" style="width: 20%"></div>
+                                        </div>
+                                        <span class="ms-2">10</span>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-2">
+                                        <span class="me-2">3 نجوم</span>
+                                        <div class="progress flex-grow-1" style="height: 10px;">
+                                            <div class="progress-bar bg-warning" style="width: 5%"></div>
+                                        </div>
+                                        <span class="ms-2">3</span>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-2">
+                                        <span class="me-2">2 نجوم</span>
+                                        <div class="progress flex-grow-1" style="height: 10px;">
+                                            <div class="progress-bar bg-warning" style="width: 3%"></div>
+                                        </div>
+                                        <span class="ms-2">1</span>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <span class="me-2">1 نجمة</span>
+                                        <div class="progress flex-grow-1" style="height: 10px;">
+                                            <div class="progress-bar bg-warning" style="width: 0%"></div>
+                                        </div>
+                                        <span class="ms-2">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- قائمة التقييمات -->
+                        <div class="reviews-list">
+                            <!-- تقييم 1 -->
+                            <div class="review-card">
+                                <div class="review-header">
+                                    <div class="reviewer-info">
+                                        <img src="https://randomuser.me/api/portraits/women/44.jpg" 
+                                             class="reviewer-avatar" alt="فاطمة">
+                                        <div>
+                                            <h6 class="mb-0">فاطمة الشقصية</h6>
+                                            <small class="text-muted">منذ 3 أيام</small>
+                                        </div>
+                                    </div>
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <p class="mb-0">
+                                    الوجبة كانت لذيذة جداً وبنفس الطعم التقليدي الذي أعرفه من والدتي. 
+                                    التوصيل كان سريعاً والطعام وصل ساخناً. بالتأكيد سأطلب مرة أخرى!
+                                </p>
+                            </div>
+                            
+                            <!-- تقييم 2 -->
+                            <div class="review-card">
+                                <div class="review-header">
+                                    <div class="reviewer-info">
+                                        <img src="https://randomuser.me/api/portraits/men/22.jpg" 
+                                             class="reviewer-avatar" alt="محمد">
+                                        <div>
+                                            <h6 class="mb-0">محمد الرواحي</h6>
+                                            <small class="text-muted">منذ أسبوع</small>
+                                        </div>
+                                    </div>
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                </div>
+                                <p class="mb-0">
+                                    الطعم ممتاز والكمية مناسبة لشخصين. الأسعار معقولة جداً مقارنة بجودة الطعام. 
+                                    أنصح بها لمن يريد تجربة الأكل العماني الأصيل.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- نموذج إضافة تقييم -->
+                        <div class="mt-4">
+                            <h5 class="mb-3">أضف تقييمك</h5>
+                            <form id="reviewForm">
+                                <div class="mb-3">
+                                    <label class="form-label">التقييم</label>
+                                    <div class="stars" id="ratingStars">
+                                        <i class="far fa-star" data-rating="1"></i>
+                                        <i class="far fa-star" data-rating="2"></i>
+                                        <i class="far fa-star" data-rating="3"></i>
+                                        <i class="far fa-star" data-rating="4"></i>
+                                        <i class="far fa-star" data-rating="5"></i>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="reviewText" class="form-label">تعليقك</label>
+                                    <textarea class="form-control" id="reviewText" rows="3" 
+                                              placeholder="شاركنا تجربتك مع هذا المنتج..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-warning">
+                                    <i class="fas fa-paper-plane me-2"></i>إرسال التقييم
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- المنتجات ذات الصلة -->
+    <section class="related-products">
+        <div class="container">
+            <h3 class="mb-4">منتجات ذات صلة</h3>
+            <div class="row">
+                <!-- منتج 1 -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="related-product-card">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" 
+                             class="img-fluid" alt="سلطة عمانية" style="height: 200px; object-fit: cover;">
+                        <div class="p-3">
+                            <h6 class="mb-2">سلطة عمانية طازجة</h6>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fw-bold text-warning">3.50 ر.ع</span>
+                                <span class="text-muted small">المتبقي: 15</span>
+                            </div>
+                            <button class="btn btn-outline-warning w-100 btn-sm">
+                                <i class="fas fa-eye me-1"></i>عرض المنتج
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- منتج 2 -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="related-product-card">
+                        <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" 
+                             class="img-fluid" alt="حلويات عمانية" style="height: 200px; object-fit: cover;">
+                        <div class="p-3">
+                            <h6 class="mb-2">حلويات عمانية متنوعة</h6>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fw-bold text-warning">4.00 ر.ع</span>
+                                <span class="text-muted small">المتبقي: 8</span>
+                            </div>
+                            <button class="btn btn-outline-warning w-100 btn-sm">
+                                <i class="fas fa-eye me-1"></i>عرض المنتج
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- منتج 3 -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="related-product-card">
+                        <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" 
+                             class="img-fluid" alt="شوربة لحم" style="height: 200px; object-fit: cover;">
+                        <div class="p-3">
+                            <h6 class="mb-2">شوربة لحم عمانية</h6>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fw-bold text-warning">6.00 ر.ع</span>
+                                <span class="text-muted small">المتبقي: 12</span>
+                            </div>
+                            <button class="btn btn-outline-warning w-100 btn-sm">
+                                <i class="fas fa-eye me-1"></i>عرض المنتج
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- منتج 4 -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="related-product-card">
+                        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" 
+                             class="img-fluid" alt="مشروب عماني" style="height: 200px; object-fit: cover;">
+                        <div class="p-3">
+                            <h6 class="mb-2">مشروب قهوة عمانية</h6>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fw-bold text-warning">2.50 ر.ع</span>
+                                <span class="text-muted small">المتبقي: 25</span>
+                            </div>
+                            <button class="btn btn-outline-warning w-100 btn-sm">
+                                <i class="fas fa-eye me-1"></i>عرض المنتج
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- دعوة للعمل -->
+    <section class="py-5 text-center bg-white">
+        <div class="container">
+            <h2 class="mb-4">تسوق بثقة من رواد الأعمال العمانيين</h2>
+            <p class="lead mb-4" style="max-width: 600px; margin: 0 auto;">
+                جميع المنتجات في منصة "منتجي" مصنوعة يدوياً بجودة عالية وأسعار مناسبة.
+                نضمن لك تجربة تسوق آمنة مع توصيل سريع لكل أنحاء السلطنة.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="marketplace.html" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="fas fa-shopping-bag me-2"></i>استعرض السوق الموحد
+                </a>
+                <a href="cart.html" class="btn btn-outline-warning btn-lg px-5 py-3">
+                    <i class="fas fa-shopping-cart me-2"></i>اذهب إلى سلة التسوق
+                </a>
+                <a href="register-entrepreneur.html" class="btn btn-primary btn-lg px-5 py-3">
+                    <i class="fas fa-store me-2"></i>أضف منتجاتك
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-4">
+                        <i class="fas fa-store-alt me-2"></i>منتجي
+                    </h4>
+                    <p class="text-white-50">سوق المنتجات العمانية الأصيلة من رواد الأعمال المحليين.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-whatsapp fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-telegram fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-4">المساعدة</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="footer-links">مركز المساعدة</a></li>
+                        <li class="mb-2"><a href="#" class="footer-links">سياسة التوصيل</a></li>
+                        <li class="mb-2"><a href="#" class="footer-links">سياسة الإرجاع</a></li>
+                        <li><a href="#" class="footer-links">الأسئلة الشائعة</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-4">عن منتجي</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="about.html" class="footer-links">قصتنا</a></li>
+                        <li class="mb-2"><a href="success-stories.html" class="footer-links">قصص النجاح</a></li>
+                        <li class="mb-2"><a href="training-courses.html" class="footer-links">التدريب</a></li>
+                        <li><a href="contact.html" class="footer-links">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5 class="mb-4">اشترك في نشرتنا</h5>
+                    <p class="text-white-50 mb-3">كن أول من يعرف عن العروض الجديدة والمنتجات المميزة</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="بريدك الإلكتروني">
+                        <button class="btn btn-warning" type="button">اشترك</button>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-white-50 small">
+                            <i class="fas fa-headset me-2"></i>دعم العملاء: support@montaji.com<br>
+                            <i class="fas fa-phone me-2"></i>+968 1234 5678
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light opacity-25">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0 text-white-50">&copy; 2023 منتجي. جميع الحقوق محفوظة.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="privacy-policy.html" class="text-white-50 text-decoration-none me-3">سياسة الخصوصية</a>
+                    <a href="terms.html" class="text-white-50 text-decoration-none">شروط الاستخدام</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // تغيير الصور المصغرة
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            const mainImage = document.getElementById('mainImage');
+            
+            thumbnails.forEach(thumbnail => {
+                thumbnail.addEventListener('click', function() {
+                    // إزالة النشاط من جميع الصور المصغرة
+                    thumbnails.forEach(t => t.classList.remove('active'));
+                    
+                    // إضافة النشاط للصورة المحددة
+                    this.classList.add('active');
+                    
+                    // تغيير الصورة الرئيسية
+                    const newImage = this.getAttribute('data-image');
+                    mainImage.src = newImage;
+                    
+                    // تأثير التلاشي
+                    mainImage.style.opacity = '0.5';
+                    setTimeout(() => {
+                        mainImage.style.opacity = '1';
+                    }, 200);
+                });
+            });
+            
+            // اختيار الكمية
+            const minusBtn = document.querySelector('.minus');
+            const plusBtn = document.querySelector('.plus');
+            const quantityInput = document.querySelector('.quantity-input');
+            const maxQuantity = 10;
+            
+            minusBtn.addEventListener('click', function() {
+                let currentValue = parseInt(quantityInput.value);
+                if (currentValue > 1) {
+                    quantityInput.value = currentValue - 1;
+                }
+            });
+            
+            plusBtn.addEventListener('click', function() {
+                let currentValue = parseInt(quantityInput.value);
+                if (currentValue < maxQuantity) {
+                    quantityInput.value = currentValue + 1;
+                }
+            });
+            
+            quantityInput.addEventListener('change', function() {
+                let value = parseInt(this.value);
+                if (value < 1) this.value = 1;
+                if (value > maxQuantity) this.value = maxQuantity;
+            });
+            
+            // إضافة إلى سلة التسوق
+            const addToCartBtn = document.querySelector('.add-to-cart-btn');
+            const wishlistBtn = document.querySelector('.wishlist-btn');
+            const cartCounter = document.querySelector('.badge');
+            
+            addToCartBtn.addEventListener('click', function() {
+                const product = {
+                    id: 1,
+                    name: document.querySelector('.product-title').textContent,
+                    price: document.querySelector('.product-price').textContent.split(' ر')[0],
+                    quantity: parseInt(quantityInput.value),
+                    image: mainImage.src
+                };
+                
+                // الحصول على سلة التسوق الحالية
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                
+                // التحقق مما إذا كان المنتج موجوداً بالفعل
+                const existingItemIndex = cart.findIndex(item => item.id === product.id);
+                
+                if (existingItemIndex > -1) {
+                    // تحديث الكمية إذا كان المنتج موجوداً
+                    cart[existingItemIndex].quantity += product.quantity;
+                } else {
+                    // إضافة منتج جديد
+                    cart.push(product);
+                }
+                
+                // حفظ في localStorage
+                localStorage.setItem('cart', JSON.stringify(cart));
+                
+                // تحديث عداد السلة
+                updateCartCounter();
+                
+                // إظهار إشعار النجاح
+                showNotification('تم إضافة المنتج إلى سلة التسوق', 'success');
+                
+                // تأثير زر الإضافة
+                this.innerHTML = '<i class="fas fa-check me-2"></i>تمت الإضافة';
+                this.style.background = 'linear-gradient(135deg, #28a745 0%, #20c997 100%)';
+                
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-cart-plus me-2"></i>أضف إلى سلة التسوق';
+                    this.style.background = 'linear-gradient(135deg, var(--marketplace) 0%, #ff8c42 100%)';
+                }, 2000);
+            });
+            
+            // إضافة إلى المفضلة
+            let isInWishlist = false;
+            
+            wishlistBtn.addEventListener('click', function() {
+                const product = {
+                    id: 1,
+                    name: document.querySelector('.product-title').textContent,
+                    price: document.querySelector('.product-price').textContent.split(' ر')[0],
+                    image: mainImage.src
+                };
+                
+                if (!isInWishlist) {
+                    // إضافة إلى المفضلة
+                    let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+                    wishlist.push(product);
+                    localStorage.setItem('wishlist', JSON.stringify(wishlist));
+                    
+                    // تغيير الأيقونة
+                    this.innerHTML = '<i class="fas fa-heart"></i>';
+                    this.style.borderColor = '#dc3545';
+                    this.style.color = '#dc3545';
+                    
+                    showNotification('تم إضافة المنتج إلى المفضلة', 'success');
+                    isInWishlist = true;
+                } else {
+                    // إزالة من المفضلة
+                    let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+                    wishlist = wishlist.filter(item => item.id !== product.id);
+                    localStorage.setItem('wishlist', JSON.stringify(wishlist));
+                    
+                    // تغيير الأيقونة
+                    this.innerHTML = '<i class="far fa-heart"></i>';
+                    this.style.borderColor = '#e0e0e0';
+                    this.style.color = '#666';
+                    
+                    showNotification('تم إزالة المنتج من المفضلة', 'info');
+                    isInWishlist = false;
+                }
+            });
+            
+            // التحقق من المفضلة
+            function checkWishlist() {
+                const productId = 1;
+                let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+                const isProductInWishlist = wishlist.some(item => item.id === productId);
+                
+                if (isProductInWishlist) {
+                    wishlistBtn.innerHTML = '<i class="fas fa-heart"></i>';
+                    wishlistBtn.style.borderColor = '#dc3545';
+                    wishlistBtn.style.color = '#dc3545';
+                    isInWishlist = true;
+                }
+            }
+            
+            // التقييمات
+            const ratingStars = document.querySelectorAll('#ratingStars i');
+            let selectedRating = 0;
+            
+            ratingStars.forEach(star => {
+                star.addEventListener('mouseover', function() {
+                    const rating = parseInt(this.getAttribute('data-rating'));
+                    highlightStars(rating);
+                });
+                
+                star.addEventListener('mouseout', function() {
+                    highlightStars(selectedRating);
+                });
+                
+                star.addEventListener('click', function() {
+                    selectedRating = parseInt(this.getAttribute('data-rating'));
+                    highlightStars(selectedRating);
+                });
+            });
+            
+            function highlightStars(rating) {
+                ratingStars.forEach(star => {
+                    const starRating = parseInt(star.getAttribute('data-rating'));
+                    if (starRating <= rating) {
+                        star.classList.remove('far');
+                        star.classList.add('fas');
+                        star.style.color = '#ffc107';
+                    } else {
+                        star.classList.remove('fas');
+                        star.classList.add('far');
+                        star.style.color = '#e0e0e0';
+                    }
+                });
+            }
+            
+            // نموذج التقييم
+            const reviewForm = document.getElementById('reviewForm');
+            
+            reviewForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const reviewText = document.getElementById('reviewText').value;
+                
+                if (selectedRating === 0) {
+                    showNotification('الرجاء اختيار تقييم', 'warning');
+                    return;
+                }
+                
+                if (!reviewText.trim()) {
+                    showNotification('الرجاء كتابة تعليق', 'warning');
+                    return;
+                }
+                
+                // حفظ التقييم (محاكاة)
+                const review = {
+                    rating: selectedRating,
+                    text: reviewText,
+                    date: new Date().toLocaleDateString('ar-OM')
+                };
+                
+                let reviews = JSON.parse(localStorage.getItem('productReviews')) || [];
+                reviews.push(review);
+                localStorage.setItem('productReviews', JSON.stringify(reviews));
+                
+                // إعادة تعيين النموذج
+                reviewForm.reset();
+                selectedRating = 0;
+                highlightStars(0);
+                
+                showNotification('شكراً لتقييمك! تم إرسال تقييمك للمراجعة.', 'success');
+            });
+            
+            // وظائف المساعدة
+            function updateCartCounter() {
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+                if (cartCounter) {
+                    cartCounter.textContent = totalItems;
+                }
+            }
+            
+            function showNotification(message, type) {
+                const notification = document.createElement('div');
+                notification.className = `alert alert-${type} position-fixed`;
+                notification.style.cssText = `
+                    top: 20px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    z-index: 9999;
+                    min-width: 300px;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                    border-radius: 10px;
+                    text-align: center;
+                `;
+                notification.innerHTML = `
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle'} me-2"></i>
+                    ${message}
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            }
+            
+            // تهيئة
+            updateCartCounter();
+            checkWishlist();
+            
+            // تأثيرات التمرير
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                    }
+                });
+            }, observerOptions);
+            
+            // مراقبة العناصر
+            document.querySelectorAll('.related-product-card, .review-card').forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
